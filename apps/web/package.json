@@ -15,7 +15,6 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@fontsource-variable/inter": "^5.2.0",
-    "@huggingface/transformers": "^3.7.0",
     "@kyn/api": "workspace:*",
     "@kyn/database": "workspace:*",
     "@kyn/intelligence": "workspace:*",

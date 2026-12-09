@@ -1,8 +1,8 @@
 /**
  * Content Intelligence Agent (spec §7): explainable, dependency-free classification using a
  * curated hierarchical taxonomy, keyword/phrase extraction and TF-IDF weighting over the
- * creator's own corpus. Optional semantic embeddings (Transformers.js, all-MiniLM-L6-v2) can
- * re-rank topics in the browser; they never set conversion rates.
+ * creator's own corpus. Semantic-embedding re-ranking is not implemented; `cosine` below is kept
+ * for it. Classification never sets conversion rates.
  */
 import type { CommercialIntent, ContentFormat } from "@kyn/shared";
 import { FORMAT_LEXICON, INTENT_LEXICON, MARKET_CUES, OFFER_CUES, PLACEMENT_CUES, TOPIC_LEXICON, TOPIC_TO_NICHE, VERTICAL_LEXICON, type Lexicon } from "./lexicon";
