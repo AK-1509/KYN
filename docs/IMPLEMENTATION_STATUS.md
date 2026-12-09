@@ -13,6 +13,7 @@ This page records what actually exists and what was actually run. Anything not r
 | Visual QA at 390, 768, 1280, 1440 and 1920 px | `VISUAL=1 pnpm test:e2e e2e/visual.spec.ts` | **10 passed**; no horizontal overflow at any width. Screenshots are in `docs/screenshots/` |
 | Research registry (pytest) | `pnpm test:py` | **12 passed** |
 | Typecheck, all packages | `pnpm typecheck` | Passes |
+| GitHub Actions CI (lint, typecheck, unit, research, build, Worker dry-run, e2e) | `.github/workflows/ci.yml` | **Passing** since commit `9b3fa6a`. All earlier runs failed at checkout because this repo uses SHA-256 object IDs, which `actions/checkout` cannot fetch; the workflow now checks out explicitly |
 | Lint | `pnpm lint` | Passes |
 | Post-deploy smoke test | `SMOKE_BASE_URL=… pnpm smoke` | Run only against local development. That run correctly fails the three "not development" checks and passes the rest. **Not yet run against staging or production** (see Deployment). |
 
@@ -79,7 +80,7 @@ All of these are in `packages/intelligence/tests/engine.test.ts`.
 | Benchmark registry | Done | Research | `packages/intelligence/benchmarks/registry.json` (20 records: 10 published aggregates, 10 REES46 broad proxies) | engine "rejects records with fabricated or inconsistent counts" | Vertical-specific creator conversion benchmarks are not available, so real-catalog sales forecasts are mostly *scenarios* |
 | Intelligence engine | Done | Registry | `packages/intelligence/src/**` | engine (40) | — |
 | Sponsor catalog | Done | — | `packages/sponsor-catalog/seed-data/*.json`, `scripts/seed-sponsors/` | `pnpm verify:catalog`, catalog report | MANSCAPED and Scentbird are listed as `prospective` (search-result evidence only, because bot protection blocked the fetch). A manual browser check is needed before they count as open |
-| Database and migrations | Done | — | `packages/database/src/schema.ts`, `migrations/0000–0002` | API tests (sql.js) and e2e (local D1) | Migrations not yet applied to remote D1 |
+| Database and migrations | Done | — | `packages/database/src/schema.ts`, `migrations/0000–0002` | API tests (sql.js) and e2e (local D1) | D1 `kyn-db-staging` and `kyn-db` created; all three migrations applied to staging; production not yet migrated |
 | API (Hono Worker) | Done | Engine, database | `apps/api/src/**` | API (17), demo (7), limits (5) | YouTube status is tied to the first creator profile (fine for the single-profile MVP) |
 | Web app | Done | API | `apps/web/src/**` | e2e (13), visual (10) | The main JS chunk is 467 kB (144 kB gzip); the charts chunk is split out |
 | Outreach package | Done | — | `packages/outreach/src/**` | outreach (5) | No automatic sending, by design |
