@@ -6,7 +6,7 @@ Date: 2026-12-09 · Branch `claude/optimistic-cray-fwdmo3`
 
 KYN is built end to end: all six modules, the forecasting engine, a source-linked sponsor catalog, an isolated demo workspace, security controls, documentation, and automated tests at four levels. Every result below comes from a run in this repository.
 
-**Staging is deployed** at https://kyn-staging.double-agent.workers.dev through the GitHub Actions Deploy workflow. The smoke test and the e2e suite pass against it. **Production is not deployed yet**: the forecast routes use more CPU than the Workers free plan allows per request (§10), and that has to be resolved first.
+**Deployed.** Production: https://kyn.double-agent.workers.dev. Staging: https://kyn-staging.double-agent.workers.dev. Both go out through the GitHub Actions Deploy workflow and pass the smoke test; the e2e suite passes against staging. Some routes still exceed the free plan's 10 ms CPU per request at p50 (§10).
 
 ## 2. Completed functionality
 
@@ -64,7 +64,7 @@ A transparent funnel model: hits from comparable videos × eligible exposure × 
 | pytest (research registry) | **12 / 12 passed** |
 | Typecheck and ESLint | Pass |
 
-The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md`. Tests 1–29 pass, locally and against staging. Test 30 (production smoke) waits on the production deploy; the same smoke test passes on staging.
+The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md`. Tests 1–29 pass, locally and against staging. Test 30 (production smoke) passes.
 
 ## 8. Limitations
 
@@ -86,7 +86,7 @@ The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md
 | --- | --- |
 | Deploy pipeline | `.github/workflows/deploy.yml`, dispatched by hand per environment: tests, build, migrations, deploy, seed, smoke test. Runs from GitHub because this session's network proxy rewrites the `Authorization` header that Wrangler's asset upload needs |
 | Staging | **Deployed** (run 48346081328, commit 015c991). D1 `kyn-db-staging` migrated (0000–0002) and seeded with 2,828 rows. Smoke test 11/11. e2e 13/13 with `E2E_BASE_URL` set to staging |
-| Production | **Not deployed.** D1 `kyn-db` exists but is not migrated. Held because of CPU time, below |
+| Production | **Deployed** (run 48355896582, commit 9015b44). D1 `kyn-db` migrated and seeded. Smoke 11/11. Browser check: production D1 matches the shipped catalog, and Discover is answered in the browser |
 
 CPU per request on staging after both fixes (commit a8002cf, 2026-12-09 16:46–16:56 UTC, Workers Analytics per-minute quantiles; the free plan allows 10 ms):
 
