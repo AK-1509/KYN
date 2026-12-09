@@ -173,7 +173,7 @@
       "travel"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -237,7 +237,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "targetMarkets GLOBAL reflects the eSIM product covering 200+ destinations as stated on the page; affiliate eligibility by country not stated. Creators program reward amount not shown in fetched HTML."
+    "notes": "targetMarkets GLOBAL reflects the eSIM product covering 200+ destinations as stated on the page; affiliate eligibility by country not stated. Creators program reward amount not shown in fetched HTML. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "harrys",
@@ -353,7 +353,7 @@
       "travel"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -398,7 +398,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "search_result_only",
-    "notes": "partner.getyourguide.com responded HTTP 200 but content is rendered client-side (no readable text via curl/WebFetch); the 8% minimum commission is from search-result snippets of the official creator page. Partner terms page returned 403. Cookie window not verified. GLOBAL reflects the multi-language partner portal; eligibility by country not confirmed."
+    "notes": "partner.getyourguide.com responded HTTP 200 but content is rendered client-side (no readable text via curl/WebFetch); the 8% minimum commission is from search-result snippets of the official creator page. Partner terms page returned 403. Cookie window not verified. GLOBAL reflects the multi-language partner portal; eligibility by country not confirmed. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "hexclad",
@@ -462,7 +462,7 @@
       "travel"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -507,7 +507,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Lower commission bound and cookie window not stated. GLOBAL reflects the worldwide eSIM product; affiliate eligibility by country not stated. Separate customer referral program (Airmoney credit) not recorded."
+    "notes": "Lower commission bound and cookie window not stated. GLOBAL reflects the worldwide eSIM product; affiliate eligibility by country not stated. Separate customer referral program (Airmoney credit) not recorded. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "booking-com",
@@ -519,7 +519,7 @@
       "travel"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -559,7 +559,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Registration is routed through regional affiliate networks (CJ named on page). Commission rate and cookie window not published on the landing page. GLOBAL reflects the program's regional network sign-up; specific country eligibility not stated."
+    "notes": "Registration is routed through regional affiliate networks (CJ named on page). Commission rate and cookie window not published on the landing page. GLOBAL reflects the program's regional network sign-up; specific country eligibility not stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "skyscanner",
@@ -571,7 +571,7 @@
       "travel"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -635,7 +635,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Commission basis not stated publicly (paid on bookings with supply partners). GLOBAL reflects 'global network' wording; eligibility by country per FAQ not checked."
+    "notes": "Commission basis not stated publicly (paid on bookings with supply partners). GLOBAL reflects 'global network' wording; eligibility by country per FAQ not checked. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "holafly",
@@ -647,7 +647,7 @@
       "travel"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -688,7 +688,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Commission rate not published; tracking is via affiliate discount coupons. GLOBAL reflects the product; affiliate eligibility by country not stated."
+    "notes": "Commission rate not published; tracking is via affiliate discount coupons. GLOBAL reflects the product; affiliate eligibility by country not stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "trip-com",
@@ -700,7 +700,7 @@
       "travel"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -740,7 +740,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Page is mostly client-rendered; terms are from the page title and meta description. Lower commission bound and cookie window not stated. GLOBAL is an assumption."
+    "notes": "Page is mostly client-rendered; terms are from the page title and meta description. Lower commission bound and cookie window not stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "bellroy",

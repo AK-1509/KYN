@@ -5,7 +5,7 @@ import { assumptionsSchema, forecastRequestSchema, toCsv, CONVERSION_FAMILY_LABE
 import { explainRankingChanges, rankHitlist, type Forecast, type HitlistSort } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema } from "../db";
-import { badRequest, body, notFound } from "../middleware/errors";
+import { body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { forecastContext, forecastFor, forecastMany, getOwnedSnapshot, saveSnapshot, snapshotsByIds } from "../services/forecasts";
 import { getOwnedCreator, getVisibleSponsor, loadBenchmarks, loadContacts, loadSponsorBundle } from "../services/workspace";
@@ -239,4 +239,3 @@ forecastRoutes.get("/hitlist/export", async (c) => {
   return new Response(csv, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="kyn-hitlist-${new Date().toISOString().slice(0, 10)}.csv"` } });
 });
 
-export { badRequest };

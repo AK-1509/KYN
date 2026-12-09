@@ -1,5 +1,5 @@
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { z } from "zod";
 import {
   assumptionsSchema,
@@ -11,7 +11,7 @@ import {
   distributionSchema,
   videoInputSchema,
 } from "@kyn/shared";
-import { classifyChannel, classifyOne, TOPIC_TO_NICHE } from "@kyn/intelligence";
+import { classifyChannel, TOPIC_TO_NICHE } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema } from "../db";
 import { badRequest, body, notFound } from "../middleware/errors";
@@ -85,7 +85,7 @@ creatorRoutes.patch("/creators/:id", async (c) => {
   return c.json({ creator: updated });
 });
 
-async function insertVideos(c: Parameters<Parameters<typeof creatorRoutes.post>[1]>[0], creatorId: string, videos: z.infer<typeof videoInputSchema>[], source: string, batchId: string | null) {
+async function insertVideos(c: Context<AppEnv>, creatorId: string, videos: z.infer<typeof videoInputSchema>[], source: string, batchId: string | null) {
   const db = c.var.db;
   const userId = c.var.user!.id;
   const profile = classifyChannel(videos.map((v) => ({ title: v.title, description: v.description, transcript: v.transcript, durationSeconds: v.durationSeconds })));
@@ -306,4 +306,3 @@ creatorRoutes.post("/content/:creatorId/reclassify", async (c) => {
   return c.json({ updated });
 });
 
-export { classifyOne };

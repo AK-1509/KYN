@@ -1,5 +1,5 @@
 import { and, desc, eq, inArray, like, or, sql } from "drizzle-orm";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { z } from "zod";
 import { NICHE_VERTICAL_AFFINITY, extractRequestSchema, sponsorSubmitSchema, industryOfVertical, type ContentNiche } from "@kyn/shared";
 import type { Forecast } from "@kyn/intelligence";
@@ -89,7 +89,7 @@ export function serializeSponsor(s: SponsorRow, programs: ProgramRow[], contacts
   };
 }
 
-async function listSponsors(c: Parameters<Parameters<typeof sponsorRoutes.get>[1]>[0], params: z.infer<typeof listSchema>) {
+async function listSponsors(c: Context<AppEnv>, params: z.infer<typeof listSchema>) {
   const db = c.var.db;
   const userId = c.var.user!.id;
   const conds = [visibleSponsorFilter(userId)];

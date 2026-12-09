@@ -1,5 +1,5 @@
 {
- "catalogVersion": "catalog-c6eb2e1d72",
+ "catalogVersion": "catalog-80ab8d3314",
  "generatedFrom": [
   "consumer_technology.json",
   "education_professional.json",
@@ -126,7 +126,7 @@
     "travel"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -171,7 +171,84 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Lower commission bound and cookie window not stated. GLOBAL reflects the worldwide eSIM product; affiliate eligibility by country not stated. Separate customer referral program (Airmoney credit) not recorded."
+   "notes": "Lower commission bound and cookie window not stated. GLOBAL reflects the worldwide eSIM product; affiliate eligibility by country not stated. Separate customer referral program (Airmoney credit) not recorded. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
+  },
+  {
+   "id": "allbirds",
+   "brandName": "Allbirds",
+   "website": "https://www.allbirds.com/",
+   "description": "Allbirds sells footwear and apparel made with natural materials such as wool and tree fiber.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "apparel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Allbirds Ambassador Program (social creators)",
+     "programType": "ambassador",
+     "status": "verified_open",
+     "network": "Superfiliate",
+     "programUrl": "https://www.allbirds.com/pages/affiliates",
+     "applicationUrl": "https://allbirds.superfiliate.com/portal/signUp",
+     "compensationModels": [
+      "cps_percent",
+      "product_seeding"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "If you're open to promoting Allbirds through your social channels (specifically Instagram, TikTok, or YouTube), we offer a commission on all net sales, as well as the potential to get your hands on some free products.",
+     "termsSourceUrl": "https://www.allbirds.com/pages/affiliates"
+    },
+    {
+     "name": "Allbirds Affiliate Program (publishers)",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Impact",
+     "programUrl": "https://www.allbirds.com/pages/affiliates",
+     "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Allbirds.brand",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "If you'll be promoting through other online mediums such as a publication, email newsletter, podcast, personal blog ... we offer a commission on all net sales.",
+     "termsSourceUrl": "https://www.allbirds.com/pages/affiliates"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "creator_application",
+     "value": "https://allbirds.superfiliate.com/portal/signUp",
+     "sourceUrl": "https://www.allbirds.com/pages/affiliates"
+    },
+    {
+     "type": "affiliate_signup",
+     "value": "https://app.impact.com/campaign-campaign-info-v2/Allbirds.brand",
+     "sourceUrl": "https://www.allbirds.com/pages/affiliates"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.allbirds.com/pages/affiliates",
+     "title": "Affiliate Program | Ambassadors & Publications | Allbirds",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Commission rates and cookie windows not published. Application links were found in page markup (Superfiliate for social creators incl. YouTube; Impact for publishers)."
   },
   {
    "id": "prime-video",
@@ -485,7 +562,7 @@
      "programUrl": "https://athleticbrewing.com/pages/affiliates",
      "applicationUrl": "https://app.impact.com/advertiser-campaign-info/Athletic-Brewing-Co.brand?lang=en&c=VbBlRpDVCJqCuKwCCQJXncP_MmMcwQuX",
      "compensationModels": [
-      "cps_percent"
+      "unknown"
      ],
      "commissionRatePct": null,
      "commissionRateMaxPct": null,
@@ -514,7 +591,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Commission rate not published. 'non_alcoholic_beverages' is a new vertical slug. Compensation type (percent vs flat) not stated; cps_percent is an assumption based on 'commission on sales'."
+   "notes": "Commission rate and type not published."
   },
   {
    "id": "audible",
@@ -918,6 +995,59 @@
    "notes": "Commission percentage not stated. Payout threshold $50 via Impact. Creator applications appear to route via a GRIN portal linked on the page."
   },
   {
+   "id": "bellroy",
+   "brandName": "Bellroy",
+   "website": "https://bellroy.com/",
+   "description": "Bellroy is an Australian brand selling wallets, bags, phone cases and other everyday carry accessories.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "apparel",
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Bellroy Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Rakuten",
+     "programUrl": "https://bellroy.com/affiliate-program",
+     "applicationUrl": "https://signup.linkshare.com/publishers/registration/landing?mid=43345",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": 7,
+     "commissionRateMaxPct": 7,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "7% The commission rate for you on sales from bellroy.com. ... Click below to visit our US affiliate network, Rakuten.",
+     "termsSourceUrl": "https://bellroy.com/affiliate-program"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://signup.linkshare.com/publishers/registration/landing?mid=43345",
+     "sourceUrl": "https://bellroy.com/affiliate-program"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://bellroy.com/affiliate-program",
+     "title": "Affiliate Program | Bellroy",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Cookie window not stated on the official page. US network is Rakuten (LinkShare signup)."
+  },
+  {
    "id": "bitdefender",
    "brandName": "Bitdefender",
    "website": "https://www.bitdefender.com/",
@@ -1037,6 +1167,58 @@
    "notes": "Help-center article fetched; the partner signup page (blinkist.com/en/affiliates) returned a Cloudflare challenge. 'Revenue share' recorded as recurring_percent but whether it recurs beyond the first payment is not explicitly stated. The same article also mentions 'various commission schemes from one-time payouts ... to long-term revenue share models'. Network not named."
   },
   {
+   "id": "booking-com",
+   "brandName": "Booking.com",
+   "website": "https://www.booking.com/",
+   "description": "Booking.com is an online travel agency for booking accommodations, plus flights, car rentals and attractions.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Booking.com Affiliate Partner Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "CJ",
+     "programUrl": "https://www.booking.com/affiliate-program/v2/index.html",
+     "applicationUrl": "https://www.booking.com/affiliate-program/v2/index.html",
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Start earning commission by promoting Booking.com travel offerings – register today with our official affiliate networks ... Select your region and complete your registration with CJ ... Earn a commission on qualified bookings.",
+     "termsSourceUrl": "https://www.booking.com/affiliate-program/v2/index.html"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://www.booking.com/affiliate-program/v2/index.html",
+     "sourceUrl": "https://www.booking.com/affiliate-program/v2/index.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.booking.com/affiliate-program/v2/index.html",
+     "title": "Affiliate Program by Booking.com",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Registration is routed through regional affiliate networks (CJ named on page). Commission rate and cookie window not published on the landing page. GLOBAL reflects the program's regional network sign-up; specific country eligibility not stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
+  },
+  {
    "id": "boot-dev",
    "brandName": "Boot.dev",
    "website": "https://www.boot.dev/",
@@ -1046,7 +1228,7 @@
     "coding_education"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -1091,7 +1273,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Application is by email to affiliates@boot.dev (address shown on official page). Commission rate not published. Payout threshold conflicts: program page says $250, terms page says $20. Compensation type assumed percent; not explicitly stated. GLOBAL is an assumption."
+   "notes": "Application is by email to affiliates@boot.dev (address shown on official page). Commission rate not published. Payout threshold conflicts: program page says $250, terms page says $20. Compensation type assumed percent; not explicitly stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "brilliant",
@@ -1201,6 +1383,53 @@
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
    "notes": "Commission and cookie terms not published on the partners page; they are presumably shown inside CJ after joining. Market coverage of the affiliate program not stated."
+  },
+  {
+   "id": "calm",
+   "brandName": "Calm",
+   "website": "https://www.calm.com/",
+   "description": "Calm is a subscription app offering guided meditation, sleep stories and relaxation audio.",
+   "industry": "fitness_nutrition_wellness",
+   "productVerticals": [
+    "wellness_apps",
+    "sleep"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Calm Affiliate Program",
+     "programType": "affiliate",
+     "status": "unavailable",
+     "network": null,
+     "programUrl": "https://support.calm.com/hc/en-us/articles/360000077354-Does-Calm-Have-an-Affiliate-Program-",
+     "applicationUrl": null,
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": null,
+     "termsExcerpt": "Calm does not currently have an active affiliate program. ... Interested partners can fill out our Affiliate Interest Form.",
+     "termsSourceUrl": "https://support.calm.com/hc/en-us/articles/360000077354-Does-Calm-Have-an-Affiliate-Program-"
+    }
+   ],
+   "products": [],
+   "contacts": [],
+   "sources": [
+    {
+     "url": "https://support.calm.com/hc/en-us/articles/360000077354-Does-Calm-Have-an-Affiliate-Program-",
+     "title": "Does Calm Have an Affiliate Program? | Calm Help Center",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "search_result_only",
+   "notes": "support.calm.com and calm.com returned bot-protection pages to curl; status from search-result snippet of the official help article stating no active program (interest form only; form URL not captured). Third-party directories listing Impact/Awin terms were not used."
   },
   {
    "id": "clickup",
@@ -1374,6 +1603,59 @@
    "notes": "Official Creator Program page (corsair.com/us/en/s/creator-program) exists per search results (lists 'Affiliate Tools' among benefits) but returned a Cloudflare challenge to curl and WebFetch; not bypassed. Status kept historical until the program page can be verified. verificationMethod: evidence is a fetched third-party sponsorship tracker page (closest enum value used)."
   },
   {
+   "id": "cotopaxi",
+   "brandName": "Cotopaxi",
+   "website": "https://www.cotopaxi.com/",
+   "description": "Cotopaxi is a certified B Corp outdoor brand selling backpacks, jackets and outdoor apparel.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "apparel",
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Cotopaxi Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Impact",
+     "programUrl": "https://www.cotopaxi.com/pages/affiliates",
+     "applicationUrl": "https://app.impact.com/advertiser-advertiser-info/Cotopaxi.brand",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": 14,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": 30,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Dynamic commision up to 14% on product sales. 30-day cookie window. Increased commissions or bonuses for special sales incentives.",
+     "termsSourceUrl": "https://www.cotopaxi.com/pages/affiliates"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://app.impact.com/advertiser-advertiser-info/Cotopaxi.brand",
+     "sourceUrl": "https://www.cotopaxi.com/pages/affiliates"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.cotopaxi.com/pages/affiliates",
+     "title": "Affiliate Program – Cotopaxi",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Page text says the program was built with Partnerize, but the join link points to Impact; network recorded as Impact based on the live link. Lower commission bound not stated."
+  },
+  {
    "id": "coursera",
    "brandName": "Coursera",
    "website": "https://www.coursera.org/",
@@ -1383,7 +1665,7 @@
     "online_courses"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -1423,7 +1705,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Subscription purchases commission only on the first month. GLOBAL is an assumption from Coursera's worldwide availability; program eligibility by country not stated."
+   "notes": "Subscription purchases commission only on the first month. GLOBAL is an assumption from Coursera's worldwide availability; program eligibility by country not stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "crunchyroll",
@@ -2068,7 +2350,7 @@
     "online_courses"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -2108,7 +2390,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Commission rate not published on the official page ('competitive commission'). Compensation type assumed percent-of-sale; not explicitly stated. GLOBAL is an assumption."
+   "notes": "Commission rate not published on the official page ('competitive commission'). Compensation type assumed percent-of-sale; not explicitly stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "eight-sleep",
@@ -2921,7 +3203,7 @@
     "travel"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -2966,7 +3248,60 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "search_result_only",
-   "notes": "partner.getyourguide.com responded HTTP 200 but content is rendered client-side (no readable text via curl/WebFetch); the 8% minimum commission is from search-result snippets of the official creator page. Partner terms page returned 403. Cookie window not verified. GLOBAL reflects the multi-language partner portal; eligibility by country not confirmed."
+   "notes": "partner.getyourguide.com responded HTTP 200 but content is rendered client-side (no readable text via curl/WebFetch); the 8% minimum commission is from search-result snippets of the official creator page. Partner terms page returned 403. Cookie window not verified. GLOBAL reflects the multi-language partner portal; eligibility by country not confirmed. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
+  },
+  {
+   "id": "gorilla-mind",
+   "brandName": "Gorilla Mind",
+   "website": "https://gorillamind.com/",
+   "description": "Gorilla Mind sells pre-workout, nootropic and energy drink supplements.",
+   "industry": "fitness_nutrition_wellness",
+   "productVerticals": [
+    "supplements",
+    "functional_beverages"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Gorilla Mind Athlete / Ambassador Program",
+     "programType": "ambassador",
+     "status": "verified_open",
+     "network": "in-house",
+     "programUrl": "https://gorillamind.com/pages/affiliate",
+     "applicationUrl": "https://gorillamind.com/pages/affiliate",
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Become an Ambassador ... Please provide the following information to get started as an affiliate.",
+     "termsSourceUrl": "https://gorillamind.com/pages/affiliate"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://gorillamind.com/pages/affiliate",
+     "sourceUrl": "https://gorillamind.com/pages/affiliate"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://gorillamind.com/pages/affiliate",
+     "title": "Earn Money With The Gorilla Mind Athlete Program",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Signup form is embedded on the official page and requires a store account; commission terms are not published publicly."
   },
   {
    "id": "govee",
@@ -3309,6 +3644,68 @@
    "notes": "Only the UK Awin programme was verified; commission not shown publicly. Third-party directories list a US Harry's program on Impact (not verified; not recorded). No official harrys.com affiliate page found."
   },
   {
+   "id": "haus-labs",
+   "brandName": "Haus Labs by Lady Gaga",
+   "website": "https://www.hauslabs.com/",
+   "description": "Haus Labs is a makeup and skincare-infused cosmetics brand founded by Lady Gaga.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "skincare"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Haus Labs Affiliate Partner Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Rakuten",
+     "programUrl": "https://www.hauslabs.com/pages/affiliates",
+     "applicationUrl": "https://signup.linkshare.com/publishers/registration/landing?mid=49024",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Commission on all sales. Increased commission rates for high-performing affiliates. Are you a social influencer or content creator looking to earn commissions? Please reach out to affiliates@hauslabs.com.",
+     "termsSourceUrl": "https://www.hauslabs.com/pages/affiliates"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://signup.linkshare.com/publishers/registration/landing?mid=49024",
+     "sourceUrl": "https://www.hauslabs.com/pages/affiliates"
+    },
+    {
+     "type": "partnership_email",
+     "value": "affiliates@hauslabs.com",
+     "sourceUrl": "https://www.hauslabs.com/pages/affiliates"
+    },
+    {
+     "type": "partnership_email",
+     "value": "hauslabs@accelerationpartners.com",
+     "sourceUrl": "https://www.hauslabs.com/pages/affiliates"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.hauslabs.com/pages/affiliates",
+     "title": "Haus Labs Affiliate Partner Program",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Commission rate and cookie window not published. Second email is the program's agency (Acceleration Partners) as listed on the official page. Vertical 'skincare' used for cosmetics; no makeup-specific slug exists."
+  },
+  {
    "id": "headway",
    "brandName": "Headway",
    "website": "https://makeheadway.com/",
@@ -3606,6 +4003,59 @@
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_network_listing",
    "notes": "Cookie window is inconsistent on the Awin profile: the structured 'Attribution Period' field shows 14 days while the description says '30 Day Default Cookie' (7 days for coupon/cashback/loyalty); cookieDays left null. Separate UK program on Awin (44987) not fetched."
+  },
+  {
+   "id": "holafly",
+   "brandName": "Holafly",
+   "website": "https://esim.holafly.com/",
+   "description": "Holafly sells travel eSIM data plans, including unlimited-data plans, for international destinations.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Holafly Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "in-house",
+     "programUrl": "https://esim.holafly.com/affiliate-program/",
+     "applicationUrl": "https://partners.holafly.com/",
+     "compensationModels": [
+      "unknown",
+      "product_seeding"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "We partner with content creators and creative companies ... Upon joining, you will earn commissions on every sale, and enjoy access to free Holafly products.",
+     "termsSourceUrl": "https://esim.holafly.com/affiliate-program/"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://partners.holafly.com/",
+     "sourceUrl": "https://esim.holafly.com/affiliate-program/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://esim.holafly.com/affiliate-program/",
+     "title": "Holafly Affiliate Program | Earn Commissions",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Commission rate not published; tracking is via affiliate discount coupons. GLOBAL reflects the product; affiliate eligibility by country not stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "hollyland",
@@ -4118,7 +4568,7 @@
     "language_learning"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -4158,7 +4608,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Payout stated as a minimum ('at least $10') per new student's first qualifying purchase. Cookie window not stated. GLOBAL is an assumption."
+   "notes": "Payout stated as a minimum ('at least $10') per new student's first qualifying purchase. Cookie window not stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "jackery",
@@ -4288,6 +4738,58 @@
    "notes": "Bounty amount for Kindle Unlimited could not be reliably mapped from the fetched table text; check Amazon Associates bounty table."
   },
   {
+   "id": "life-is-good",
+   "brandName": "Life is Good",
+   "website": "https://lifeisgood.com/",
+   "description": "Life is Good is a Boston-based apparel brand selling graphic T-shirts, casual clothing and accessories.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "apparel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Life is Good Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Impact",
+     "programUrl": "https://lifeisgood.com/pages/affiliates",
+     "applicationUrl": "https://lifeisgood.com/pages/affiliates",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": 6,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Commission rates start at 6%, but can vary based on brand fit, audience size, engagement rate, and other brand factors. Submit an application below through our affiliate partner, Impact.",
+     "termsSourceUrl": "https://lifeisgood.com/pages/affiliates"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://lifeisgood.com/pages/affiliates",
+     "sourceUrl": "https://lifeisgood.com/pages/affiliates"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lifeisgood.com/pages/affiliates",
+     "title": "Brand: Affiliates | Life is Good",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Application form is embedded on the official page (Impact). Cookie window not stated."
+  },
+  {
    "id": "lilith-games",
    "brandName": "Lilith Games",
    "website": "https://www.lilith.com/",
@@ -4361,7 +4863,7 @@
      "programUrl": "https://liquidiv.grin.live/AffiliatePage",
      "applicationUrl": "https://liquidiv.grin.live/AffiliatePage",
      "compensationModels": [
-      "cps_percent",
+      "unknown",
       "product_seeding"
      ],
      "commissionRatePct": null,
@@ -4396,7 +4898,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Application page is linked from liquid-iv.com site footer. Commission rate and cookie window not stated publicly. compensation model 'cps_percent' assumed from 'earns you commission on each sale' — rate type not specified."
+   "notes": "Application page is linked from liquid-iv.com site footer. Commission rate, type and cookie window not stated publicly ('earns you commission on each sale')."
   },
   {
    "id": "lmnt",
@@ -4582,7 +5084,7 @@
     "wellness_apps"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -4655,7 +5157,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Commission is a one-time 40% of the first subscription payment (not recurring), paid when a referred trial converts; compensation model recorded as cpa_trial with the percentage. targetMarkets GLOBAL is an assumption based on app-store availability—not explicitly stated on the program page; treat with caution."
+   "notes": "Commission is a one-time 40% of the first subscription payment (not recurring), paid when a referred trial converts; compensation model recorded as cpa_trial with the percentage. targetMarkets GLOBAL is an assumption based on app-store availability—not explicitly stated on the program page; treat with caution. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "magic-spoon",
@@ -4708,6 +5210,63 @@
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
    "notes": "Program page states a monthly minimum sales expectation (~$400 revenue). Cookie window not stated. 'functional_foods' is a new vertical slug (high-protein cereal does not fit existing slugs)."
+  },
+  {
+   "id": "magiclinen",
+   "brandName": "MagicLinen",
+   "website": "https://magiclinen.com/",
+   "description": "MagicLinen makes and sells linen bedding, bath textiles, tableware and clothing.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "home_goods"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "MagicLinen Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Impact",
+     "programUrl": "https://magiclinen.com/pages/affiliates",
+     "applicationUrl": "https://app.impact.com/campaign-promo-signup/MagicLinen-Affiliate-Program.brand",
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": null,
+     "termsSourceUrl": null
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://app.impact.com/campaign-promo-signup/MagicLinen-Affiliate-Program.brand",
+     "sourceUrl": "https://magiclinen.com/pages/affiliates"
+    },
+    {
+     "type": "partnership_email",
+     "value": "team@magiclinen.com",
+     "sourceUrl": "https://magiclinen.com/pages/affiliates"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://magiclinen.com/pages/affiliates",
+     "title": "Affiliates | MagicLinen",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Official page links an Impact signup; commission terms are not shown in fetched HTML. team@magiclinen.com is a general team address listed on the page. Market list not stated; US used as default."
   },
   {
    "id": "malwarebytes",
@@ -5303,6 +5862,58 @@
    "notes": "Terms are region-specific (UK FAQ cites up to 10% per search results). Network recorded as Awin based on Myprotein's IE/US FAQ pages per search results; Awin merchant pages found were not active/public. Commission lower bound not stated."
   },
   {
+   "id": "nomatic",
+   "brandName": "NOMATIC",
+   "website": "https://www.nomatic.com/",
+   "description": "NOMATIC designs and sells travel backpacks, luggage and bags.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "NOMATIC.com Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Awin",
+     "programUrl": "https://ui.awin.com/merchant-profile/90033",
+     "applicationUrl": "https://ui.awin.com/publisher-signup/us/awin?advertiser=90033",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": 20,
+     "commissionRateMaxPct": 20,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": 10,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Earn 20% commission with the Nomatic Affiliate Program on AWIN! With an AOV of $250+, 10-day cookies ... Attribution Period (Cookie Length): 10 Days.",
+     "termsSourceUrl": "https://ui.awin.com/merchant-profile/90033"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://ui.awin.com/publisher-signup/us/awin?advertiser=90033",
+     "sourceUrl": "https://ui.awin.com/merchant-profile/90033"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ui.awin.com/merchant-profile/90033",
+     "title": "Awin | NOMATIC.com Affiliate Program",
+     "kind": "network_listing"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_network_listing",
+   "notes": "Per Awin terms (search result), certain discount codes are excluded from commission. AOV figure is the merchant's own claim, not recorded as a term."
+  },
+  {
    "id": "nordpass",
    "brandName": "NordPass",
    "website": "https://nordpass.com/",
@@ -5786,9 +6397,7 @@
     "language_learning"
    ],
    "targetMarkets": [
-    "US",
-    "GB",
-    "CA"
+    "US"
    ],
    "programs": [
     {
@@ -5839,7 +6448,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Commission amount not published. The landing page also links an affiliates.preply.com signup; the page may be older (search metadata suggests ~5 years). Market list reflects an Impact campaign name seen in third-party listings ('UK/US/CA'); not stated on the official page."
+   "notes": "Commission amount not published. The landing page also links an affiliates.preply.com signup; the page may be older (search metadata suggests ~5 years). Markets not stated on the official page; US used as default."
   },
   {
    "id": "proton",
@@ -6591,6 +7200,78 @@
    "notes": "Commission range $4-$10; conversion event (sign up vs premium) not specified on page beyond 'sales and sign ups'. Impact campaign still under legacy Truebill brand name."
   },
   {
+   "id": "ryze",
+   "brandName": "RYZE",
+   "website": "https://www.ryzesuperfoods.com/",
+   "description": "RYZE sells mushroom-based coffee and matcha blends and related functional beverage products, mainly by subscription.",
+   "industry": "fitness_nutrition_wellness",
+   "productVerticals": [
+    "functional_beverages"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "RYZE Brand Ambassador Program",
+     "programType": "ambassador",
+     "status": "verified_open",
+     "network": "Aspire",
+     "programUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor",
+     "applicationUrl": "https://ryzesuperfoods.aspireiq.com/join/brand-ambassador?clientId=BlfJ3oSibcvuuolULofbvJUxn5YtwWH7",
+     "compensationModels": [
+      "unknown",
+      "product_seeding"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "As a RYZE Brand Ambassador you'll create content, spread the mushroom love, and get gifted while doing it. ... Earn commission and potentially grow into a paid partner.",
+     "termsSourceUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor"
+    },
+    {
+     "name": "RYZE Superfoods Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Aspire",
+     "programUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor",
+     "applicationUrl": "https://ryzesuperfoods.aspireiq.com/join/ryze-superfoods-affiliate-program?clientId=BlfJ3oSibcvuuolULofbvJUxn5YtwWH7",
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": null,
+     "termsSourceUrl": null
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "creator_application",
+     "value": "https://ryzesuperfoods.aspireiq.com/join/brand-ambassador?clientId=BlfJ3oSibcvuuolULofbvJUxn5YtwWH7",
+     "sourceUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ryzesuperfoods.com/pages/brandambassdor",
+     "title": "Become a RYZE Brand Ambassador",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Direct competitor to Everyday Dose (mushroom coffee). Commission rates not published. The affiliate-program Aspire link was found in the ambassador page markup; its terms were not fetched."
+  },
+  {
    "id": "saily",
    "brandName": "Saily",
    "website": "https://saily.com/",
@@ -6600,7 +7281,7 @@
     "travel"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -6664,7 +7345,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "targetMarkets GLOBAL reflects the eSIM product covering 200+ destinations as stated on the page; affiliate eligibility by country not stated. Creators program reward amount not shown in fetched HTML."
+   "notes": "targetMarkets GLOBAL reflects the eSIM product covering 200+ destinations as stated on the page; affiliate eligibility by country not stated. Creators program reward amount not shown in fetched HTML. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "scentbird",
@@ -6723,6 +7404,67 @@
    "verifiedAt": "2026-12-09",
    "verificationMethod": "search_result_only",
    "notes": "www.scentbird.com returned a Cloudflare challenge; the collaborations email influencer@scentbird.com is listed under 'Collaborations' on the official team/press pages per search-result snippets (not fetched). A Scentbird blog comment (per search) states no affiliate program is currently offered and points to the customer referral program. Third-party directories list an Impact program ($14 per new subscriber) and CueLinks shows it paused; not verified, not recorded. podcast.scentbird.com was reachable."
+  },
+  {
+   "id": "scento",
+   "brandName": "Scento",
+   "website": "https://www.scento.com/",
+   "description": "Scento is a European fragrance subscription service shipping monthly travel-size vials of designer and niche perfumes.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "fragrance",
+    "subscription_boxes"
+   ],
+   "targetMarkets": [
+    "CZ",
+    "DE",
+    "ES",
+    "FR",
+    "GR",
+    "HU",
+    "IT",
+    "PL",
+    "RO"
+   ],
+   "programs": [
+    {
+     "name": "Scento Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "in-house",
+     "programUrl": "https://www.scento.com/affiliate-program",
+     "applicationUrl": "https://www.scento.com/affiliate-program",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": 15,
+     "commissionRateMaxPct": 15,
+     "payoutPerConversionMinor": null,
+     "currency": "EUR",
+     "cookieDays": 30,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Join Scento's affiliate program and earn 15% commission on every sale. ... No cap on earnings, no minimum audience size. 15% Commission per Sale. 30 Day Cookie Window. Free to join.",
+     "termsSourceUrl": "https://www.scento.com/affiliate-program"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://www.scento.com/affiliate-program",
+     "sourceUrl": "https://www.scento.com/affiliate-program"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.scento.com/affiliate-program",
+     "title": "Affiliate Program - Earn 15% Commission | Scento",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Comparable to Scentbird (fragrance subscription) for European audiences. targetMarkets derived from the localized affiliate pages linked from the program page (cz, de, es, fr, gr, hu, it, pl, ro). Earnings claims on the page not recorded."
   },
   {
    "id": "secretlab",
@@ -6922,7 +7664,7 @@
     "online_courses"
    ],
    "targetMarkets": [
-    "GLOBAL"
+    "US"
    ],
    "programs": [
     {
@@ -6967,7 +7709,7 @@
    ],
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
-   "notes": "Commission capped at $34 per new customer. Affiliate contact email is at an agency domain (dmipartners.com) as published on the official page. GLOBAL: affiliate page is localized in multiple languages; country eligibility not explicitly stated."
+   "notes": "Commission capped at $34 per new customer. Affiliate contact email is at an agency domain (dmipartners.com) as published on the official page. GLOBAL: affiliate page is localized in multiple languages; country eligibility not explicitly stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "skullcandy",
@@ -7029,6 +7771,82 @@
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
    "notes": "Commission rate and cookie window not published on page; separate influencer program referenced on the same page."
+  },
+  {
+   "id": "skyscanner",
+   "brandName": "Skyscanner",
+   "website": "https://www.skyscanner.net/",
+   "description": "Skyscanner is a travel metasearch site and app for comparing flights, hotels and car rentals.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Skyscanner Creator Programme",
+     "programType": "creator_partnership",
+     "status": "verified_open",
+     "network": "Impact",
+     "programUrl": "https://www.partners.skyscanner.net/skyscanner-creator-programme",
+     "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Skyscanner.brand",
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "You'll get paid commission when someone you send us goes on to make a booking with one of our flight, Online Travel Agencies (OTA), hotel or car rental supply partners.",
+     "termsSourceUrl": "https://www.partners.skyscanner.net/skyscanner-creator-programme"
+    },
+    {
+     "name": "Skyscanner Affiliate Programme",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Impact",
+     "programUrl": "https://www.partners.skyscanner.net/product/affiliates",
+     "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Skyscanner.brand",
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": 30,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Become a Skyscanner affiliate to earn competitive commission on the traffic you send us. ... we store referral data for 30 days.",
+     "termsSourceUrl": "https://www.partners.skyscanner.net/product/affiliates"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "creator_application",
+     "value": "https://app.impact.com/campaign-campaign-info-v2/Skyscanner.brand",
+     "sourceUrl": "https://www.partners.skyscanner.net/skyscanner-creator-programme"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.partners.skyscanner.net/skyscanner-creator-programme",
+     "title": "Skyscanner Creator Programme",
+     "kind": "official_program"
+    },
+    {
+     "url": "https://www.partners.skyscanner.net/product/affiliates",
+     "title": "Skyscanner Partners | Affiliate programme",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Commission basis not stated publicly (paid on bookings with supply partners). GLOBAL reflects 'global network' wording; eligibility by country per FAQ not checked. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "smallrig",
@@ -7273,6 +8091,59 @@
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
    "notes": "Program closed to new applicants as of fetch date; commissions paid through Impact Radius for existing affiliates."
+  },
+  {
+   "id": "sunspel",
+   "brandName": "Sunspel",
+   "website": "https://us.sunspel.com/",
+   "description": "Sunspel is a British clothing brand making T-shirts, knitwear, underwear and other menswear and womenswear basics.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "apparel"
+   ],
+   "targetMarkets": [
+    "US",
+    "GB"
+   ],
+   "programs": [
+    {
+     "name": "Sunspel Global Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": null,
+     "programUrl": "https://us.sunspel.com/pages/affiliates",
+     "applicationUrl": null,
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": 30,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "To apply, send your website URL/social handles, name, email address, and main audience market to affiliates@sunspel.com. Commission on all eligible global website sales (excludes returns and cancellations). 30 day cookie window.",
+     "termsSourceUrl": "https://us.sunspel.com/pages/affiliates"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "partnership_email",
+     "value": "affiliates@sunspel.com",
+     "sourceUrl": "https://us.sunspel.com/pages/affiliates"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://us.sunspel.com/pages/affiliates",
+     "title": "Affiliates | Sunspel",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Application by email. Page also mentions a Shopify Collabs ambassador route. Commission rate not published."
   },
   {
    "id": "surfshark",
@@ -7540,6 +8411,167 @@
    "verifiedAt": "2026-12-09",
    "verificationMethod": "fetched_official_page",
    "notes": "Page also includes a separate 'UGC Apply' form for creators."
+  },
+  {
+   "id": "tortuga",
+   "brandName": "Tortuga",
+   "website": "https://www.tortugabackpacks.com/",
+   "description": "Tortuga sells carry-on travel backpacks, luggage and packing accessories.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Tortuga Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "AvantLink",
+     "programUrl": "https://www.tortugabackpacks.com/pages/affiliates",
+     "applicationUrl": "https://avantlink.com/signup/affiliate/us?merchant=17145",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": 10,
+     "commissionRateMaxPct": 10,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": 30,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "10% commission ... AvantLink, our affiliate software ... We don't allow coupon sites into our affiliate program. ... Our 30-day tracking window gives your audience plenty of time.",
+     "termsSourceUrl": "https://www.tortugabackpacks.com/pages/affiliates"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://avantlink.com/signup/affiliate/us?merchant=17145",
+     "sourceUrl": "https://www.tortugabackpacks.com/pages/affiliates"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.tortugabackpacks.com/pages/affiliates",
+     "title": "Tortuga's Travel Luggage Affiliate Program",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Coupon sites are excluded from the program."
+  },
+  {
+   "id": "trifecta-nutrition",
+   "brandName": "Trifecta Nutrition",
+   "website": "https://www.trifectanutrition.com/",
+   "description": "Trifecta Nutrition delivers prepared, macro-counted meals and a la carte proteins and sides on a subscription basis, with a companion nutrition app.",
+   "industry": "fitness_nutrition_wellness",
+   "productVerticals": [
+    "meal_kits"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Trifecta Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "Impact",
+     "programUrl": "https://www.trifectanutrition.com/affiliate-partners",
+     "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Trifecta-Meal-Delivery.brand",
+     "compensationModels": [
+      "unknown"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": null,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Competitive Commissions. Earn commission on all qualifying sales generated by links to our store and get real-time conversion tracking on your unique dashboard.",
+     "termsSourceUrl": "https://www.trifectanutrition.com/affiliate-partners"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://app.impact.com/campaign-campaign-info-v2/Trifecta-Meal-Delivery.brand",
+     "sourceUrl": "https://www.trifectanutrition.com/affiliate-partners"
+    },
+    {
+     "type": "partnership_email",
+     "value": "partners@trifectanutrition.com",
+     "sourceUrl": "https://www.trifectanutrition.com/affiliate-partners"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.trifectanutrition.com/affiliate-partners",
+     "title": "Trifecta Affiliate Partners",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Commission rate and cookie window not published on the official page."
+  },
+  {
+   "id": "trip-com",
+   "brandName": "Trip.com",
+   "website": "https://www.trip.com/",
+   "description": "Trip.com is an online travel agency for hotels, flights, trains, tours and tickets, part of Trip.com Group.",
+   "industry": "lifestyle_personal_care",
+   "productVerticals": [
+    "travel"
+   ],
+   "targetMarkets": [
+    "US"
+   ],
+   "programs": [
+    {
+     "name": "Trip.com Affiliate Program",
+     "programType": "affiliate",
+     "status": "verified_open",
+     "network": "in-house",
+     "programUrl": "https://www.trip.com/partners/",
+     "applicationUrl": "https://www.trip.com/partners/",
+     "compensationModels": [
+      "cps_percent"
+     ],
+     "commissionRatePct": null,
+     "commissionRateMaxPct": 7,
+     "payoutPerConversionMinor": null,
+     "currency": null,
+     "cookieDays": null,
+     "conversionEvent": "purchase",
+     "termsExcerpt": "Trip.com Affiliate Program - Join us and start earning up to 7% commission. Earn commissions from 1.7 million accommodation options, flights with 600+ airlines, trains, tours & tickets, and more.",
+     "termsSourceUrl": "https://www.trip.com/partners/"
+    }
+   ],
+   "products": [],
+   "contacts": [
+    {
+     "type": "affiliate_signup",
+     "value": "https://www.trip.com/partners/",
+     "sourceUrl": "https://www.trip.com/partners/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.trip.com/partners/",
+     "title": "Trip.com Affiliate Program",
+     "kind": "official_program"
+    }
+   ],
+   "verifiedAt": "2026-12-09",
+   "verificationMethod": "fetched_official_page",
+   "notes": "Page is mostly client-rendered; terms are from the page title and meta description. Lower commission bound and cookie window not stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
    "id": "udemy",

@@ -14,6 +14,66 @@
     "recordedAt": "2026-12-09",
     "sha256": "98cf740e1163d1e0314e995db6912d07fa0562eed66debc38d794de579951120"
   },
+  "rees46/cosmetics/2019-Dec.csv.gz": {
+    "bytes": 77445641,
+    "recordedAt": "2026-12-09",
+    "sha256": "f1be98b6d204c6500a873c0889efc05a063d8804e3e096309305f1b609aa2665"
+  },
+  "rees46/cosmetics/2019-Nov.csv.gz": {
+    "bytes": 101852773,
+    "recordedAt": "2026-12-09",
+    "sha256": "05dc46bf7da6e3bacba66f406a80ad538a7304a38159ec126c29ea78387a3137"
+  },
+  "rees46/cosmetics/2019-Oct.csv.gz": {
+    "bytes": 87330634,
+    "recordedAt": "2026-12-09",
+    "sha256": "c6b2c2871f8b800157e173cfeedd146483305c7d8a4e6d3395fb88aeff767d16"
+  },
+  "rees46/cosmetics/2020-Feb.csv.gz": {
+    "bytes": 90699786,
+    "recordedAt": "2026-12-09",
+    "sha256": "c87fb67bba9a4fe9937267d1d9fea83696c1106954a47efc684c866acec10b67"
+  },
+  "rees46/cosmetics/2020-Jan.csv.gz": {
+    "bytes": 94262251,
+    "recordedAt": "2026-12-09",
+    "sha256": "21c81f5405cc9a8b5b07a35e14640bd799107832076216dcc835d18b057de055"
+  },
+  "rees46/multicategory/2019-Dec.csv.gz": {
+    "bytes": 2951549375,
+    "recordedAt": "2026-12-09",
+    "sha256": "da6710fe2ee8a5034ae3d442c6da1b1c5c0b355505eb3a9af14b60774b376dc2"
+  },
+  "rees46/multicategory/2019-Nov.csv.gz": {
+    "bytes": 2890421023,
+    "recordedAt": "2026-12-09",
+    "sha256": "7d9932fdf2667f3d800655f55a623d7f71b22ff8d606da55bf93cfc307ebf213"
+  },
+  "rees46/multicategory/2019-Oct.csv.gz": {
+    "bytes": 1741928540,
+    "recordedAt": "2026-12-09",
+    "sha256": "8ebca1ad741295297368f2cf0315e3f36853a1a11768fb16babf8c9b83838147"
+  },
+  "rees46/multicategory/2020-Apr.csv.gz": {
+    "bytes": 2929933389,
+    "recordedAt": "2026-12-09",
+    "sha256": "dfd72e204870800f0c4c3688f37a4297b445f982e34869412a60ffc17e8b13bb"
+  },
+  "rees46/multicategory/2020-Feb.csv.gz": {
+    "bytes": 2347087112,
+    "recordedAt": "2026-12-09",
+    "sha256": "e156cce8dce56957622e2bf5efa180daed8827e1bb123a713e09864a77086345"
+  },
+  "rees46/multicategory/2020-Jan.csv.gz": {
+    "bytes": 2390063923,
+    "recordedAt": "2026-12-09",
+    "sha256": "5fa680c3c1951ab323b521392fa8413ac5440a21e629cc6df54d1889dd54d951"
+  },
+  "rees46/multicategory/2020-Mar.csv.gz": {
+    "bytes": 2417362205,
+    "recordedAt": "2026-12-09",
+    "sha256": "aeb0b473c4d66faf1d152d171e1421e9982873c59c1f3044767ecf7d3d790fdc"
+  },
   "reports/agentio_2026_playbook.pdf": {
     "bytes": 6314870,
     "recordedAt": "2026-12-09",

@@ -9,7 +9,7 @@
       "online_courses"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -54,7 +54,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Commission capped at $34 per new customer. Affiliate contact email is at an agency domain (dmipartners.com) as published on the official page. GLOBAL: affiliate page is localized in multiple languages; country eligibility not explicitly stated."
+    "notes": "Commission capped at $34 per new customer. Affiliate contact email is at an agency domain (dmipartners.com) as published on the official page. GLOBAL: affiliate page is localized in multiple languages; country eligibility not explicitly stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "coursera",
@@ -66,7 +66,7 @@
       "online_courses"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -106,7 +106,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Subscription purchases commission only on the first month. GLOBAL is an assumption from Coursera's worldwide availability; program eligibility by country not stated."
+    "notes": "Subscription purchases commission only on the first month. GLOBAL is an assumption from Coursera's worldwide availability; program eligibility by country not stated. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "edx",
@@ -118,7 +118,7 @@
       "online_courses"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -158,7 +158,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Commission rate not published on the official page ('competitive commission'). Compensation type assumed percent-of-sale; not explicitly stated. GLOBAL is an assumption."
+    "notes": "Commission rate not published on the official page ('competitive commission'). Compensation type assumed percent-of-sale; not explicitly stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "italki",
@@ -170,7 +170,7 @@
       "language_learning"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -210,7 +210,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Payout stated as a minimum ('at least $10') per new student's first qualifying purchase. Cookie window not stated. GLOBAL is an assumption."
+    "notes": "Payout stated as a minimum ('at least $10') per new student's first qualifying purchase. Cookie window not stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "boot-dev",
@@ -222,7 +222,7 @@
       "coding_education"
     ],
     "targetMarkets": [
-      "GLOBAL"
+      "US"
     ],
     "programs": [
       {
@@ -267,7 +267,7 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Application is by email to affiliates@boot.dev (address shown on official page). Commission rate not published. Payout threshold conflicts: program page says $250, terms page says $20. Compensation type assumed percent; not explicitly stated. GLOBAL is an assumption."
+    "notes": "Application is by email to affiliates@boot.dev (address shown on official page). Commission rate not published. Payout threshold conflicts: program page says $250, terms page says $20. Compensation type assumed percent; not explicitly stated. GLOBAL is an assumption. targetMarkets set to US only because global/multi-country affiliate eligibility is not explicitly stated on the fetched page; the product itself is sold internationally."
   },
   {
     "id": "educative",
@@ -768,9 +768,7 @@
       "language_learning"
     ],
     "targetMarkets": [
-      "US",
-      "GB",
-      "CA"
+      "US"
     ],
     "programs": [
       {
@@ -821,6 +819,6 @@
     ],
     "verifiedAt": "2026-12-09",
     "verificationMethod": "fetched_official_page",
-    "notes": "Commission amount not published. The landing page also links an affiliates.preply.com signup; the page may be older (search metadata suggests ~5 years). Market list reflects an Impact campaign name seen in third-party listings ('UK/US/CA'); not stated on the official page."
+    "notes": "Commission amount not published. The landing page also links an affiliates.preply.com signup; the page may be older (search metadata suggests ~5 years). Markets not stated on the official page; US used as default."
   }
 ]

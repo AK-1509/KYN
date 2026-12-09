@@ -10,6 +10,7 @@ import { index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-or
 
 const id = () => text("id").primaryKey();
 const createdAt = () => text("created_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`);
+const updatedAt = () => text("updated_at").notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`);
 const json = <T>(name: string) => text(name, { mode: "json" }).$type<T>();
 
 export const users = sqliteTable("users", {
@@ -55,7 +56,7 @@ export const creatorProfiles = sqliteTable(
     version: integer("version").notNull().default(1),
     isDemo: integer("is_demo", { mode: "boolean" }).notNull().default(false),
     createdAt: createdAt(),
-    updatedAt: createdAt(),
+    updatedAt: updatedAt(),
   },
   (t) => [index("creator_profiles_user_idx").on(t.userId)],
 );
@@ -184,7 +185,7 @@ export const sponsors = sqliteTable(
     verificationMethod: text("verification_method"),
     notes: text("notes"),
     createdAt: createdAt(),
-    updatedAt: createdAt(),
+    updatedAt: updatedAt(),
   },
   (t) => [index("sponsors_owner_idx").on(t.ownerUserId), index("sponsors_industry_idx").on(t.industry), index("sponsors_name_idx").on(t.brandName)],
 );
@@ -363,7 +364,7 @@ export const outreachOpportunities = sqliteTable(
     lastContactedAt: text("last_contacted_at"),
     closedReason: text("closed_reason"),
     createdAt: createdAt(),
-    updatedAt: createdAt(),
+    updatedAt: updatedAt(),
   },
   (t) => [uniqueIndex("opportunity_creator_sponsor").on(t.creatorId, t.sponsorId), index("opportunity_user_stage_idx").on(t.userId, t.stage)],
 );
