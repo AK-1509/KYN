@@ -15,15 +15,16 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 /* Dimensional product visual                                         */
 /* ------------------------------------------------------------------ */
 
-function Plane({ children, className, depth, delay, label }: { children: ReactNode; className?: string; depth: number; delay: number; label: string }) {
+/** `rise` and `duration` shrink along the pipeline so the planes land as one wave, not a metronome. */
+function Plane({ children, className, depth, delay, rise = 60, duration = 0.7, label }: { children: ReactNode; className?: string; depth: number; delay: number; rise?: number; duration?: number; label: string }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={cn("absolute rounded-[14px] border border-white/70 bg-white/95 p-4 shadow-[0_1px_2px_rgb(41_52_73/0.06),0_18px_40px_-12px_rgb(41_52_73/0.22)]", className)}
       style={{ transformStyle: "preserve-3d" }}
-      initial={reduce ? false : { opacity: 0, transform: `translateZ(${depth - 60}px)` }}
+      initial={reduce ? false : { opacity: 0, transform: `translateZ(${depth - rise}px)` }}
       animate={{ opacity: 1, transform: `translateZ(${depth}px)` }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+      transition={{ duration, delay, ease: EASE }}
       aria-label={label}
     >
       {children}
@@ -63,7 +64,7 @@ function ProductVisual() {
         <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX: rotate, rotateZ: -32 }}>
         {/* base grid */}
         <div className="absolute inset-[-8%] rounded-[28px] bg-[linear-gradient(#dfe3f1_1px,transparent_1px),linear-gradient(90deg,#dfe3f1_1px,transparent_1px)] bg-[size:28px_28px] opacity-60 [mask-image:radial-gradient(closest-side,black,transparent)]" />
-        <Plane depth={0} delay={0.05} label="Audience" className="top-[2%] left-[4%] w-[46%]">
+        <Plane depth={0} delay={0.12} label="Audience" className="top-[2%] left-[4%] w-[46%]">
           <PlaneTitle step="1 · Audience">Who watches</PlaneTitle>
           <div className="flex flex-col gap-2">
             {geo.map((g) => (
@@ -76,7 +77,7 @@ function ProductVisual() {
             ))}
           </div>
         </Plane>
-        <Plane depth={46} delay={0.18} label="Sponsor discovery" className="top-[12%] right-[2%] w-[48%]">
+        <Plane depth={46} delay={0.25} rise={50} duration={0.65} label="Sponsor discovery" className="top-[12%] right-[2%] w-[48%]">
           <PlaneTitle step="2 · Discover">Sponsors that fit</PlaneTitle>
           <div className="flex flex-col gap-2">
             {sponsors.map((s) => (
@@ -90,7 +91,7 @@ function ProductVisual() {
             ))}
           </div>
         </Plane>
-        <Plane depth={92} delay={0.31} label="Projected conversions" className="bottom-[16%] left-[10%] w-[46%]">
+        <Plane depth={92} delay={0.35} rise={40} duration={0.6} label="Projected conversions" className="bottom-[16%] left-[10%] w-[46%]">
           <PlaneTitle step="3 · Predict">Projected funnel</PlaneTitle>
           <div className="flex items-end gap-2">
             {[
@@ -109,7 +110,7 @@ function ProductVisual() {
             <span>Approved</span>
           </div>
         </Plane>
-        <Plane depth={138} delay={0.44} label="Commercial outcome" className="right-[6%] bottom-[4%] w-[40%]">
+        <Plane depth={138} delay={0.42} rise={40} duration={0.6} label="Commercial outcome" className="right-[6%] bottom-[4%] w-[40%]">
           <PlaneTitle step="4 · Earn">Outcome</PlaneTitle>
           <div className="tnum text-[26px] leading-none font-semibold tracking-[-0.02em] text-ink">$1,840</div>
           <div className="mt-1.5 text-[11px] text-ink-2">Expected net · illustrative</div>
@@ -204,10 +205,10 @@ export default function Landing() {
             >
               Find sponsors your audience will actually buy from.
             </motion.h1>
-            <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1, ease: EASE }} className="mt-5 max-w-[54ch] text-[17px] leading-[27px] text-ink-2">
+            <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.09, ease: EASE }} className="mt-5 max-w-[54ch] text-[17px] leading-[27px] text-ink-2">
               KYN analyzes your content, audience and industry conversion benchmarks to discover potential sponsors, predict partnership earnings and help you secure better brand deals.
             </motion.p>
-            <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.18, ease: EASE }} className="mt-8 flex flex-wrap gap-3">
+            <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15, ease: EASE }} className="mt-8 flex flex-wrap gap-3">
               <ButtonLink to={signedIn ? "/app/discover" : "/signup"} size="lg">
                 Discover my sponsors <ArrowRight />
               </ButtonLink>

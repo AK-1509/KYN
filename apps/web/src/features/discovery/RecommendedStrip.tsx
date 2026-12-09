@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { EASE_OUT, useArrivesFromSkeleton, waveDelay } from "@/lib/motion";
 import { CONVERSION_FAMILIES, verticalLabel } from "@kyn/shared";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, Sparkles } from "lucide-react";
@@ -14,6 +15,8 @@ export function RecommendedStrip({ creatorId, demo }: { creatorId: string; demo:
   const reduce = useReducedMotion();
   const key = useKey("sponsors", "recommend", creatorId);
   const q = useQuery({ queryKey: key, queryFn: () => api.post<RecommendPayload>("/discovery/recommend", { creatorId, limit: 6 }), staleTime: 60_000 });
+
+  const arrive = useArrivesFromSkeleton(!!q.data) && !reduce;
 
   if (q.error) return null; // Recommendations are optional; the full list below still works.
   const d = q.data;
@@ -57,9 +60,9 @@ export function RecommendedStrip({ creatorId, demo }: { creatorId: string; demo:
                 <motion.li
                   key={s.id}
                   className="w-64 shrink-0"
-                  initial={reduce ? false : { opacity: 0, y: 6 }}
+                  initial={arrive ? { opacity: 0, y: 6 } : false}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.22, delay: i * 0.04, ease: [0.23, 1, 0.32, 1] }}
+                  transition={{ duration: 0.22, delay: waveDelay(i), ease: EASE_OUT }}
                 >
                   <Link
                     to={`/app/discover/${s.id}`}

@@ -11,6 +11,7 @@ import { useActiveCreator, useKey } from "@/hooks/queries";
 import { api, qs } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { dateShort, money, num, relativeDays } from "@/lib/format";
+import { EASE_OUT, useArrivesFromSkeleton, waveDelay } from "@/lib/motion";
 import type { Forecast } from "@/lib/types";
 import { useSession } from "@/stores/session";
 
@@ -42,6 +43,7 @@ export default function Overview() {
   const key = useKey("overview", creator?.id);
   const q = useQuery({ queryKey: key, queryFn: () => api.get<OverviewData>(`/overview${qs({ creatorId: creator?.id })}`), enabled: !!creator });
   const d = q.data;
+  const arrive = useArrivesFromSkeleton(!!d) && !reduce;
   const now = mode === "demo" && d ? new Date(`${d.today}T12:00:00Z`) : new Date();
 
   return (
@@ -76,7 +78,7 @@ export default function Overview() {
               ) : d.nextActions.length ? (
                 <ul>
                   {d.nextActions.map((a, i) => (
-                    <motion.li key={a.kind} initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, delay: i * 0.04, ease: [0.23, 1, 0.32, 1] }}>
+                    <motion.li key={a.kind} initial={arrive ? { opacity: 0, y: 4 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, delay: waveDelay(i), ease: EASE_OUT }}>
                       <Link to={a.href} className="group flex min-h-12 items-center gap-3 rounded-input px-3 py-2 transition-colors hover-fine:hover:bg-sunken">
                         <span className="grid size-8 shrink-0 place-items-center rounded-input bg-primary-soft text-primary [&_svg]:size-4">{ACTION_ICON[a.kind] ?? <ArrowRight />}</span>
                         <span className="flex-1 text-body text-ink">{a.label}</span>

@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { CONTENT_NICHES, mapHeaders, NICHE_KEYS, parseNumericCell, sanitizeCell, VIDEO_CSV_ALIASES, type ContentNiche } from "@kyn/shared";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { EASE_OUT } from "@/lib/motion";
 import Papa from "papaparse";
 import { ArrowLeft, ArrowRight, Check, FileSpreadsheet, FlaskConical, PencilLine, Upload, Youtube } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode } from "react";
@@ -85,6 +86,7 @@ export default function OnboardingPage() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [step, setStep] = useState(0);
+  const [dir, setDir] = useState(1);
   const [source, setSource] = useState<Source>("manual");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -189,7 +191,10 @@ export default function OnboardingPage() {
     }
   };
 
-  const go = (d: number) => setStep((s) => Math.min(STEPS.length - 1, Math.max(0, s + d)));
+  const go = (d: number) => {
+    setDir(d < 0 ? -1 : 1);
+    setStep((s) => Math.min(STEPS.length - 1, Math.max(0, s + d)));
+  };
 
   return (
     <div className="min-h-dvh bg-canvas">
@@ -213,8 +218,18 @@ export default function OnboardingPage() {
           ))}
         </ol>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={step} initial={reduce ? false : { opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, x: -8 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}>
+        {/* Sequence, not crossfade: the two forms differ in height. Direction follows the action (Next
+            enters from the right, Back from the left); `custom` gives the exiting step the new direction. */}
+        <AnimatePresence mode="wait" initial={false} custom={dir}>
+          <motion.div
+            key={step}
+            custom={dir}
+            variants={stepVariants}
+            initial={reduce ? false : "enter"}
+            animate="center"
+            exit={reduce ? "fade" : "exit"}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+          >
             {step === 0 ? (
               <section>
                 <h1 className="text-display font-semibold">How would you like to start?</h1>
@@ -462,3 +477,10 @@ export default function OnboardingPage() {
     </div>
   );
 }
+
+const stepVariants = {
+  enter: (d: number) => ({ opacity: 0, x: 12 * d }),
+  center: { opacity: 1, x: 0 },
+  exit: (d: number) => ({ opacity: 0, x: -8 * d, transition: { duration: 0.12, ease: EASE_OUT } }),
+  fade: { opacity: 0, transition: { duration: 0.12 } },
+};
