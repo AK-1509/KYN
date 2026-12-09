@@ -1,0 +1,11 @@
+group,kyn_vertical,sp_view_to_purchase,sp_viewed,sp_viewed_purchased,session_group_view_to_purchase,cart_to_purchase_sp,share_purchases_without_cart,share_purchases_without_view,up7_view_to_purchase,up7_viewed,up7_viewed_purchased,up7_cart_to_purchase
+all_store,,0.028806,8336421,240140,0.027292,0.129051,0.510782,0.812138,0.058489,5562575,325348,0.226747
+audio,audio,,0,0,,,,,,0,0,
+computing_accessories,computing_accessories,,0,0,,,,,,0,0,
+cameras_creator_gear,cameras_creator_gear,,0,0,,,,,,0,0,
+fitness_equipment,fitness_equipment,,0,0,,,,,,0,0,
+apparel,apparel,0.038775,18285,709,0.071187,0.182033,0.485431,0.856536,0.077592,12772,991,0.311024
+grooming,grooming,0.008036,3982,32,0.009747,0.112583,0.413793,0.448276,0.013780,2540,35,0.190045
+home_goods,home_goods,0.012201,35818,437,0.014735,0.130207,0.464261,0.696738,0.023025,23540,542,0.219232
+ctx_smartphone,,,0,0,,,,,,0,0,
+ctx_category_code_missing,,0.029054,8139696,236487,0.027592,0.128492,0.511614,0.812498,0.059052,5432481,320801,0.226024

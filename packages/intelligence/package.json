@@ -1,0 +1,4 @@
+{ "name": "@kyn/intelligence", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts", "./benchmarks/registry.json": "./benchmarks/registry.json" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "@kyn/shared": "workspace:*" } }

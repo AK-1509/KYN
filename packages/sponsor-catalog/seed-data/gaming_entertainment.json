@@ -1,0 +1,1624 @@
+[
+  {
+    "id": "raid-shadow-legends",
+    "brandName": "RAID: Shadow Legends (Plarium)",
+    "website": "https://raidshadowlegends.com",
+    "description": "Free-to-play collectible-hero RPG for mobile and PC published by Plarium; monetized through in-app purchases.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "mobile_games"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Plarium Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://plarium.com/en/partners/",
+        "applicationUrl": "https://plarium.com/en/partners/",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Accepting New Partners — Limited Spots... Direct Advertiser. No Networks... your installs keep paying months after acquisition. We accept most major performance traffic sources, including paid social, Google/UAC, native, and YouTube.",
+        "termsSourceUrl": "https://plarium.com/en/partners/"
+      },
+      {
+        "name": "RAID: Shadow Legends Global Partner Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://raidshadowlegends.com/content-creators/",
+        "applicationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSffP-UP3bVHtNiqZYyjaoAn_uJt4b1fMZx0gRYIk6GuoT3V5A/viewform?usp=sf_link",
+        "compensationModels": [
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Does the Global Partner Program... give out money? No, our Program provides partners with weekly in-game Rewards, insights from developers... the possibility to arrange audience giveaways.",
+        "termsSourceUrl": "https://raidshadowlegends.com/content-creators/"
+      },
+      {
+        "name": "RAID: Shadow Legends YouTube sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Raid Shadow Legends has sponsored 221 YouTube channels in 750 videos tracked by SponsorRadar, most recently on December 7, 2026.",
+        "termsSourceUrl": "https://sponsorradar.com/brands/raid-shadow-legends"
+      }
+    ],
+    "products": [
+      {
+        "name": "RAID: Shadow Legends",
+        "vertical": "mobile_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://plarium.com/en/partners/",
+        "sourceUrl": "https://plarium.com/en/partners/"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://docs.google.com/forms/d/e/1FAIpQLSffP-UP3bVHtNiqZYyjaoAn_uJt4b1fMZx0gRYIk6GuoT3V5A/viewform?usp=sf_link",
+        "sourceUrl": "https://raidshadowlegends.com/content-creators/"
+      },
+      {
+        "type": "business_representative",
+        "value": "https://company.plarium.com/en/contacts/",
+        "sourceUrl": "https://plarium.com/en/partners/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://plarium.com/en/partners/",
+        "title": "Plarium Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://raidshadowlegends.com/content-creators/",
+        "title": "Become an Official Raid: Shadow Legends Content Creator",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://sponsorradar.com/brands/raid-shadow-legends",
+        "title": "SponsorRadar: Raid Shadow Legends YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Conversion event is an install/registration (free-to-play game), not a purchase. Plarium affiliate payout terms are not published; page implies install-based acquisition with ongoing LTV-linked payouts. The Global Partner Program pays in-game rewards only (no cash). Paid YouTube integrations are evidenced by third-party tracking (SponsorRadar), not by a public application path; direct sponsorship deal terms are not public."
+  },
+  {
+    "id": "wargaming",
+    "brandName": "Wargaming (World of Tanks)",
+    "website": "https://wargaming.net",
+    "description": "Video game publisher of free-to-play online titles including World of Tanks and World of Warships.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "pc_console_games",
+      "mobile_games"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Wargaming Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://affiliate.wargaming.net/",
+        "applicationUrl": "https://affiliate.wargaming.net/",
+        "compensationModels": [
+          "cpi"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 1700,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "registration",
+        "termsExcerpt": "Earn up to $17 per registration... The program is based on the CPA (Cost Per Action) model: the payouts are made for registrations or different user actions within the games. The amount of money depends on the offer and the user's country.",
+        "termsSourceUrl": "https://affiliate.wargaming.net/"
+      },
+      {
+        "name": "World of Tanks Creators Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://worldoftanks.eu/en/content/guide/community-guides/contributor-program/",
+        "applicationUrl": null,
+        "compensationModels": [
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "registration",
+        "termsExcerpt": "Creators...enjoy a range of benefits like direct contact with Wargaming staff, access to exclusive events, and early access to new updates. To become a Creator, the first step is to apply for the Content Insider role.",
+        "termsSourceUrl": "https://worldoftanks.eu/en/content/guide/community-guides/contributor-program/"
+      }
+    ],
+    "products": [
+      {
+        "name": "World of Tanks",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      },
+      {
+        "name": "World of Warships",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://affiliate.wargaming.net/",
+        "sourceUrl": "https://affiliate.wargaming.net/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://affiliate.wargaming.net/",
+        "title": "Wargaming Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://worldoftanks.eu/en/content/guide/community-guides/contributor-program/",
+        "title": "World of Tanks Creators Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "$17 is the stated maximum per registration; actual CPA varies by offer and user country. Also pays referrers 3% of referred affiliates' payouts. Creators Program offers perks, not monetary compensation (per search snippet of official guide)."
+  },
+  {
+    "id": "hero-wars",
+    "brandName": "Hero Wars (Nexters)",
+    "website": "https://www.nexters.com",
+    "description": "Free-to-play fantasy RPG for browser and mobile from game developer Nexters.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "mobile_games",
+      "pc_console_games"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Hero Wars US Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Awin",
+        "programUrl": "https://ui.awin.com/merchant-profile/129261",
+        "applicationUrl": "https://ui.awin.com/publisher-signup/us/awin?advertiser=129261",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "registration",
+        "termsExcerpt": "Attention Gaming Affiliates! Don't miss out on this incredible opportunity to monetize your Desktop Video Gaming traffic on high CPA! Attribution Period (Cookie Length) 30 Days.",
+        "termsSourceUrl": "https://ui.awin.com/merchant-profile/129261"
+      }
+    ],
+    "products": [
+      {
+        "name": "Hero Wars",
+        "vertical": "mobile_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://ui.awin.com/publisher-signup/us/awin?advertiser=129261",
+        "sourceUrl": "https://ui.awin.com/merchant-profile/129261"
+      },
+      {
+        "type": "partnership_email",
+        "value": "bd@nexters.com",
+        "sourceUrl": "https://www.nexters.com/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ui.awin.com/merchant-profile/129261",
+        "title": "Awin | Hero Wars US Affiliate Program",
+        "kind": "network_listing"
+      },
+      {
+        "url": "https://www.nexters.com/",
+        "title": "Nexters",
+        "kind": "official_site"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "CPA amount not shown on public Awin profile; conversion action assumed registration (CPA for game sign-ups). Search results indicate influencer campaigns require a brief accepted from the Nexters affiliate manager and video pre-approval. bd@nexters.com is a business-development address published on nexters.com."
+  },
+  {
+    "id": "my-games",
+    "brandName": "MY.GAMES",
+    "website": "https://my.games",
+    "description": "Video game publisher and developer of PC and mobile titles (e.g. War Robots).",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "mobile_games",
+      "pc_console_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "MY.GAMES Content Creator Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://creators.my.games/join",
+        "applicationUrl": "https://creators.my.games/join",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "To join the MY.GAMES Content Creator Program you must complete and submit the Join form... acceptance...depends on the game you are attempting to join for. Russia is not among the supported regions.",
+        "termsSourceUrl": "https://creators.my.games/join"
+      }
+    ],
+    "products": [
+      {
+        "name": "MY.GAMES titles",
+        "vertical": "mobile_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://creators.my.games/join",
+        "sourceUrl": "https://creators.my.games/join"
+      },
+      {
+        "type": "partnership_email",
+        "value": "influencers@my.games",
+        "sourceUrl": "https://creators.my.games/join"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://creators.my.games/join",
+        "title": "MY.GAMES Content Creator Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Per-game eligibility; a revenue-sharing creator guide exists on the same site (not fetched). Russia-based creators not accepted. Target markets unspecified."
+  },
+  {
+    "id": "paramount-plus",
+    "brandName": "Paramount+",
+    "website": "https://www.paramountplus.com",
+    "description": "Subscription video streaming service from Paramount offering films, TV series, live sports and news.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "streaming_services"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Paramount+ Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.paramountplus.com/affiliate-faq/",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/ParamountPlus.brand",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Earn money for each new customer you bring to Paramount+... earn commission on both Paramount+ and Paramount+ with SHOWTIME subscriptions plans... Impact Radius, is responsible for tracking and reporting.",
+        "termsSourceUrl": "https://www.paramountplus.com/affiliate-faq/"
+      }
+    ],
+    "products": [
+      {
+        "name": "Paramount+ subscription",
+        "vertical": "streaming_services",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/ParamountPlus.brand",
+        "sourceUrl": "https://www.paramountplus.com/affiliate-faq/"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates-cbsi@cbsinteractive.com",
+        "sourceUrl": "https://www.paramountplus.com/affiliate-faq/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.paramountplus.com/affiliate-faq/",
+        "title": "Paramount+ Affiliate Program FAQ",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission amount, conversion definition (trial vs paid) and cookie window are not on the official page; third-party listings conflict. Compensation recorded as a per-new-customer payment; amount unknown. Markets not stated on page."
+  },
+  {
+    "id": "audible",
+    "brandName": "Audible",
+    "website": "https://www.audible.com",
+    "description": "Amazon-owned audiobook and podcast subscription service.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "audiobooks_media"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Audible via Amazon Associates",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Amazon Associates",
+        "programUrl": "https://www.audible.com/ep/affiliates",
+        "applicationUrl": "https://affiliate-program.amazon.com/",
+        "compensationModels": [
+          "cpa_trial",
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 500,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "trial",
+        "termsExcerpt": "Earn bounty payments when your audience signs up for eligible Audible memberships: $5 for eligible Audible free trial memberships; $10 for eligible paid Audible memberships. Promotional bounty rates may increase up to 4X.",
+        "termsSourceUrl": "https://www.audible.com/ep/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Audible Premium Plus membership",
+        "vertical": "audiobooks_media",
+        "priceMinMinor": 1495,
+        "priceMaxMinor": 1495,
+        "currency": "USD",
+        "sourceUrl": "https://www.audible.com/ep/creator"
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://affiliate-program.amazon.com/",
+        "sourceUrl": "https://www.audible.com/ep/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.audible.com/ep/affiliates",
+        "title": "Affiliates | Recommend Audible & Earn",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ",
+        "title": "Amazon Associates Commission Income Statement",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "US rates shown; other regions run through local Amazon Associates or Awin (per search). Price $14.95/month shown on audible.com creator landing page; page at time of fetch also advertised a promotional $0.99/mo offer."
+  },
+  {
+    "id": "kindle-unlimited",
+    "brandName": "Kindle Unlimited (Amazon)",
+    "website": "https://www.amazon.com/kindleunlimited",
+    "description": "Amazon ebook and audiobook subscription service for Kindle devices and apps.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "audiobooks_media"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Kindle Unlimited bounty via Amazon Associates",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Amazon Associates",
+        "programUrl": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ",
+        "applicationUrl": "https://affiliate-program.amazon.com/",
+        "compensationModels": [
+          "cpa_trial"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "trial",
+        "termsExcerpt": "Bounty-Eligible Program: Kindle Unlimited Free Trial — 'A customer who meets the eligibility requirements signs up for a Kindle Unlimited Free Trial.' Also lists Kindle Unlimited 6/12/24-month membership plans.",
+        "termsSourceUrl": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ"
+      }
+    ],
+    "products": [
+      {
+        "name": "Kindle Unlimited subscription",
+        "vertical": "audiobooks_media",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://affiliate-program.amazon.com/",
+        "sourceUrl": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ",
+        "title": "Amazon Associates Commission Income Statement (bounty events)",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Bounty amount for Kindle Unlimited could not be reliably mapped from the fetched table text; check Amazon Associates bounty table."
+  },
+  {
+    "id": "prime-video",
+    "brandName": "Amazon Prime Video",
+    "website": "https://www.amazon.com/primevideo",
+    "description": "Amazon video streaming service included with Prime membership, with add-on channel subscriptions.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "streaming_services"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Prime Video bounty via Amazon Associates",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Amazon Associates",
+        "programUrl": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ",
+        "applicationUrl": "https://affiliate-program.amazon.com/",
+        "compensationModels": [
+          "cpa_trial"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 200,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "trial",
+        "termsExcerpt": "Prime Video Free Trial (https://www.amazon.com/gp/video/primesignup) — $2.00. Further bounty events for Prime Video add-on subscriptions (free trial and paid) are listed.",
+        "termsSourceUrl": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ"
+      }
+    ],
+    "products": [
+      {
+        "name": "Prime Video",
+        "vertical": "streaming_services",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://affiliate-program.amazon.com/",
+        "sourceUrl": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ",
+        "title": "Amazon Associates Commission Income Statement (bounty events)",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "$2.00 read from the row adjacent to 'Prime Video Free Trial' in the bounty table text; verify in Associates Central."
+  },
+  {
+    "id": "steelseries",
+    "brandName": "SteelSeries",
+    "website": "https://steelseries.com",
+    "description": "Maker of gaming peripherals including headsets, keyboards, mice and controllers.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_peripherals"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "SteelSeries Affiliate Program",
+        "programType": "affiliate",
+        "status": "unavailable",
+        "network": "Impact",
+        "programUrl": "https://steelseries.com/affiliate-program",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 8,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "We're currently not accepting new applications but will update everyone when we reopen the affiliate program... you can earn up to 8% commission on the sale of all SteelSeries products.",
+        "termsSourceUrl": "https://steelseries.com/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "SteelSeries gaming peripherals",
+        "vertical": "gaming_peripherals",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://steelseries.com/affiliate-program",
+        "title": "SteelSeries Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Program closed to new applicants as of fetch date; commissions paid through Impact Radius for existing affiliates."
+  },
+  {
+    "id": "razer",
+    "brandName": "Razer",
+    "website": "https://www.razer.com",
+    "description": "Gaming hardware brand making peripherals, laptops and accessories.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_peripherals"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Razer Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.razer.com/affiliate",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 14,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn up to 15% commission on every sale. Get credited for sales up to 14 days later in 40+ global markets... Influencers and streamers may be selected...after joining the #RazerStreamer Program.",
+        "termsSourceUrl": "https://www.razer.com/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "Razer gaming peripherals",
+        "vertical": "gaming_peripherals",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://www.razer.com/razer-streamer",
+        "sourceUrl": "https://www.razer.com/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.razer.com/affiliate",
+        "title": "Join the Razer Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Non-influencer affiliates apply via the Impact marketplace campaign 'Razer Affiliate Program'; influencers/streamers are routed via the #RazerStreamer program. Rates vary by product. 'GLOBAL' reflects the page's '40+ global markets'."
+  },
+  {
+    "id": "logitech-g",
+    "brandName": "Logitech G",
+    "website": "https://www.logitechg.com",
+    "description": "Logitech's gaming brand for mice, keyboards, headsets, racing wheels and streaming gear.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_peripherals"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Logitech G Creator Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.logitechg.com/en-us/programs/creator-program",
+        "applicationUrl": "https://www.logitechg.com/en-us/programs/creator-program",
+        "compensationModels": [
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Successful applicants will receive Logitech G products, along with a Streamlabs Ultra Trial... Priority consideration for our partner program... host premium giveaways, earn commission, receive premium swag.",
+        "termsSourceUrl": "https://www.logitechg.com/en-us/programs/creator-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Logitech G gaming peripherals",
+        "vertical": "gaming_peripherals",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://www.logitechg.com/en-us/programs/creator-program",
+        "sourceUrl": "https://www.logitechg.com/en-us/programs/creator-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.logitechg.com/en-us/programs/creator-program",
+        "title": "Logitech G Creator Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Product seeding program with a path to a commission-earning partner program. Logitech's general affiliate program (Impact, 4-10% by brand) is recorded under the 'logitech' record in consumer_technology."
+  },
+  {
+    "id": "secretlab",
+    "brandName": "Secretlab",
+    "website": "https://secretlab.co",
+    "description": "Maker of gaming and office chairs and desks sold direct-to-consumer.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_peripherals"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Secretlab Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "CJ",
+        "programUrl": "https://secretlab.co/pages/affiliates",
+        "applicationUrl": "https://public.cj.com/signup/publisher?pageId=2e1173f7-e770-4df9-866b-41617d87db80",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 12,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 7,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn up to 12% commission fee on each sale. 7 days conversion window. Reliable monthly payouts through CJ.",
+        "termsSourceUrl": "https://secretlab.co/pages/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Secretlab gaming chairs",
+        "vertical": "gaming_peripherals",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://public.cj.com/signup/publisher?pageId=2e1173f7-e770-4df9-866b-41617d87db80",
+        "sourceUrl": "https://secretlab.co/pages/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://secretlab.co/pages/affiliates",
+        "title": "Secretlab Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Fetched US site; regional sites may differ. Vertical gaming_peripherals used for gaming chairs."
+  },
+  {
+    "id": "humble-bundle",
+    "brandName": "Humble Bundle",
+    "website": "https://www.humblebundle.com",
+    "description": "Digital storefront selling bundles of games, ebooks and software with a portion of proceeds going to charity.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "pc_console_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Humble Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://promo.humblebundle.com/affiliates",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/AUTO-ASSIGNED-PREFIX-Humble-Bundle-Inc-171311118-1718210155173-2854630514953243244.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Turn your passion for gaming, books, and software into rewards by partnering with Humble on Impact!... earn competitive commissions... Creators and communities across socials and beyond are welcome!",
+        "termsSourceUrl": "https://promo.humblebundle.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Humble Bundle game bundles",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/AUTO-ASSIGNED-PREFIX-Humble-Bundle-Inc-171311118-1718210155173-2854630514953243244.brand",
+        "sourceUrl": "https://promo.humblebundle.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://promo.humblebundle.com/affiliates",
+        "title": "Humble Affiliate Page",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rate not stated on page."
+  },
+  {
+    "id": "opera-gx",
+    "brandName": "Opera GX (Opera)",
+    "website": "https://www.opera.com/gx",
+    "description": "Web browser from Opera designed for gamers, alongside Opera's other desktop and mobile browsers.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_software"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Opera Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "CJ",
+        "programUrl": "https://www.opera.com/opera/affiliate",
+        "applicationUrl": "https://signup.cj.com/member/signup/publisher/?cid=5267626#/branded",
+        "compensationModels": [
+          "cpi"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Every time someone clicks on your affiliate link and downloads the Opera browser, you earn a commission. The rate depends on the traffic your links bring.",
+        "termsSourceUrl": "https://www.opera.com/opera/affiliate"
+      },
+      {
+        "name": "Opera GX creator sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Opera blog (via search): for partnerships with Opera GX, the content creators are contacted via the agencies we work with.",
+        "termsSourceUrl": "https://blogs.opera.com/desktop/?p=7861"
+      }
+    ],
+    "products": [
+      {
+        "name": "Opera GX browser (free)",
+        "vertical": "gaming_software",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://signup.cj.com/member/signup/publisher/?cid=5267626#/branded",
+        "sourceUrl": "https://www.opera.com/opera/affiliate"
+      },
+      {
+        "type": "partnership_email",
+        "value": "distribution@opera.com",
+        "sourceUrl": "https://www.opera.com/opera/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.opera.com/opera/affiliate",
+        "title": "Opera Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://blogs.opera.com/desktop/?p=7861",
+        "title": "Opera Desktop blog (scam warning on creator partnerships)",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Affiliate program covers Opera browsers generally (website partnerships); Opera GX creator sponsorships are arranged via agencies, and Opera has warned about fake sponsorship offers targeting small YouTubers. Blog source seen via search only. New vertical 'gaming_software' (browser) used."
+  },
+  {
+    "id": "epic-games",
+    "brandName": "Epic Games (Support-A-Creator)",
+    "website": "https://www.epicgames.com",
+    "description": "Video game developer and publisher of Fortnite and Rocket League, and operator of the Epic Games Store.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "pc_console_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Support-A-Creator Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://sac.epicgames.com/overview/",
+        "applicationUrl": "https://sac.epicgames.com/overview/",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "You must own and operate a valid, eligible third-party media account with the minimum number of followers Epic specifies... Generally, we only issue payment in amounts over $100 USD.",
+        "termsSourceUrl": "https://legal.epicgames.com/fortnite/eula/sac"
+      }
+    ],
+    "products": [
+      {
+        "name": "Fortnite",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      },
+      {
+        "name": "Rocket League",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://sac.epicgames.com/overview/",
+        "sourceUrl": "https://sac.epicgames.com/overview/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sac.epicgames.com/overview/",
+        "title": "Support-A-Creator overview",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://legal.epicgames.com/fortnite/eula/sac",
+        "title": "Support-A-Creator Program Terms",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Creators earn Payout Awards on purchases by players using their Creator Code; the percentage is not stated in the fetched terms. Overview page is JavaScript-rendered; terms page fetched. Payouts via third-party provider (Hyperwallet per search)."
+  },
+  {
+    "id": "riot-games",
+    "brandName": "Riot Games",
+    "website": "https://www.riotgames.com",
+    "description": "Video game developer and publisher of League of Legends, VALORANT and related titles.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "pc_console_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Riot Games Creator Partner Program",
+        "programType": "creator_partnership",
+        "status": "unavailable",
+        "network": "in-house",
+        "programUrl": "https://creators.riotgames.com/en-us",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Applications for the VALORANT Partner Program are open August 3-28, 2026. Each game's initial open application period lasts about a month.",
+        "termsSourceUrl": "https://creators.riotgames.com/en-us"
+      }
+    ],
+    "products": [
+      {
+        "name": "VALORANT",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      },
+      {
+        "name": "League of Legends",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "partnership_email",
+        "value": "riot-partner-programs@riotgames.com",
+        "sourceUrl": "https://creators.riotgames.com/en-us"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://creators.riotgames.com/en-us",
+        "title": "Riot Games Creator Partner Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Applications run in time-limited windows; none open on 2026-12-09 per page. Wild Rift applications expected 2027. Status set to unavailable until next window."
+  },
+  {
+    "id": "electronic-arts",
+    "brandName": "EA (Support a Creator)",
+    "website": "https://www.ea.com",
+    "description": "Video game publisher of sports, shooter and simulation franchises.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "pc_console_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "EA Support a Creator Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.ea.com/support-a-creator",
+        "applicationUrl": "https://www.ea.com/support-a-creator",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "When users purchase EA designated products using your unique Support a Creator code, creators receive a percentage on those sales subject to the terms of the Support a Creator Program Agreement.",
+        "termsSourceUrl": "https://www.ea.com/support-a-creator/faq"
+      }
+    ],
+    "products": [
+      {
+        "name": "EA games",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://www.ea.com/support-a-creator",
+        "sourceUrl": "https://www.ea.com/support-a-creator/faq"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ea.com/support-a-creator/faq",
+        "title": "EA Support a Creator FAQ",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Percentage not published on FAQ; must be 18+. Join via 'Request to Join' form. Separate EA Creator Network exists for collaborations."
+  },
+  {
+    "id": "warframe",
+    "brandName": "Warframe (Digital Extremes)",
+    "website": "https://www.warframe.com",
+    "description": "Free-to-play online action game developed by Digital Extremes.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "pc_console_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Warframe Creator Program",
+        "programType": "creator_partnership",
+        "status": "unavailable",
+        "network": "in-house",
+        "programUrl": "https://www.warframe.com/en/community/creators",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "As this program is currently operating in an invite-only capacity... The Warframe Creator program adds new members via an invite-only process.",
+        "termsSourceUrl": "https://www.warframe.com/en/community/creators"
+      }
+    ],
+    "products": [
+      {
+        "name": "Warframe",
+        "vertical": "pc_console_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.warframe.com/en/community/creators",
+        "title": "Warframe Creator Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Invite-only; no public application path. Creator perks include creator codes/discount items per page (details not extracted)."
+  },
+  {
+    "id": "andaseat",
+    "brandName": "AndaSeat",
+    "website": "https://www.andaseat.com",
+    "description": "Manufacturer of gaming and ergonomic office chairs.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_peripherals"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "AndaSeat Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "CJ",
+        "programUrl": "https://www.andaseat.com/pages/affiliate-program",
+        "applicationUrl": "https://signup.cj.com/member/signup/publisher/?cid=6936377",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 45,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Up to 15% Industry-leading commission. 45 Days Cookie Duration... Whether you're a traditional publisher, media partner, content blogger, vlogger, social media creator or others, you can be a part of our Andaseat Affiliate.",
+        "termsSourceUrl": "https://www.andaseat.com/pages/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "AndaSeat gaming chairs",
+        "vertical": "gaming_peripherals",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://signup.cj.com/member/signup/publisher/?cid=6936377",
+        "sourceUrl": "https://www.andaseat.com/pages/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@andaseat.com",
+        "sourceUrl": "https://www.andaseat.com/pages/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.andaseat.com/pages/affiliate-program",
+        "title": "AndaSeat Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Only maximum rate stated."
+  },
+  {
+    "id": "lilith-games",
+    "brandName": "Lilith Games",
+    "website": "https://www.lilith.com",
+    "description": "Mobile game developer and publisher behind Rise of Kingdoms and AFK Journey.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "mobile_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Lilith Games YouTube sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Lilith has sponsored 20 YouTube channels in 53 videos tracked by SponsorRadar, most recently on December 2, 2026.",
+        "termsSourceUrl": "https://sponsorradar.com/brands/lilith"
+      }
+    ],
+    "products": [
+      {
+        "name": "Lilith Games",
+        "vertical": "mobile_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://sponsorradar.com/brands/lilith",
+        "title": "SponsorRadar: Lilith Games YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "No official creator/affiliate application page found. Evidence is third-party sponsorship tracking only; not proof of current recruiting. Conversion event for mobile game promotions is typically install. verificationMethod: evidence is a fetched third-party sponsorship tracker page (closest enum value used)."
+  },
+  {
+    "id": "hoyoverse",
+    "brandName": "HoYoverse (Genshin Impact)",
+    "website": "https://www.hoyoverse.com",
+    "description": "Game developer and publisher of Genshin Impact, Honkai: Star Rail and Zenless Zone Zero.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "mobile_games",
+      "pc_console_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "HoYoverse (Genshin Impact) YouTube sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Genshin Impact has sponsored 68 YouTube channels in 77 videos tracked by SponsorRadar, most recently on October 22, 2026.",
+        "termsSourceUrl": "https://sponsorradar.com/brands/genshin-impact"
+      }
+    ],
+    "products": [
+      {
+        "name": "HoYoverse (Genshin Impact)",
+        "vertical": "mobile_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://sponsorradar.com/brands/genshin-impact",
+        "title": "SponsorRadar: HoYoverse (Genshin Impact) YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "HoYoverse runs HoYoLAB creator programs and time-limited creator incentive events (per search), but no current official application page could be fetched (hoyoverse.com/creator is JS-only). Evidence of paid integrations is third-party tracking. verificationMethod: evidence is a fetched third-party sponsorship tracker page (closest enum value used)."
+  },
+  {
+    "id": "mistplay",
+    "brandName": "Mistplay",
+    "website": "https://www.mistplay.com",
+    "description": "Mobile loyalty app that rewards users with gift cards for playing games.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "mobile_games"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Mistplay YouTube sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "install",
+        "termsExcerpt": "Mistplay has sponsored 49 YouTube channels in 57 videos tracked by SponsorRadar, most recently on July 20, 2026.",
+        "termsSourceUrl": "https://sponsorradar.com/brands/mistplay"
+      }
+    ],
+    "products": [
+      {
+        "name": "Mistplay",
+        "vertical": "mobile_games",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://sponsorradar.com/brands/mistplay",
+        "title": "SponsorRadar: Mistplay YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "No official creator or affiliate program page found (mistplay.com/creators 404); user referral program is for players only. Conversion is app install/registration. verificationMethod: evidence is a fetched third-party sponsorship tracker page (closest enum value used)."
+  },
+  {
+    "id": "crunchyroll",
+    "brandName": "Crunchyroll",
+    "website": "https://www.crunchyroll.com",
+    "description": "Anime streaming subscription service owned by Sony.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "streaming_services"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Crunchyroll YouTube sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Crunchyroll has sponsored 14 YouTube channels in 159 videos tracked by SponsorRadar, most recently on October 4, 2026.",
+        "termsSourceUrl": "https://sponsorradar.com/brands/crunchyroll"
+      }
+    ],
+    "products": [
+      {
+        "name": "Crunchyroll",
+        "vertical": "streaming_services",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://sponsorradar.com/brands/crunchyroll",
+        "title": "SponsorRadar: Crunchyroll YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "crunchyroll.com/affiliates blocked by bot protection (403); third-party directories disagree on whether a public cash affiliate program exists. Recorded as historical sponsor only. verificationMethod: evidence is a fetched third-party sponsorship tracker page (closest enum value used)."
+  },
+  {
+    "id": "corsair",
+    "brandName": "Corsair",
+    "website": "https://www.corsair.com",
+    "description": "Maker of PC gaming hardware and peripherals including keyboards, mice, headsets, cooling and components.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_peripherals"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Corsair YouTube sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Corsair has sponsored 90 YouTube channels in 1,327 videos tracked by SponsorRadar, most recently on December 7, 2026.",
+        "termsSourceUrl": "https://sponsorradar.com/brands/corsair"
+      }
+    ],
+    "products": [
+      {
+        "name": "Corsair",
+        "vertical": "gaming_peripherals",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://sponsorradar.com/brands/corsair",
+        "title": "SponsorRadar: Corsair YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "Official Creator Program page (corsair.com/us/en/s/creator-program) exists per search results (lists 'Affiliate Tools' among benefits) but returned a Cloudflare challenge to curl and WebFetch; not bypassed. Status kept historical until the program page can be verified. verificationMethod: evidence is a fetched third-party sponsorship tracker page (closest enum value used)."
+  },
+  {
+    "id": "hyperx",
+    "brandName": "HyperX",
+    "website": "https://hyperx.com",
+    "description": "HP-owned gaming peripherals brand making headsets, keyboards and mice.",
+    "industry": "gaming_entertainment",
+    "productVerticals": [
+      "gaming_peripherals"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "HyperX YouTube sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Hyperx has sponsored 54 YouTube channels in 694 videos tracked by SponsorRadar, most recently on December 8, 2026.",
+        "termsSourceUrl": "https://sponsorradar.com/brands/hyperx"
+      }
+    ],
+    "products": [
+      {
+        "name": "HyperX",
+        "vertical": "gaming_peripherals",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://sponsorradar.com/brands/hyperx",
+        "title": "SponsorRadar: HyperX YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "A HyperX Partner Program for influencers/streamers was announced in Dec 2020 (press release via search); no current official program page found (hyperx.com/pages/affiliate-program 404). verificationMethod: evidence is a fetched third-party sponsorship tracker page (closest enum value used)."
+  }
+]

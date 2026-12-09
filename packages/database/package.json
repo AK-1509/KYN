@@ -1,0 +1,5 @@
+{ "name": "@kyn/database", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts", "./schema": "./src/schema.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "generate": "drizzle-kit generate" },
+  "dependencies": { "drizzle-orm": "^0.45.4" },
+  "devDependencies": { "drizzle-kit": "^0.31.11" } }

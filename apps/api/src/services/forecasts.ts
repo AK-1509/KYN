@@ -1,0 +1,122 @@
+import { and, eq, inArray } from "drizzle-orm";
+import { forecast, ENGINE_VERSION, type Forecast } from "@kyn/intelligence";
+import type { Assumptions } from "@kyn/shared";
+import type { DB } from "../db";
+import { schema } from "../db";
+import { newId } from "./crypto";
+import {
+  getVisibleSponsor,
+  loadBenchmarks,
+  loadCreatorContext,
+  loadOutcomes,
+  loadSponsorBundle,
+  mergeAssumptions,
+  sponsorContext,
+  type CreatorRow,
+  type SponsorRow,
+} from "./workspace";
+
+export const MODEL_VERSION = `${ENGINE_VERSION}+beta-binomial`;
+
+export async function forecastContext(db: DB, userId: string, creator: CreatorRow) {
+  const [creatorCtx, benchmarks, outcomes] = await Promise.all([loadCreatorContext(db, creator), loadBenchmarks(db), loadOutcomes(db, userId, creator.id)]);
+  return { creatorCtx, benchmarks, outcomes };
+}
+
+export async function forecastFor(
+  db: DB,
+  userId: string,
+  creator: CreatorRow,
+  sponsorId: string,
+  opts: { programId?: string | null; assumptions?: Partial<Assumptions> | null; now?: Date } = {},
+): Promise<{ forecast: Forecast; sponsor: SponsorRow }> {
+  const sponsor = await getVisibleSponsor(db, userId, sponsorId);
+  const { programs, products } = await loadSponsorBundle(db, [sponsor.id]);
+  const ctx = await forecastContext(db, userId, creator);
+  const f = forecast({
+    creator: ctx.creatorCtx,
+    sponsor: sponsorContext(sponsor, programs, products, opts.programId),
+    benchmarks: ctx.benchmarks,
+    outcomes: ctx.outcomes,
+    assumptions: mergeAssumptions(creator.campaignAssumptions, opts.assumptions),
+    now: opts.now,
+  });
+  return { forecast: f, sponsor };
+}
+
+/** Bulk forecasts for many sponsors with a single context load. */
+export async function forecastMany(db: DB, userId: string, creator: CreatorRow, sponsors: SponsorRow[], now?: Date): Promise<Map<string, Forecast>> {
+  const out = new Map<string, Forecast>();
+  if (!sponsors.length) return out;
+  const [{ programs, products }, ctx] = await Promise.all([loadSponsorBundle(db, sponsors.map((s) => s.id)), forecastContext(db, userId, creator)]);
+  const assumptions = mergeAssumptions(creator.campaignAssumptions);
+  for (const s of sponsors) {
+    out.set(
+      s.id,
+      forecast({
+        creator: ctx.creatorCtx,
+        sponsor: sponsorContext(
+          s,
+          programs.filter((p) => p.sponsorId === s.id),
+          products.filter((p) => p.sponsorId === s.id),
+        ),
+        benchmarks: ctx.benchmarks,
+        outcomes: ctx.outcomes,
+        assumptions,
+        now,
+      }),
+    );
+  }
+  return out;
+}
+
+/** Persists an immutable forecast snapshot with full traceability (spec §25). */
+export async function saveSnapshot(
+  db: DB,
+  userId: string,
+  creator: CreatorRow,
+  f: Forecast,
+  kind: "hitlist" | "saved" | "campaign_original",
+  label?: string | null,
+): Promise<string> {
+  const id = newId("fc_");
+  let programVersion: number | null = null;
+  if (f.programId) {
+    const p = await db.select({ v: schema.sponsorPrograms.version }).from(schema.sponsorPrograms).where(eq(schema.sponsorPrograms.id, f.programId)).get();
+    programVersion = p?.v ?? null;
+  }
+  await db.insert(schema.forecastSnapshots).values({
+    id,
+    userId,
+    creatorId: creator.id,
+    sponsorId: f.sponsorId,
+    programId: f.programId,
+    kind,
+    label: label ?? null,
+    profileVersion: creator.version,
+    programVersion,
+    catalogVersion: f.inputs.catalogVersion,
+    horizonDays: f.inputs.windowDays,
+    assumptions: f.assumptions as unknown as Record<string, unknown>,
+    benchmarkIds: f.benchmarkIds,
+    modelVersion: MODEL_VERSION,
+    dataAvailability: { status: f.status, earningsStatus: f.earningsStatus, missing: f.missing, weakestEvidence: f.weakestEvidence },
+    limitations: f.limitations,
+    family: f.family,
+    status: f.status,
+    expectedApproved: f.expectedApproved,
+    netEarningsMinor: f.netEarningsMinor == null ? null : Math.round(f.netEarningsMinor),
+    currency: f.currency,
+    result: f as unknown as Record<string, unknown>,
+  });
+  return id;
+}
+
+export async function getOwnedSnapshot(db: DB, userId: string, id: string) {
+  return db.select().from(schema.forecastSnapshots).where(and(eq(schema.forecastSnapshots.id, id), eq(schema.forecastSnapshots.userId, userId))).get();
+}
+
+export async function snapshotsByIds(db: DB, userId: string, ids: string[]) {
+  if (!ids.length) return [];
+  return db.select().from(schema.forecastSnapshots).where(and(eq(schema.forecastSnapshots.userId, userId), inArray(schema.forecastSnapshots.id, ids))).all();
+}

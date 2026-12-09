@@ -1,0 +1,1607 @@
+[
+  {
+    "id": "everyday-dose",
+    "brandName": "Everyday Dose",
+    "website": "https://www.everydaydose.com",
+    "description": "Everyday Dose sells mushroom-based coffee, matcha and creamer products, primarily direct-to-consumer by subscription.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "functional_beverages"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Everyday Dose Referral+ (Ambassador Program)",
+        "programType": "referral",
+        "status": "verified_open",
+        "network": "Superfiliate",
+        "programUrl": "https://www.everydaydose.com/pages/refer-and-earn",
+        "applicationUrl": "https://everydaydose-referral.superfiliate.com/portal/sign-up",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 5000,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Get up to $50 in cash for every successful referral of a new customer ($25 cash paid for a friend's 2nd order and $25 paid for their 3rd order). ... up to $500 per month.",
+        "termsSourceUrl": "https://es.everydaydose.com/pages/refer-and-earn"
+      }
+    ],
+    "products": [
+      {
+        "name": "Coffee+ mushroom coffee (15–60 servings)",
+        "vertical": "functional_beverages",
+        "priceMinMinor": 2300,
+        "priceMaxMinor": 9000,
+        "currency": "USD",
+        "sourceUrl": "https://es.everydaydose.com/products.json"
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://everydaydose-referral.superfiliate.com/portal/sign-up",
+        "sourceUrl": "https://es.everydaydose.com/pages/refer-and-earn"
+      },
+      {
+        "type": "contact_form",
+        "value": "https://www.everydaydose.com/pages/contact-us",
+        "sourceUrl": "https://www.everydaydose.com/pages/contact-us"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://es.everydaydose.com/pages/refer-and-earn",
+        "title": "Refer and Earn – Everyday Dose",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://es.everydaydose.com/products.json",
+        "title": "Everyday Dose product catalog (Shopify JSON)",
+        "kind": "pricing"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "www.everydaydose.com returns a Cloudflare challenge to automated fetches; the same Shopify store page was fetched via the es.everydaydose.com storefront host. Payout is per referred new customer, paid in two $25 installments on the referred customer's 2nd and 3rd orders; capped at $500/month. Contact form URL from search results (not fetched). Product prices from the es storefront catalog; currency assumed USD (store uses $)."
+  },
+  {
+    "id": "momentous",
+    "brandName": "Momentous",
+    "website": "https://www.livemomentous.com",
+    "description": "Momentous sells sports nutrition supplements such as protein, creatine and sleep and cognitive products.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "supplements"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Momentous Affiliate & Ambassador Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "CJ",
+        "programUrl": "https://www.livemomentous.com/pages/affiliate-partnerships",
+        "applicationUrl": "https://public.cj.com/signup/publisher?pageId=3e80a065-9ece-4bb8-9d33-fdd72693a0df",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 45,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Competitive commissions up to 15%. 45-day cookie window. Apply now to join our exclusive group of partners.",
+        "termsSourceUrl": "https://www.livemomentous.com/pages/affiliate-partnerships"
+      }
+    ],
+    "products": [
+      {
+        "name": "Creatine (90 servings)",
+        "vertical": "supplements",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": "USD",
+        "sourceUrl": "https://www.livemomentous.com/products/creatine"
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://public.cj.com/signup/publisher?pageId=3e80a065-9ece-4bb8-9d33-fdd72693a0df",
+        "sourceUrl": "https://www.livemomentous.com/pages/affiliate-partnerships"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates@livemomentous.com",
+        "sourceUrl": "https://www.livemomentous.com/pages/affiliate-partnerships"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.livemomentous.com/pages/affiliate-partnerships",
+        "title": "Affiliate & Ambassador Program – Momentous",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Program page links a CJ publisher signup and also a Superfiliate sign-up portal; the CJ link is recorded as the application URL. Lower bound of commission not stated ('up to 15%'). Product page prices vary by size/subscription and were not mapped to a single range."
+  },
+  {
+    "id": "huel",
+    "brandName": "Huel",
+    "website": "https://huel.com",
+    "description": "Huel sells plant-based, nutritionally complete powdered meals, ready-to-drink shakes, bars and hot meals.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "functional_beverages",
+      "supplements"
+    ],
+    "targetMarkets": [
+      "US",
+      "GB"
+    ],
+    "programs": [
+      {
+        "name": "Club Huel Creator Programme",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "Superfiliate",
+        "programUrl": "https://huel.com/pages/club-huel-creator-programme",
+        "applicationUrl": "https://checkoutclubhuelprogram.superfiliate.com/portal/sign-up",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Give your followers $15 off their first $50 purchase, and earn up to 15% commission on every eligible sale. ... We aim to review applications within 5 working days.",
+        "termsSourceUrl": "https://huel.com/pages/club-huel-creator-programme"
+      },
+      {
+        "name": "HUEL Affiliate Programme (Awin publishers)",
+        "programType": "affiliate",
+        "status": "unavailable",
+        "network": "Awin",
+        "programUrl": "https://ui.awin.com/merchant-profile/23972",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": null,
+        "termsExcerpt": "Huel's publisher affiliate programme is closed and available to UK publishers by invitation only.",
+        "termsSourceUrl": "https://ui.awin.com/merchant-profile/23972"
+      }
+    ],
+    "products": [
+      {
+        "name": "Huel Black Edition powder (bag)",
+        "vertical": "functional_beverages",
+        "priceMinMinor": 4750,
+        "priceMaxMinor": 6340,
+        "currency": "USD",
+        "sourceUrl": "https://huel.com/products/huel-black-edition"
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://checkoutclubhuelprogram.superfiliate.com/portal/sign-up",
+        "sourceUrl": "https://huel.com/pages/club-huel-creator-programme"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://huel.com/pages/club-huel-creator-programme",
+        "title": "Club Huel | Influencer & Creator Programme | Huel US",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://ui.awin.com/merchant-profile/23972",
+        "title": "Awin | HUEL Affiliate Programme",
+        "kind": "network_listing"
+      },
+      {
+        "url": "https://huel.com/products/huel-black-edition",
+        "title": "Black Edition | Huel US",
+        "kind": "pricing"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Creator programme lower commission bound not stated ('up to 15%'). Awin publisher programme is invite-only (UK). Black Edition price range reflects displayed subscription vs one-time prices on the product page."
+  },
+  {
+    "id": "factor",
+    "brandName": "Factor (Factor75)",
+    "website": "https://www.factor75.com",
+    "description": "Factor, a HelloFresh Group brand, delivers prepared, ready-to-heat meals on a weekly subscription in the US.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "meal_kits"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Factor Ambassador Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.factor75.com/pages/us-ambassador-program",
+        "applicationUrl": "https://creators.withlia.ai/apply/p/factor/factor-ambassadors-us",
+        "compensationModels": [
+          "cps_flat",
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 5000,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Min $50 per conversion*. Rate milestones: $50 (1–19), $60 (20–49), $65 (50–99), $70 (100+) ... counted on total conversions. You'll receive one box to get started, plus an additional box each month.",
+        "termsSourceUrl": "https://www.factor75.com/pages/us-ambassador-program"
+      },
+      {
+        "name": "Factor Form Ambassador Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "Upfluence",
+        "programUrl": "https://www.factor75.com/about/influencer-program-FactorForm",
+        "applicationUrl": "https://ambassador.upfluence.co/us-factor-form-ambassador-program",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "As an ambassador, you'll receive a personalized discount code to share, and for each new customer who uses your code to order a Factor Form box, you'll earn a reward for every box ordered!",
+        "termsSourceUrl": "https://www.factor75.com/about/influencer-program-FactorForm"
+      }
+    ],
+    "products": [
+      {
+        "name": "Factor prepared meal subscription",
+        "vertical": "meal_kits",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": "USD",
+        "sourceUrl": "https://www.factor75.com/plans"
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://creators.withlia.ai/apply/p/factor/factor-ambassadors-us",
+        "sourceUrl": "https://www.factor75.com/pages/us-ambassador-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "collab@factor75.com",
+        "sourceUrl": "https://www.factor75.com/pages/us-ambassador-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.factor75.com/pages/us-ambassador-program",
+        "title": "Factor US Ambassador Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.factor75.com/about/influencer-program-FactorForm",
+        "title": "Become a Factor Form Influencer!",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "CPA is tiered by cumulative conversions ($50 base, up to $70 at 100+). Factor Form is Factor's supplement line with a separate ambassador program via Upfluence; reward amount not stated. Third-party directories also mention a CJ/FlexOffers affiliate program, not verified here. Meal prices not shown in fetched HTML."
+  },
+  {
+    "id": "ag1",
+    "brandName": "AG1 (Athletic Greens)",
+    "website": "https://drinkag1.com",
+    "description": "AG1 sells a daily powdered greens and multivitamin drink mix, sold mainly by subscription.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "supplements",
+      "functional_beverages"
+    ],
+    "targetMarkets": [
+      "US",
+      "GB",
+      "CA",
+      "AU"
+    ],
+    "programs": [
+      {
+        "name": "AG1 Affiliate Program",
+        "programType": "affiliate",
+        "status": "historical",
+        "network": "Superfiliate",
+        "programUrl": "https://drinkag1.com/affiliate-terms",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Commissions are paid through Superfiliate (funded by AG1). ... AG1 may update commission rates, flat fees, eligible products, deliverables, or qualification rules prospectively by updating the Portal Terms.",
+        "termsSourceUrl": "https://drinkag1.com/affiliate-terms"
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://drinkag1.com/affiliate-terms",
+        "title": "AG1 Affiliate Terms & Conditions",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://drinkag1.com/partner/richroll",
+        "title": "AG1 partner landing page (Rich Roll)",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "search_result_only",
+    "notes": "drinkag1.com returned a Vercel security checkpoint (HTTP 429) to both curl and WebFetch; terms excerpt is from search-result snippets of the official affiliate terms page, which describes a Superfiliate-based affiliate portal. No public application URL or commission rate could be verified. Status set to historical based on official creator/podcast partner landing pages (e.g. /partner/richroll); third-party directories citing Impact and 10–30% rates were not used. A TikTok Shop affiliate terms page lists vip.team@athleticgreens.com, not recorded because it could not be fetched."
+  },
+  {
+    "id": "magic-spoon",
+    "brandName": "Magic Spoon",
+    "website": "https://magicspoon.com",
+    "description": "Magic Spoon sells high-protein, low-sugar breakfast cereal and snack products direct-to-consumer and at retail.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "functional_foods"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Magic Spoon Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://magicspoon.com/pages/affiliate",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/Magic-Spoon.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 20,
+        "commissionRateMaxPct": 20,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Magic Spoon affiliates earn 20% commission on all sales that are referred to our site, from a custom $5 off code and link ... Our minimum is ~10 cases of cereal a month, or around ~$400 in revenue.",
+        "termsSourceUrl": "https://magicspoon.com/pages/affiliate"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/Magic-Spoon.brand",
+        "sourceUrl": "https://magicspoon.com/pages/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://magicspoon.com/pages/affiliate",
+        "title": "Magic Spoon Cereal | Join as an Affiliate!",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Program page states a monthly minimum sales expectation (~$400 revenue). Cookie window not stated. 'functional_foods' is a new vertical slug (high-protein cereal does not fit existing slugs)."
+  },
+  {
+    "id": "macrofactor",
+    "brandName": "MacroFactor",
+    "website": "https://macrofactor.com",
+    "description": "MacroFactor is a subscription nutrition-tracking and workout app made by Stronger By Science Technologies.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "wellness_apps"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "MacroFactor Affiliate Partnership",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://macrofactor.com/macrofactor-partnership/",
+        "applicationUrl": "https://macrofactor.com/macrofactor-partnership/form/",
+        "compensationModels": [
+          "cpa_trial"
+        ],
+        "commissionRatePct": 40,
+        "commissionRateMaxPct": 40,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Our standard affiliate commission is 40% of the user's first subscription payment. For example, affiliates can earn $4.80 for a monthly subscriber, $19.20 for a six-month subscriber, $28.80 for a yearly subscriber, or $36 for a yearly bundle subscriber.",
+        "termsSourceUrl": "https://macrofactor.com/macrofactor-partnership/"
+      },
+      {
+        "name": "MacroFactor Paid Sponsorships",
+        "programType": "sponsorship",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://macrofactor.com/macrofactor-partnership/",
+        "applicationUrl": "https://macrofactor.com/macrofactor-partnership/form/",
+        "compensationModels": [
+          "flat_fee"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Paid sponsorships are structured around specific deliverables, such as a YouTube integration, Reel, Story sequence, podcast spot ... Rates and deliverables are discussed individually based on platform, audience, scope, and campaign goals.",
+        "termsSourceUrl": "https://macrofactor.com/macrofactor-partnership/"
+      }
+    ],
+    "products": [
+      {
+        "name": "MacroFactor app subscription",
+        "vertical": "wellness_apps",
+        "sourceUrl": "https://macrofactor.com/macrofactor-partnership/",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://macrofactor.com/macrofactor-partnership/form/",
+        "sourceUrl": "https://macrofactor.com/macrofactor-partnership/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://macrofactor.com/macrofactor-partnership/",
+        "title": "MacroFactor Partnership - MacroFactor",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://macrofactor.com/affiliate-codes/",
+        "title": "MacroFactor Affiliate Codes",
+        "kind": "official_site"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission is a one-time 40% of the first subscription payment (not recurring), paid when a referred trial converts; compensation model recorded as cpa_trial with the percentage. targetMarkets GLOBAL is an assumption based on app-store availability—not explicitly stated on the program page; treat with caution."
+  },
+  {
+    "id": "ritual",
+    "brandName": "Ritual",
+    "website": "https://ritual.com",
+    "description": "Ritual sells subscription multivitamins, protein powders and other dietary supplements with published ingredient sourcing.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "supplements"
+    ],
+    "targetMarkets": [
+      "US",
+      "GB",
+      "CA"
+    ],
+    "programs": [
+      {
+        "name": "Ritual Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://ritual.com/pages/partner-with-us",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Ritual.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Our program operates on the Impact Affiliate Network ... Earn commission for each sale referred from your unique link ... Applications are reviewed & accepted on an ongoing basis, so there's no wrong time to apply.",
+        "termsSourceUrl": "https://ritual.com/pages/partner-with-us"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/Ritual.brand",
+        "sourceUrl": "https://ritual.com/pages/partner-with-us"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates@ritual.com",
+        "sourceUrl": "https://ritual.com/pages/partner-with-us"
+      },
+      {
+        "type": "partnership_email",
+        "value": "partnerships@ritual.com",
+        "sourceUrl": "https://ritual.com/pages/partner-with-us"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ritual.com/pages/partner-with-us",
+        "title": "Partner with Us – Ritual",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rate and cookie window are not published on the official page (third-party directories cite figures from 40% to 75%; not used). Ritual also publishes regional affiliate program agreements (UK/CA)."
+  },
+  {
+    "id": "thorne",
+    "brandName": "Thorne",
+    "website": "https://www.thorne.com",
+    "description": "Thorne manufactures and sells dietary supplements, including NSF Certified for Sport products, and at-home health test kits.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "supplements"
+    ],
+    "targetMarkets": [
+      "US",
+      "CA"
+    ],
+    "programs": [
+      {
+        "name": "Thorne Ambassador Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "Aspire",
+        "programUrl": "https://www.thorne.com/ambassador",
+        "applicationUrl": "https://thorne.aspireiq.com/join/ambassadors?clientId=6NexFSxVdK8yecN0sG1i3Kp2fc0XAOXR",
+        "compensationModels": [
+          "cps_percent",
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "As a Thorne Ambassador, you'll get a personal link to share with your audience. When someone uses it in checkout, you earn commission ... You'll also get free product opportunities, early access to launches.",
+        "termsSourceUrl": "https://www.thorne.com/ambassador"
+      },
+      {
+        "name": "Thorne Affiliate Program (health professionals)",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.thorne.com/affiliate",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": null,
+        "termsSourceUrl": "https://www.thorne.com/terms/affiliate-program"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://thorne.aspireiq.com/join/ambassadors?clientId=6NexFSxVdK8yecN0sG1i3Kp2fc0XAOXR",
+        "sourceUrl": "https://www.thorne.com/ambassador"
+      },
+      {
+        "type": "partnership_email",
+        "value": "Ambassador@Thorne.com",
+        "sourceUrl": "https://www.thorne.com/terms/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.thorne.com/ambassador",
+        "title": "Thorne Ambassador",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.thorne.com/faq/what-commissions-do-thorne-ambassadors-receive",
+        "title": "What commissions do Thorne Ambassadors receive?",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.thorne.com/terms/affiliate-program",
+        "title": "Thorne Affiliate Program Terms and Conditions",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Official FAQ says commission structure is shared after acceptance and varies by tier. A regional Thorne terms page (ph.thorne.com, per search results, not fetched) lists 10%/15%/20% tiers; not recorded as the US page does not state rates. The /affiliate page targets health practitioners."
+  },
+  {
+    "id": "myprotein",
+    "brandName": "Myprotein",
+    "website": "https://us.myprotein.com",
+    "description": "Myprotein, owned by THG, sells sports nutrition products such as whey protein, pre-workout and vitamins, along with activewear.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "supplements",
+      "activewear"
+    ],
+    "targetMarkets": [
+      "US",
+      "GB",
+      "IE",
+      "CA",
+      "AU"
+    ],
+    "programs": [
+      {
+        "name": "Myprotein Affiliated Partners",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Awin",
+        "programUrl": "https://us.myprotein.com/c/about-us/ways-to-work-with-us/affiliated-partners/",
+        "applicationUrl": "https://us.myprotein.com/c/about-us/ways-to-work-with-us/affiliated-partners/",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 8,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn commission on sales you generate for us with a percentage as high as 8%. ... we offer a 30-day cookie window.",
+        "termsSourceUrl": "https://us.myprotein.com/c/about-us/ways-to-work-with-us/affiliated-partners/"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://us.myprotein.com/c/about-us/ways-to-work-with-us/affiliated-partners/",
+        "sourceUrl": "https://us.myprotein.com/c/about-us/ways-to-work-with-us/affiliated-partners/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://us.myprotein.com/c/about-us/ways-to-work-with-us/affiliated-partners/",
+        "title": "Affiliated Partners | Myprotein US",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Terms are region-specific (UK FAQ cites up to 10% per search results). Network recorded as Awin based on Myprotein's IE/US FAQ pages per search results; Awin merchant pages found were not active/public. Commission lower bound not stated."
+  },
+  {
+    "id": "lmnt",
+    "brandName": "LMNT",
+    "website": "https://drinklmnt.com",
+    "description": "LMNT sells sugar-free electrolyte drink mixes and sparkling electrolyte water.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "functional_beverages"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "LMNT Salty Status Referral Program",
+        "programType": "referral",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://help.drinklmnt.com/en/articles/17037556-do-you-have-a-referral-program",
+        "applicationUrl": null,
+        "compensationModels": [
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "After you make your 2nd purchase of LMNT, you unlock Salty Status. This status gives you access to your own unique referral link ... you get a free 30-ct box of your favorite LMNT flavor!",
+        "termsSourceUrl": "https://help.drinklmnt.com/en/articles/17037556-do-you-have-a-referral-program"
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://help.drinklmnt.com/en/articles/17037556-do-you-have-a-referral-program",
+        "title": "Do you have a referral program? | LMNT Support",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Customer referral program only (product rewards; requires two prior purchases). Per search results, LMNT's wholesale 'Partner Program' is for in-person distribution and explicitly excludes affiliates. No cash affiliate program found."
+  },
+  {
+    "id": "liquid-iv",
+    "brandName": "Liquid I.V.",
+    "website": "https://www.liquid-iv.com",
+    "description": "Liquid I.V., a Unilever-owned brand, sells powdered electrolyte drink mixes and related hydration products.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "functional_beverages"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Liquid I.V. Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "GRIN",
+        "programUrl": "https://liquidiv.grin.live/AffiliatePage",
+        "applicationUrl": "https://liquidiv.grin.live/AffiliatePage",
+        "compensationModels": [
+          "cps_percent",
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "As a member of the Liquid I.V. affiliate program, you'll get exclusive access to awesome campaigns ... 3 FREE products per quarter ... and a special discount code to share with your community – that earns you commission on each sale!",
+        "termsSourceUrl": "https://liquidiv.grin.live/AffiliatePage"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://liquidiv.grin.live/AffiliatePage",
+        "sourceUrl": "https://www.liquid-iv.com/pages/student-ambassador-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://liquidiv.grin.live/AffiliatePage",
+        "title": "Liquid I.V. affiliate application (GRIN)",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.liquid-iv.com",
+        "title": "Liquid I.V. (site footer links GRIN affiliate page)",
+        "kind": "official_site"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Application page is linked from liquid-iv.com site footer. Commission rate and cookie window not stated publicly. compensation model 'cps_percent' assumed from 'earns you commission on each sale' — rate type not specified."
+  },
+  {
+    "id": "hellofresh",
+    "brandName": "HelloFresh",
+    "website": "https://www.hellofresh.com",
+    "description": "HelloFresh delivers weekly meal kits with pre-portioned ingredients and recipes on a subscription basis.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "meal_kits"
+    ],
+    "targetMarkets": [
+      "US",
+      "NZ",
+      "AU"
+    ],
+    "programs": [
+      {
+        "name": "HelloFresh Ambassador (Influencer) Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.hellofresh.com/about/influencer-program",
+        "applicationUrl": "https://creators.withlia.ai/apply/p/hellofresh/hellofresh-us-ambassador-program",
+        "compensationModels": [
+          "cps_flat",
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 5000,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Hellofresh meals every month. Min $50 Per conversion* ... All commissions are subject to a 30-day hold from the date of sale to account for the applicable refund window. Payments are issued in USD via Lumanu.",
+        "termsSourceUrl": "https://www.hellofresh.com/about/influencer-program"
+      },
+      {
+        "name": "HelloFresh Affiliate / Partnership Program (US)",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": null,
+        "programUrl": "https://www.hellofresh.com/about/affiliates",
+        "applicationUrl": "https://hubspot.hellofresh.com/partnerships-inquiries-landing-page-usa",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 1000,
+        "currency": "USD",
+        "cookieDays": 14,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Commission starting at $10 for new customers. Our top publishers get attractive bonuses. 14 day cookie lifetime.",
+        "termsSourceUrl": "https://www.hellofresh.com/about/affiliates"
+      },
+      {
+        "name": "HelloFresh Affiliate Program (NZ/AU)",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.hellofresh.co.nz/about/affiliates",
+        "applicationUrl": "https://app.impact.com/advertiser-advertiser-info/HelloFresh-AU.brand",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Competitive commission on validated new and past customer subscriptions. 30 day cookie window.",
+        "termsSourceUrl": "https://www.hellofresh.co.nz/about/affiliates"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://creators.withlia.ai/apply/p/hellofresh/hellofresh-us-ambassador-program",
+        "sourceUrl": "https://www.hellofresh.com/about/influencer-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "collabs@hellofresh.com",
+        "sourceUrl": "https://www.hellofresh.com/about/influencer-program"
+      },
+      {
+        "type": "affiliate_signup",
+        "value": "https://hubspot.hellofresh.com/partnerships-inquiries-landing-page-usa",
+        "sourceUrl": "https://www.hellofresh.com/about/affiliates"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliateteamanz@hellofresh.com.au",
+        "sourceUrl": "https://www.hellofresh.co.nz/about/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.hellofresh.com/about/influencer-program",
+        "title": "Become a HelloFresh Influencer!",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.hellofresh.com/about/affiliates",
+        "title": "HelloFresh Partnership Inquiries",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.hellofresh.co.nz/about/affiliates",
+        "title": "HelloFresh Affiliate Program | HelloFresh NZ",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "US ambassador payout is stated as a minimum of $50 per conversion (tier structure not visible in fetched HTML). US affiliate network not named on the US page; NZ/AU program runs on Impact."
+  },
+  {
+    "id": "eight-sleep",
+    "brandName": "Eight Sleep",
+    "website": "https://www.eightsleep.com",
+    "description": "Eight Sleep sells temperature-regulating mattress covers (the Pod) and related sleep products with a companion app subscription.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "sleep"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Eight Sleep Affiliate Program",
+        "programType": "affiliate",
+        "status": "prospective",
+        "network": null,
+        "programUrl": null,
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Please contact bizdev@eightsleep.com if you are interested in our Affiliate program.",
+        "termsSourceUrl": "https://www.eightsleep.com/referral-terms-conditions"
+      },
+      {
+        "name": "Eight Sleep Referral Program",
+        "programType": "referral",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.eightsleep.com/referral-terms-conditions",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "The Referred Customer must complete an order greater than $1,500 in total value ... Rewards are payable in increments of $100. ... Eligibility is limited to individuals only.",
+        "termsSourceUrl": "https://www.eightsleep.com/referral-terms-conditions"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "partnership_email",
+        "value": "bizdev@eightsleep.com",
+        "sourceUrl": "https://www.eightsleep.com/referral-terms-conditions"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.eightsleep.com/referral-terms-conditions",
+        "title": "Terms and conditions of the Eight Sleep Referral Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "No public affiliate application page found; official referral terms direct affiliate inquiries to bizdev@eightsleep.com. Referral program is for individuals and excludes businesses doing affiliate lead generation; per-referral reward amount not stated beyond $100 increments."
+  },
+  {
+    "id": "whoop",
+    "brandName": "WHOOP",
+    "website": "https://www.whoop.com",
+    "description": "WHOOP sells a screenless wearable fitness and health tracker bundled with a membership subscription.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "wellness_apps",
+      "fitness_equipment"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "WHOOP Partnerships / Affiliate Program",
+        "programType": "affiliate",
+        "status": "prospective",
+        "network": null,
+        "programUrl": "https://www.whoop.com/us/en/whoop-partnerships/",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": null,
+        "termsSourceUrl": null
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://whoop.com/gg/en/whoop-partnerships",
+        "title": "WHOOP Partnerships",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "search_result_only",
+    "notes": "whoop.com returned a Cloudflare 'Attention Required' block (HTTP 403). Per search-result snippet, the official partnerships page describes earning revenue by distributing WHOOP products and links to an affiliate application, but this could not be verified, so status is prospective. A WHOOP job posting (per search) mentions Impact and Awin; network not recorded."
+  },
+  {
+    "id": "oura",
+    "brandName": "Oura",
+    "website": "https://ouraring.com",
+    "description": "Oura makes the Oura Ring, a smart ring that tracks sleep, activity and readiness, paired with a membership app.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "sleep",
+      "wellness_apps"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Oura brand and affiliate partnerships",
+        "programType": "affiliate",
+        "status": "prospective",
+        "network": null,
+        "programUrl": "https://organizations.ouraring.com/solutions/partners-resellers",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": null,
+        "termsSourceUrl": null
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "contact_form",
+        "value": "https://organizations.ouraring.com/contact?topic=PartnersAndResellers",
+        "sourceUrl": "https://organizations.ouraring.com/solutions/partners-resellers"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://organizations.ouraring.com/solutions/partners-resellers",
+        "title": "Oura for Partners | Integrations and Collaboration",
+        "kind": "official_site"
+      },
+      {
+        "url": "https://ouraring.com/tc/raf-2way",
+        "title": "Ōura Refer-a-Friend Referral Program Terms & Conditions",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Fetched partners page covers integration partners and resellers with a contact form; no affiliate terms, commission, or creator application found on fetched pages. Search results mention an affiliate application link on the partners page that was not visible in fetched HTML. Customer refer-a-friend program gives referred friends a discount (terms not fetched)."
+  },
+  {
+    "id": "gymshark",
+    "brandName": "Gymshark",
+    "website": "https://www.gymshark.com",
+    "description": "Gymshark is a UK-based fitness apparel and accessories brand selling primarily online.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "activewear"
+    ],
+    "targetMarkets": [
+      "GB",
+      "US",
+      "CA",
+      "AU"
+    ],
+    "programs": [
+      {
+        "name": "Gymshark Athlete / brand partnerships",
+        "programType": "ambassador",
+        "status": "unavailable",
+        "network": "in-house",
+        "programUrl": "https://support.gymshark.com/en/articles/11186207-gymshark-athlete",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "There's no application form, no email address, and no confirmation to expect after tagging us. The Partnerships Team scouts independently on their own timeline.",
+        "termsSourceUrl": "https://support.gymshark.com/en/articles/15193093-sponsorship-pr-partnership-requests"
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://support.gymshark.com/en/articles/11186207-gymshark-athlete",
+        "title": "Gymshark Athlete | Gymshark Support",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://support.gymshark.com/en/articles/15193093-sponsorship-pr-partnership-requests",
+        "title": "Sponsorship, PR & Partnership Requests | Gymshark Support",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.awin.com/us/news-and-events/awin-news/new-affiliate-program-gymshark",
+        "title": "Awin: New affiliate program: Gymshark (Sep 2017)",
+        "kind": "network_listing"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Athlete/creator partnerships are scout-only (no public path). An affiliate program was announced on Awin in Sep 2017 (30-day cookie), but the linked Awin merchant profile (10908) is no longer active; third-party directories point to a Partnerize sign-up (join.partnerize.com/gymshark/en), which loaded but showed no brand terms. No current affiliate program verified."
+  },
+  {
+    "id": "rep-fitness",
+    "brandName": "REP Fitness",
+    "website": "https://repfitness.com",
+    "description": "REP Fitness designs and sells home and commercial strength training equipment such as racks, benches, plates and dumbbells.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "fitness_equipment"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "REP Fitness Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": null,
+        "programUrl": "https://repfitness.com/pages/affiliate-program-rep-fitness",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 5,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 21,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn Up To 5% Commission ... cookies and IPs are stored up to 21 days ... Currently, REP is only accepting new Affiliates within the U.S. Affiliates must have a health and/or fitness-oriented blog, vlog, website, or social platform.",
+        "termsSourceUrl": "https://repfitness.com/pages/affiliate-program-rep-fitness"
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://repfitness.com/pages/affiliate-program-rep-fitness",
+        "title": "Affiliate Program | REP Fitness",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Application link is rendered by script and was not present in fetched HTML; network not named. Non-REP equipment (e.g. Concept2) excluded from commission."
+  },
+  {
+    "id": "athletic-brewing",
+    "brandName": "Athletic Brewing Company",
+    "website": "https://athleticbrewing.com",
+    "description": "Athletic Brewing Company brews and sells non-alcoholic craft beer online and through retailers.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "non_alcoholic_beverages"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Athletic Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://athleticbrewing.com/pages/affiliates",
+        "applicationUrl": "https://app.impact.com/advertiser-campaign-info/Athletic-Brewing-Co.brand?lang=en&c=VbBlRpDVCJqCuKwCCQJXncP_MmMcwQuX",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 14,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn a commission for every successful referral ... We work with social media influencers, business development partners, content creators, and paid media groups ... 14 day referral period.",
+        "termsSourceUrl": "https://athleticbrewing.com/pages/affiliates"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/advertiser-campaign-info/Athletic-Brewing-Co.brand?lang=en&c=VbBlRpDVCJqCuKwCCQJXncP_MmMcwQuX",
+        "sourceUrl": "https://athleticbrewing.com/pages/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://athleticbrewing.com/pages/affiliates",
+        "title": "Affiliates – Athletic Brewing Company",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rate not published. 'non_alcoholic_beverages' is a new vertical slug. Compensation type (percent vs flat) not stated; cps_percent is an assumption based on 'commission on sales'."
+  },
+  {
+    "id": "thrive-market",
+    "brandName": "Thrive Market",
+    "website": "https://thrivemarket.com",
+    "description": "Thrive Market is a membership-based online grocery retailer focused on organic and specialty-diet foods and household products.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "grocery_delivery"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Thrive Market Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://thrivemarket.com/affiliate-program",
+        "applicationUrl": "https://affiliates.thrivemarket.com/join",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "If you have an established community or audience, we want to partner with you! We will reward you for any Thrive Market member you share through your dedicated link.",
+        "termsSourceUrl": "https://thrivemarket.com/affiliate-program"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://affiliates.thrivemarket.com/join",
+        "sourceUrl": "https://thrivemarket.com/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://thrivemarket.com/affiliate-program",
+        "title": "Affiliates | Thrive Market",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission amount and cookie window not stated on the public page. 'grocery_delivery' is a new vertical slug. Network label 'in-house' reflects a brand-hosted affiliate portal subdomain; underlying platform not identified."
+  },
+  {
+    "id": "1st-phorm",
+    "brandName": "1st Phorm",
+    "website": "https://1stphorm.com",
+    "description": "1st Phorm sells sports nutrition supplements, protein products and apparel, and operates the Phorm fitness app.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "supplements"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "1st Phorm Legionnaire Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://1stphorm.com/pages/legionnaire",
+        "applicationUrl": "https://1stphorm.com/pages/brand-ambassador-application",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "If you're interested in growing your personal brand in the health & fitness industry ... then we have an opportunity for you! Apply Now.",
+        "termsSourceUrl": "https://1stphorm.com/pages/legionnaire"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://1stphorm.com/pages/brand-ambassador-application",
+        "sourceUrl": "https://1stphorm.com/pages/legionnaire"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://1stphorm.com/pages/legionnaire",
+        "title": "1st Phorm Legionnaire Program | 1st Phorm",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission structure not published on the program page; page contains an earnings claim ('$1,000 a month or more') that is promotional and not recorded as a term."
+  },
+  {
+    "id": "vuori",
+    "brandName": "Vuori",
+    "website": "https://vuoriclothing.com",
+    "description": "Vuori is a California-based performance apparel brand selling activewear and athleisure for men and women.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "activewear"
+    ],
+    "targetMarkets": [
+      "US",
+      "CA"
+    ],
+    "programs": [
+      {
+        "name": "Vuori Clothing (US & Canada) Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Awin",
+        "programUrl": "https://ui.awin.com/merchant-profile/33371",
+        "applicationUrl": "https://ui.awin.com/publisher-signup/us/awin?advertiser=33371",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 8,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "8% Default commission. Opportunity to earn increased commission. 30 Day attribution period.",
+        "termsSourceUrl": "https://ui.awin.com/merchant-profile/33371"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://ui.awin.com/publisher-signup/us/awin?advertiser=33371",
+        "sourceUrl": "https://ui.awin.com/merchant-profile/33371"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ui.awin.com/merchant-profile/33371",
+        "title": "Awin | Vuori Clothing (US & Canada) Affiliate Program",
+        "kind": "network_listing"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_network_listing",
+    "notes": "A separate Vuori UK program exists on Awin (per search results, not fetched). Vuori's 'V1 Community' is a member discount program, not an affiliate program."
+  },
+  {
+    "id": "ryze",
+    "brandName": "RYZE",
+    "website": "https://www.ryzesuperfoods.com",
+    "description": "RYZE sells mushroom-based coffee and matcha blends and related functional beverage products, mainly by subscription.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "functional_beverages"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "RYZE Brand Ambassador Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "Aspire",
+        "programUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor",
+        "applicationUrl": "https://ryzesuperfoods.aspireiq.com/join/brand-ambassador?clientId=BlfJ3oSibcvuuolULofbvJUxn5YtwWH7",
+        "compensationModels": [
+          "unknown",
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "As a RYZE Brand Ambassador you'll create content, spread the mushroom love, and get gifted while doing it. ... Earn commission and potentially grow into a paid partner.",
+        "termsSourceUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor"
+      },
+      {
+        "name": "RYZE Superfoods Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Aspire",
+        "programUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor",
+        "applicationUrl": "https://ryzesuperfoods.aspireiq.com/join/ryze-superfoods-affiliate-program?clientId=BlfJ3oSibcvuuolULofbvJUxn5YtwWH7",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": null,
+        "termsSourceUrl": null
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://ryzesuperfoods.aspireiq.com/join/brand-ambassador?clientId=BlfJ3oSibcvuuolULofbvJUxn5YtwWH7",
+        "sourceUrl": "https://www.ryzesuperfoods.com/pages/brandambassdor"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ryzesuperfoods.com/pages/brandambassdor",
+        "title": "Become a RYZE Brand Ambassador",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Direct competitor to Everyday Dose (mushroom coffee). Commission rates not published. The affiliate-program Aspire link was found in the ambassador page markup; its terms were not fetched."
+  },
+  {
+    "id": "gorilla-mind",
+    "brandName": "Gorilla Mind",
+    "website": "https://gorillamind.com",
+    "description": "Gorilla Mind sells pre-workout, nootropic and energy drink supplements.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "supplements",
+      "functional_beverages"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Gorilla Mind Athlete / Ambassador Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://gorillamind.com/pages/affiliate",
+        "applicationUrl": "https://gorillamind.com/pages/affiliate",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Become an Ambassador ... Please provide the following information to get started as an affiliate.",
+        "termsSourceUrl": "https://gorillamind.com/pages/affiliate"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://gorillamind.com/pages/affiliate",
+        "sourceUrl": "https://gorillamind.com/pages/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://gorillamind.com/pages/affiliate",
+        "title": "Earn Money With The Gorilla Mind Athlete Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Signup form is embedded on the official page and requires a store account; commission terms are not published publicly."
+  },
+  {
+    "id": "calm",
+    "brandName": "Calm",
+    "website": "https://www.calm.com",
+    "description": "Calm is a subscription app offering guided meditation, sleep stories and relaxation audio.",
+    "industry": "fitness_nutrition_wellness",
+    "productVerticals": [
+      "wellness_apps",
+      "sleep"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Calm Affiliate Program",
+        "programType": "affiliate",
+        "status": "unavailable",
+        "network": null,
+        "programUrl": "https://support.calm.com/hc/en-us/articles/360000077354-Does-Calm-Have-an-Affiliate-Program-",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Calm does not currently have an active affiliate program. ... Interested partners can fill out our Affiliate Interest Form.",
+        "termsSourceUrl": "https://support.calm.com/hc/en-us/articles/360000077354-Does-Calm-Have-an-Affiliate-Program-"
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://support.calm.com/hc/en-us/articles/360000077354-Does-Calm-Have-an-Affiliate-Program-",
+        "title": "Does Calm Have an Affiliate Program? | Calm Help Center",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "search_result_only",
+    "notes": "support.calm.com and calm.com returned bot-protection pages to curl; status from search-result snippet of the official help article stating no active program (interest form only; form URL not captured). Third-party directories listing Impact/Awin terms were not used."
+  }
+]

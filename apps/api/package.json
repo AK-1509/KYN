@@ -1,0 +1,27 @@
+{
+  "name": "@kyn/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@kyn/database": "workspace:*",
+    "@kyn/intelligence": "workspace:*",
+    "@kyn/outreach": "workspace:*",
+    "@kyn/shared": "workspace:*",
+    "@kyn/sponsor-catalog": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.10.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "sql.js": "^1.13.0",
+    "@types/sql.js": "^1.4.9",
+    "wrangler": "^4.50.0"
+  }
+}

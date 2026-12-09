@@ -1,0 +1,826 @@
+[
+  {
+    "id": "skillshare",
+    "brandName": "Skillshare",
+    "website": "https://www.skillshare.com",
+    "description": "Skillshare is a subscription online learning platform offering video classes in creative skills such as illustration, design and photography.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "online_courses"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Skillshare Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.skillshare.com/en/affiliates",
+        "applicationUrl": "https://member.impactradius.com/campaign-campaign-info/Skillshare.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 20,
+        "commissionRateMaxPct": 20,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Earn 20% commission, up to $34, for every new customer you refer to Skillshare. ... Skillshare affiliates earn 20% of revenue for each new customer that starts their paid membership.",
+        "termsSourceUrl": "https://www.skillshare.com/en/affiliates"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://member.impactradius.com/campaign-campaign-info/Skillshare.brand",
+        "sourceUrl": "https://www.skillshare.com/en/affiliates"
+      },
+      {
+        "type": "partnership_email",
+        "value": "skillshare@dmipartners.com",
+        "sourceUrl": "https://www.skillshare.com/en/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.skillshare.com/en/affiliates",
+        "title": "Skillshare - Affiliates",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission capped at $34 per new customer. Affiliate contact email is at an agency domain (dmipartners.com) as published on the official page. GLOBAL: affiliate page is localized in multiple languages; country eligibility not explicitly stated."
+  },
+  {
+    "id": "coursera",
+    "brandName": "Coursera",
+    "website": "https://www.coursera.org",
+    "description": "Coursera is an online learning platform offering courses, Specializations, professional certificates and degrees from universities and companies.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "online_courses"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Coursera Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.coursera.org/about/affiliates",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Coursera-B2C-Affiliate-Program.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 15,
+        "commissionRateMaxPct": 45,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Baseline commissions between 15% – 45% on any eligible purchases your users make within 30 days of clicking a qualified link ... we only commission the first month's transaction.",
+        "termsSourceUrl": "https://www.coursera.org/about/affiliates"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/Coursera-B2C-Affiliate-Program.brand",
+        "sourceUrl": "https://www.coursera.org/about/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.coursera.org/about/affiliates",
+        "title": "Affiliate Program | Coursera",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Subscription purchases commission only on the first month. GLOBAL is an assumption from Coursera's worldwide availability; program eligibility by country not stated."
+  },
+  {
+    "id": "edx",
+    "brandName": "edX",
+    "website": "https://www.edx.org",
+    "description": "edX, owned by 2U, is an online learning platform offering university and industry courses, certificates and degree programs.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "online_courses"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "edX Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.edx.org/affiliate-program",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/edX.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 60,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Commission can only be earned for valid purchases of verified certificates and pay only courses through tracked affiliate assets. 60 Day Cookie - Get credit for any valid purchases made within 60 days of the initial referral.",
+        "termsSourceUrl": "https://www.edx.org/affiliate-program"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/edX.brand",
+        "sourceUrl": "https://www.edx.org/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.edx.org/affiliate-program",
+        "title": "Join the edX affiliate program | edX",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rate not published on the official page ('competitive commission'). Compensation type assumed percent-of-sale; not explicitly stated. GLOBAL is an assumption."
+  },
+  {
+    "id": "italki",
+    "brandName": "italki",
+    "website": "https://www.italki.com",
+    "description": "italki is an online marketplace connecting language learners with tutors for one-to-one video lessons.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "language_learning"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "italki Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.italki.com/en/affiliate-program",
+        "applicationUrl": "https://www.italki.com/en/signup?from=en%2Faffiliates%3Fapply%3D1",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 1000,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "For every new student who completes a purchase from your affiliate link, you'll earn at least $10 USD commission.",
+        "termsSourceUrl": "https://www.italki.com/en/affiliate-program"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://www.italki.com/en/signup?from=en%2Faffiliates%3Fapply%3D1",
+        "sourceUrl": "https://www.italki.com/en/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.italki.com/en/affiliate-program",
+        "title": "Join the italki Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Payout stated as a minimum ('at least $10') per new student's first qualifying purchase. Cookie window not stated. GLOBAL is an assumption."
+  },
+  {
+    "id": "boot-dev",
+    "brandName": "Boot.dev",
+    "website": "https://www.boot.dev",
+    "description": "Boot.dev is an online platform with interactive courses for learning back-end programming, sold as a membership.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "coding_education"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Boot.dev Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.boot.dev/affiliates",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "When someone buys a Boot.dev membership with your code or link, you earn a commission on the sale. ... YouTubers, streamers, bloggers, newsletter writers, and educators whose audience wants to learn to code.",
+        "termsSourceUrl": "https://www.boot.dev/affiliates"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "partnership_email",
+        "value": "affiliates@boot.dev",
+        "sourceUrl": "https://www.boot.dev/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.boot.dev/affiliates",
+        "title": "Become a Boot.dev Affiliate",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.boot.dev/affiliate-terms",
+        "title": "Affiliate Program Terms of Service | Boot.dev",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Application is by email to affiliates@boot.dev (address shown on official page). Commission rate not published. Payout threshold conflicts: program page says $250, terms page says $20. Compensation type assumed percent; not explicitly stated. GLOBAL is an assumption."
+  },
+  {
+    "id": "educative",
+    "brandName": "Educative",
+    "website": "https://www.educative.io",
+    "description": "Educative is an online platform offering text-based interactive courses on software development, system design and interview preparation.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "coding_education"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Educative Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://learn.educative.io/affiliate-program",
+        "applicationUrl": "https://share.hsforms.com/1jokAkVqZSI-R-xENeK_6Ng2tlr4",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 20,
+        "commissionRateMaxPct": 20,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Subscription Price * Units * Commissions (20%) = Your Earnings ... You earn commissions on any paid conversion.",
+        "termsSourceUrl": "https://learn.educative.io/affiliate-program"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://share.hsforms.com/1jokAkVqZSI-R-xENeK_6Ng2tlr4",
+        "sourceUrl": "https://learn.educative.io/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "ap@educative.io",
+        "sourceUrl": "https://learn.educative.io/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://learn.educative.io/affiliate-program",
+        "title": "Educative Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "The application form link is inferred as the HubSpot form linked from the program page; a PandaDoc agreement form is also linked. ap@educative.io appears on the page (role/accounts-payable style address). Cookie window not stated. targetMarkets not stated on page; US used as default."
+  },
+  {
+    "id": "busuu",
+    "brandName": "Busuu",
+    "website": "https://www.busuu.com",
+    "description": "Busuu, owned by Chegg, is a language-learning app and website offering courses in multiple languages with community feedback features.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "language_learning"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Busuu Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "CJ",
+        "programUrl": "https://www.busuu.com/en/partners",
+        "applicationUrl": "https://signup.cj.com/member/signup/publisher/?cid=5386858#/branded",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": "Interested in becoming a Busuu affiliate partner? Join our affiliate program.",
+        "termsSourceUrl": "https://www.busuu.com/en/partners"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://signup.cj.com/member/signup/publisher/?cid=5386858#/branded",
+        "sourceUrl": "https://www.busuu.com/en/partners"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.busuu.com/en/partners",
+        "title": "Partner with Busuu - Busuu",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission and cookie terms not published on the partners page; they are presumably shown inside CJ after joining. Market coverage of the affiliate program not stated."
+  },
+  {
+    "id": "brilliant",
+    "brandName": "Brilliant",
+    "website": "https://brilliant.org",
+    "description": "Brilliant is a subscription learning app offering interactive lessons in math, science, data analysis and computer science.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "online_courses"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Brilliant creator sponsorships",
+        "programType": "sponsorship",
+        "status": "historical",
+        "network": "in-house",
+        "programUrl": "https://brilliant.org/creators/",
+        "applicationUrl": "https://brilliant.org/creators/",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": null,
+        "termsExcerpt": null,
+        "termsSourceUrl": null
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://brilliant.org/creators/",
+        "sourceUrl": "https://brilliant.org/creators/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://brilliant.org/creators/",
+        "title": "Brilliant creators (redirects to Google Forms application)",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.thoughtleaders.io/blog/case-study-brilliant",
+        "title": "ThoughtLeaders case study: Brilliant YouTube sponsorships",
+        "kind": "public_disclosure"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "brilliant.org/creators/ redirects (HTTP 30x) to a Google Forms application; the form itself returned a Google cookie/sign-in wall (HTTP 401), so its contents and whether it is accepting responses could not be verified. Status set to historical based on extensive publicly disclosed YouTube sponsorships (third-party trackers); no published terms."
+  },
+  {
+    "id": "blinkist",
+    "brandName": "Blinkist",
+    "website": "https://www.blinkist.com",
+    "description": "Blinkist is a subscription app offering short text and audio summaries of nonfiction books and podcasts.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "books"
+    ],
+    "targetMarkets": [
+      "US",
+      "DE"
+    ],
+    "programs": [
+      {
+        "name": "Blinkist Affiliate (Partner) Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": null,
+        "programUrl": "https://www.blinkist.com/en/affiliates",
+        "applicationUrl": "https://www.blinkist.com/en/affiliates",
+        "compensationModels": [
+          "recurring_percent"
+        ],
+        "commissionRatePct": 20,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Your commission is based on our standard 20% revenue share term. ... There is a 30 day pending period for each sale that you make before the commission is confirmed.",
+        "termsSourceUrl": "https://support.blinkist.com/en/articles/10033458-blinkist-affiliate-program-how-does-it-work"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://www.blinkist.com/en/affiliates",
+        "sourceUrl": "https://support.blinkist.com/en/articles/10033458-blinkist-affiliate-program-how-does-it-work"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://support.blinkist.com/en/articles/10033458-blinkist-affiliate-program-how-does-it-work",
+        "title": "Blinkist Affiliate Program - How does it work? | Blinkist Help Center",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.blinkist.com/en/affiliates",
+        "title": "Blinkist Partner Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Help-center article fetched; the partner signup page (blinkist.com/en/affiliates) returned a Cloudflare challenge. 'Revenue share' recorded as recurring_percent but whether it recurs beyond the first payment is not explicitly stated. The same article also mentions 'various commission schemes from one-time payouts ... to long-term revenue share models'. Network not named."
+  },
+  {
+    "id": "datacamp",
+    "brandName": "DataCamp",
+    "website": "https://www.datacamp.com",
+    "description": "DataCamp is an online learning platform for data science, analytics, AI and programming skills, sold by subscription.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "coding_education",
+      "online_courses"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "DataCamp Affiliate Program",
+        "programType": "affiliate",
+        "status": "prospective",
+        "network": "Impact",
+        "programUrl": "https://www.datacamp.com/affiliates",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 7.5,
+        "commissionRateMaxPct": 80,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "7.5-25% of the applicable Converted User's first year of a yearly subscription and 15-80% of the applicable Converted User's first month of a monthly subscription ... cookie window of up to 30 days (depending on the affiliate category).",
+        "termsSourceUrl": "https://www.datacamp.com/affiliates/terms-and-conditions"
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.datacamp.com/affiliates",
+        "title": "Join DataCamp's Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.datacamp.com/affiliates/terms-and-conditions",
+        "title": "DataCamp Affiliate Terms and Conditions",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "search_result_only",
+    "notes": "datacamp.com returned a Cloudflare challenge to curl; terms are from search-result snippets of the official affiliate page and terms. Status kept as prospective because the page could not be fetched to confirm it is accepting applications; the indexed page describes an open program on Impact. Landing page (per snippet) advertises 15-20% of yearly and 50-80% of first-month monthly subscriptions; cookie 'up to 30 days' by affiliate category."
+  },
+  {
+    "id": "udemy",
+    "brandName": "Udemy",
+    "website": "https://www.udemy.com",
+    "description": "Udemy is an online course marketplace where instructors publish video courses on a wide range of professional and personal topics.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "online_courses"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Udemy Affiliate Program",
+        "programType": "affiliate",
+        "status": "prospective",
+        "network": "Impact",
+        "programUrl": "https://www.udemy.com/affiliate/",
+        "applicationUrl": null,
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 7,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "The tracking cookie remains on the user's website for the full 7 days. ... website traffic needs to be at least 500 unique monthly visitors in the last 3 months.",
+        "termsSourceUrl": "https://affiliatesupport.udemy.com/hc/en-us/articles/360049412573-What-is-a-cookie-How-long-do-cookies-last-"
+      }
+    ],
+    "products": [],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.udemy.com/affiliate/",
+        "title": "Udemy Affiliates Program - Become an Affiliate",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://partnersupport.udemy.com/hc/en-us/articles/360049411833-What-are-the-Requirements-to-Join-the-Udemy-Affiliate-Program",
+        "title": "What are the Requirements to Join the Udemy Affiliate Program?",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "search_result_only",
+    "notes": "udemy.com and partnersupport.udemy.com returned Cloudflare challenges; details from search-result snippets of official help articles (the cookie article is several years old). Commission rate not published ('competitive commission rates'). Status prospective pending fetch verification."
+  },
+  {
+    "id": "headway",
+    "brandName": "Headway",
+    "website": "https://makeheadway.com",
+    "description": "Headway is a subscription app offering short summaries of nonfiction books and personal growth learning content.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "books"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Headway Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://makeheadway.com/affiliate-program/",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Headway-Fun-and-Easy-Growth.brand",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Earn top commissions for every new subscription through your affiliate link ... Get paid for every subscription you bring and earn extra bonuses for top-tier performance.",
+        "termsSourceUrl": "https://makeheadway.com/affiliate-program/"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/Headway-Fun-and-Easy-Growth.brand",
+        "sourceUrl": "https://makeheadway.com/affiliate-program/"
+      },
+      {
+        "type": "partnership_email",
+        "value": "influencers@makeheadway.com",
+        "sourceUrl": "https://makeheadway.com/affiliate-program/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://makeheadway.com/affiliate-program/",
+        "title": "Headway affiliate program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rate not published on the official page (third-party directories cite 10–20%; not used). Influencer partnerships are handled separately via influencers@makeheadway.com."
+  },
+  {
+    "id": "audible",
+    "brandName": "Audible",
+    "website": "https://www.audible.com",
+    "description": "Audible, an Amazon company, sells audiobooks, podcasts and original audio content through a membership service.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "books"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Audible via Amazon Associates",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Amazon Associates",
+        "programUrl": "https://www.audible.com/ep/affiliates",
+        "applicationUrl": "https://affiliate-program.amazon.com",
+        "compensationModels": [
+          "cpa_trial",
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 500,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "trial",
+        "termsExcerpt": "$5 for eligible Audible free trial memberships. $10 for eligible paid Audible memberships. At select times throughout the year, promotional bounty rates may increase up to 4X standard bounty rates.",
+        "termsSourceUrl": "https://www.audible.com/ep/affiliates"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://affiliate-program.amazon.com",
+        "sourceUrl": "https://www.audible.com/ep/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.audible.com/ep/affiliates",
+        "title": "Affiliates | Recommend Audible & Earn | Audible",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Bounty is $5 per free-trial and $10 per paid membership (payoutPerConversionMinor records the $5 trial bounty). Program runs through Amazon Associates; creators may also qualify via the Amazon Influencer Program. Other markets (UK/CA/DE) use different arrangements per search results (not verified)."
+  },
+  {
+    "id": "codecademy",
+    "brandName": "Codecademy",
+    "website": "https://www.codecademy.com",
+    "description": "Codecademy, owned by Skillsoft, offers interactive online courses in programming, data and web development, with a paid Pro membership.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "coding_education"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Codecademy Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Ascend (Pepperjam/Partnerize)",
+        "programUrl": "https://www.codecademy.com/pages/codecademy-affiliate-program",
+        "applicationUrl": "https://ascend.pepperjam.com/affiliate/registration.php?refid=213588",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 7,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "If you're a coupon or loyalty publisher, you'll earn at least 5% commission ($18 or more per annual membership). If you're a content creator, you'll earn at least 7% commission ($25 or more per annual purchase).",
+        "termsSourceUrl": "https://www.codecademy.com/pages/codecademy-affiliate-program"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://ascend.pepperjam.com/affiliate/registration.php?refid=213588",
+        "sourceUrl": "https://www.codecademy.com/pages/codecademy-affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.codecademy.com/pages/codecademy-affiliate-program",
+        "title": "Codecademy Affiliate Program | Codecademy",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "commissionRatePct records the content-creator minimum (7%); coupon/loyalty publishers earn at least 5%. Cookie window not stated on the page."
+  },
+  {
+    "id": "preply",
+    "brandName": "Preply",
+    "website": "https://preply.com",
+    "description": "Preply is an online marketplace connecting language learners and other students with tutors for one-to-one video lessons.",
+    "industry": "education_professional",
+    "productVerticals": [
+      "language_learning"
+    ],
+    "targetMarkets": [
+      "US",
+      "GB",
+      "CA"
+    ],
+    "programs": [
+      {
+        "name": "Preply Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://lp.preply.com/affiliate/",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Preply-Learners.brand",
+        "compensationModels": [
+          "cps_flat",
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "You will earn commissions as fixed amount or as a percentage of the total price of a first lesson, purchased from your unique referral link. ... We pay our affiliates by the 10th of each month for the earnings of the previous month.",
+        "termsSourceUrl": "https://lp.preply.com/affiliate/"
+      }
+    ],
+    "products": [],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/Preply-Learners.brand",
+        "sourceUrl": "https://lp.preply.com/affiliate/"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates@preply.com",
+        "sourceUrl": "https://lp.preply.com/affiliate/"
+      },
+      {
+        "type": "partnership_email",
+        "value": "partnerships@preply.com",
+        "sourceUrl": "https://lp.preply.com/affiliate/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://lp.preply.com/affiliate/",
+        "title": "Partner with Preply",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission amount not published. The landing page also links an affiliates.preply.com signup; the page may be older (search metadata suggests ~5 years). Market list reflects an Impact campaign name seen in third-party listings ('UK/US/CA'); not stated on the official page."
+  }
+]

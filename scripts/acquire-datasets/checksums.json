@@ -1,0 +1,37 @@
+{
+  "cascade/data_20250501.txt": {
+    "bytes": 626759310,
+    "recordedAt": "2026-12-09",
+    "sha256": "30725cf077d8f235f2cda4cab37e1b8006631570cf65cb723c898ad66a211133"
+  },
+  "cascade/data_20250502.txt": {
+    "bytes": 624674970,
+    "recordedAt": "2026-12-09",
+    "sha256": "7a7195b98d7560356570992b70d7ed7b5d0de617097c92155b6e8e96abbdb5df"
+  },
+  "cascade/data_20250503.txt": {
+    "bytes": 630675954,
+    "recordedAt": "2026-12-09",
+    "sha256": "98cf740e1163d1e0314e995db6912d07fa0562eed66debc38d794de579951120"
+  },
+  "reports/agentio_2026_playbook.pdf": {
+    "bytes": 6314870,
+    "recordedAt": "2026-12-09",
+    "sha256": "3cbb978ce86609bb9b604dd2b6489d968f410e6aa652b324fee26918d5da4c3f"
+  },
+  "reports/apptweak_conversion_2025.md": {
+    "bytes": 9273,
+    "recordedAt": "2026-12-09",
+    "sha256": "2ca02c458735469b8fd9041efccbc15549c64d1c0e29f7426bee1e231ef266cf"
+  },
+  "reports/beichert2024_jm.pdf": {
+    "bytes": 2051147,
+    "recordedAt": "2026-12-09",
+    "sha256": "483ac2ebd28efb50280b8799ba0eac4dac4cfe72bbd9bf1749cacaa76845a00c"
+  },
+  "reports/cascade_arxiv_2601.19965v2.html": {
+    "bytes": 359296,
+    "recordedAt": "2026-12-09",
+    "sha256": "ae8a85ab50499b41c39667c81d6c7c5a30d2c496bf0b4077597d5f20076123b8"
+  }
+}

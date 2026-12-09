@@ -1,0 +1,2051 @@
+[
+  {
+    "id": "nordvpn",
+    "brandName": "NordVPN",
+    "website": "https://nordvpn.com",
+    "description": "Consumer VPN service from Nord Security, sold as monthly and multi-year subscriptions across desktop and mobile apps.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "NordVPN Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://nordvpn.com/affiliate/",
+        "applicationUrl": "https://nordvpn.com/affiliate-signup/",
+        "compensationModels": [
+          "recurring_percent",
+          "cps_percent"
+        ],
+        "commissionRatePct": 40,
+        "commissionRateMaxPct": 100,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "1-month offer: new sign-up 100%, renewal 30%; 1-year and 2-year offers: new sign-up 40%, renewal 30%. 'We use dropped cookies, so if a sale happens within 30 days...you will still get paid.'",
+        "termsSourceUrl": "https://nordvpn.com/affiliate/"
+      }
+    ],
+    "products": [
+      {
+        "name": "NordVPN subscription",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://nordvpn.com/affiliate-signup/",
+        "sourceUrl": "https://nordvpn.com/affiliate/"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@nordvpnmedia.com",
+        "sourceUrl": "https://nordvpn.com/affiliate/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://nordvpn.com/affiliate/",
+        "title": "NordVPN Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://nordvpn.com/affiliate-signup/",
+        "title": "NordVPN Affiliate Signup",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Official page tabulates commission by plan length (100% of first payment on 1-month plans, 40% on 1-/2-year plans, 30% on renewals). Signup registers into NordVPN's own affiliate platform (affiliates.nordvpn.com). Registration also gives access to other Nord Security product offers."
+  },
+  {
+    "id": "surfshark",
+    "brandName": "Surfshark",
+    "website": "https://surfshark.com",
+    "description": "VPN and online privacy subscription service (VPN, antivirus, data-removal add-ons) for consumers.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Surfshark Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://surfshark.com/affiliate",
+        "applicationUrl": "https://surfshark.com/affiliate-signup",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 40,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Competitive 40% revenue share on new sales. Affiliate cookie duration that lasts 30 days. Minimum payout threshold of $100. Available on Tunes, Impact Radius, Avant, CJ, Appsflyer, Awin, & more.",
+        "termsSourceUrl": "https://surfshark.com/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "Surfshark VPN subscription",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://surfshark.com/affiliate-signup",
+        "sourceUrl": "https://surfshark.com/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://surfshark.com/affiliate",
+        "title": "Surfshark Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Program also listed on multiple networks (Tune, Impact, CJ, Awin per official page); custom payouts offered based on performance."
+  },
+  {
+    "id": "expressvpn",
+    "brandName": "ExpressVPN",
+    "website": "https://www.expressvpn.com",
+    "description": "Consumer VPN subscription service with apps for desktop, mobile and routers.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "ExpressVPN Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.expressvpn.com/affiliates",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/ExpressVPN.brand",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Our commission structure is determined based on the model outlined in the Insertion Order (IO)... minimum payout of $50... Commissions are paid monthly on a Net 30 basis.",
+        "termsSourceUrl": "https://www.expressvpn.com/affiliates/faq"
+      }
+    ],
+    "products": [
+      {
+        "name": "ExpressVPN subscription",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/ExpressVPN.brand",
+        "sourceUrl": "https://www.expressvpn.com/affiliates"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate-support@expressvpn.com",
+        "sourceUrl": "https://www.expressvpn.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.expressvpn.com/affiliates",
+        "title": "ExpressVPN Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.expressvpn.com/affiliates/faq",
+        "title": "ExpressVPN Affiliate Program FAQ",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rates are not published; set per insertion order. Compensation model listed as assumed per-sale; rate not public -- treat as unknown rate. Application via Impact campaign page linked from official page."
+  },
+  {
+    "id": "proton",
+    "brandName": "Proton",
+    "website": "https://proton.me",
+    "description": "Swiss provider of privacy-focused consumer software subscriptions including Proton VPN, Proton Mail, Proton Pass and Proton Drive.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security",
+      "password_managers",
+      "cloud_storage"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Proton Partners Program (Affiliates)",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Tune",
+        "programUrl": "https://proton.me/partners/affiliates",
+        "applicationUrl": "https://proton.me/partners/affiliates/join",
+        "compensationModels": [
+          "cps_percent",
+          "recurring_percent"
+        ],
+        "commissionRatePct": 30,
+        "commissionRateMaxPct": 100,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Page lists 100%, 40% and 30% tiers across 1-month offers, 1- or 2-year offers, and renewals. 'We pay commissions via direct bank transfer...if the amount is greater than $100.'",
+        "termsSourceUrl": "https://proton.me/partners/affiliates"
+      },
+      {
+        "name": "Proton Influencers Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://proton.me/partners/influencers/join",
+        "applicationUrl": "https://proton.me/partners/influencers/join",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Join the Proton influencers program and earn competitive commissions by featuring...Proton Mail, Proton VPN, Proton Pass and more.",
+        "termsSourceUrl": "https://proton.me/partners/influencers/join"
+      }
+    ],
+    "products": [
+      {
+        "name": "Proton VPN",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      },
+      {
+        "name": "Proton Pass",
+        "vertical": "password_managers",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      },
+      {
+        "name": "Proton Drive",
+        "vertical": "cloud_storage",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://proton.me/partners/affiliates/join",
+        "sourceUrl": "https://proton.me/partners/affiliates"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://proton.me/partners/influencers/join",
+        "sourceUrl": "https://proton.me/partners"
+      },
+      {
+        "type": "partnership_email",
+        "value": "partners@proton.me",
+        "sourceUrl": "https://proton.me/partners/affiliates"
+      },
+      {
+        "type": "partnership_email",
+        "value": "influencers@proton.ch",
+        "sourceUrl": "https://proton.me/partners"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://proton.me/partners/affiliates",
+        "title": "Proton Partners Program - Affiliates",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://proton.me/partners/faq",
+        "title": "Proton for Partners FAQ",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://proton.me/partners/influencers/join",
+        "title": "Join Proton's influencers program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "FAQ references partner accounts on Tune; FAQ states commissions are not paid for Business referrals and only on paid subscriptions. Exact mapping of 100/40/30% tiers to plan types inferred from page layout; confirm in partner dashboard. Cookie window not stated on official page."
+  },
+  {
+    "id": "incogni",
+    "brandName": "Incogni",
+    "website": "https://incogni.com",
+    "description": "Personal data removal subscription service (by Surfshark) that sends removal requests to data brokers.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Incogni Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Tune",
+        "programUrl": "https://incogni.com/affiliate",
+        "applicationUrl": "https://incogni.com/affiliate",
+        "compensationModels": [
+          "cps_percent",
+          "cps_flat"
+        ],
+        "commissionRatePct": 40,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Starting at a 40% revenue-based commission... potential to earn up to $100 per CPA commission, depending on your traffic or affiliate tier. We also offer a standard 30-day cookie window.",
+        "termsSourceUrl": "https://incogni.com/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "Incogni data removal subscription",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://incogni.com/affiliate",
+        "sourceUrl": "https://incogni.com/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://incogni.com/affiliate",
+        "title": "Affiliate Program | Incogni",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Tracking via Tune dashboard per official page. Categorised under vpn_security (privacy) as no data-privacy vertical exists."
+  },
+  {
+    "id": "aura",
+    "brandName": "Aura",
+    "website": "https://www.aura.com",
+    "description": "US digital safety subscription service covering identity theft protection, data broker removal, parental controls and device security.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Aura Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.aura.com/affiliate-program",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Aura-Inc.brand",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 6500,
+        "currency": "USD",
+        "cookieDays": 60,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Join today and earn $65 for every qualified enrollment. Benefit from a 60-day cookie window that extends your attribution period...",
+        "termsSourceUrl": "https://www.aura.com/affiliate-program"
+      },
+      {
+        "name": "Aura Influencer Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.aura.com/influencer-program",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Aura is currently available to customers in the United States. International creators are welcome to apply, but your audience must primarily be US-based. While YouTube is our main focus...",
+        "termsSourceUrl": "https://www.aura.com/influencer-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Aura digital security membership",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/Aura-Inc.brand",
+        "sourceUrl": "https://www.aura.com/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates@aura.com",
+        "sourceUrl": "https://www.aura.com/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "influencers@aura.com",
+        "sourceUrl": "https://www.aura.com/influencer-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.aura.com/affiliate-program",
+        "title": "Affiliate Program | Aura",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.aura.com/influencer-program",
+        "title": "Aura Influencer Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Product available to US customers only per influencer page. Conversion event 'qualified enrollment' recorded as purchase."
+  },
+  {
+    "id": "deleteme",
+    "brandName": "DeleteMe",
+    "website": "https://joindeleteme.com",
+    "description": "Subscription service from Abine that removes personal information from data broker sites.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "US",
+      "CA"
+    ],
+    "programs": [
+      {
+        "name": "DeleteMe Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "CJ",
+        "programUrl": "https://joindeleteme.com/join-our-affiliate-program/",
+        "applicationUrl": "https://joindeleteme.com/join-our-affiliate-program/",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 30,
+        "commissionRateMaxPct": 40,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Competitive commission rates paid out on every sale. Monthly payouts. Commissions equal to 30-40% of AOV!",
+        "termsSourceUrl": "https://joindeleteme.com/join-our-affiliate-program/"
+      },
+      {
+        "name": "DeleteMe Influencer Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://joindeleteme.com/influencers/",
+        "applicationUrl": "https://joindeleteme.com/influencers/",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "YouTubers, Podcasters, TikTokers – every Creator is welcome!",
+        "termsSourceUrl": "https://joindeleteme.com/influencers/"
+      }
+    ],
+    "products": [
+      {
+        "name": "DeleteMe privacy protection plan",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://joindeleteme.com/join-our-affiliate-program/",
+        "sourceUrl": "https://joindeleteme.com/join-our-affiliate-program/"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://joindeleteme.com/influencers/",
+        "sourceUrl": "https://joindeleteme.com/influencers/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://joindeleteme.com/join-our-affiliate-program/",
+        "title": "Join the DeleteMe Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://joindeleteme.com/influencers/",
+        "title": "Influencers | DeleteMe",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Network CJ per DeleteMe help-center article surfaced in search (help center fetch blocked by bot protection). Search results indicate the influencer program is limited to US/Canada-based creators; not confirmed on fetched page."
+  },
+  {
+    "id": "squarespace",
+    "brandName": "Squarespace",
+    "website": "https://www.squarespace.com",
+    "description": "Website builder and hosting platform with domains, e-commerce and scheduling tools.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "website_builders"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Squarespace Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.squarespace.com/affiliates",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/Squarespace.brand",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Eligible to earn payouts for every website or commerce subscription that you drive from a first-time Squarespace customer... We accept affiliates from anywhere in the world, as long as Impact...supports your country.",
+        "termsSourceUrl": "https://www.squarespace.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Squarespace website subscription",
+        "vertical": "website_builders",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/Squarespace.brand",
+        "sourceUrl": "https://www.squarespace.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.squarespace.com/affiliates",
+        "title": "Squarespace Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Payout amounts disclosed only after applying ('Learn more about our qualified referral payouts once you apply'). Commissions paid in USD."
+  },
+  {
+    "id": "wix",
+    "brandName": "Wix",
+    "website": "https://www.wix.com",
+    "description": "Cloud-based website builder and hosting platform with e-commerce and business tools.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "website_builders"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Wix Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.wix.com/about/affiliates",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/Wix.brand",
+        "compensationModels": [
+          "recurring_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Apply, get approved and score your own affiliate link... Collect recurring payouts, month after month.",
+        "termsSourceUrl": "https://www.wix.com/about/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Wix premium plans",
+        "vertical": "website_builders",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/Wix.brand",
+        "sourceUrl": "https://www.wix.com/about/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.wix.com/about/affiliates",
+        "title": "Become a Wix affiliate",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission figures not stated in fetched page text; page mentions recurring payouts. Application via Impact."
+  },
+  {
+    "id": "shopify",
+    "brandName": "Shopify",
+    "website": "https://www.shopify.com",
+    "description": "E-commerce platform for creating online stores, with subscription plans for merchants.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "website_builders"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Shopify Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.shopify.com/affiliates",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Shopify.brand",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Commissions are paid for every signup to the Basic, Grow or Advanced paid plans. Commission amounts vary by referral location. We track all referrals for 30 days from the moment someone clicks your link.",
+        "termsSourceUrl": "https://www.shopify.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Shopify store plans",
+        "vertical": "website_builders",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/Shopify.brand",
+        "sourceUrl": "https://www.shopify.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.shopify.com/affiliates",
+        "title": "Shopify Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Calculator on page shows example commission of $150 USD per referral ('Up to $9,000 USD'); amounts vary by referral location, so payoutPerConversionMinor is an illustrative figure. Free-trial referrals tracked up to 400 days to paid conversion."
+  },
+  {
+    "id": "hostinger",
+    "brandName": "Hostinger",
+    "website": "https://www.hostinger.com",
+    "description": "Web hosting provider offering shared, cloud and VPS hosting, domains and a website builder.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "website_builders"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Hostinger Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.hostinger.com/affiliates",
+        "applicationUrl": "https://www.hostinger.com/affiliates",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 40,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Every eligible sale made earns you a commission. It starts at 40% and grows depending on sales volume.",
+        "termsSourceUrl": "https://www.hostinger.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Hostinger web hosting",
+        "vertical": "website_builders",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://www.hostinger.com/affiliates",
+        "sourceUrl": "https://www.hostinger.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.hostinger.com/affiliates",
+        "title": "Hostinger affiliate program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Page also shows an 'Earn 20% commission' headline alongside the 'starts at 40%' statement; rate may depend on product/tier. Cookie window not stated in fetched text."
+  },
+  {
+    "id": "notion",
+    "brandName": "Notion",
+    "website": "https://www.notion.com",
+    "description": "Workspace software for notes, documents, wikis and project management, sold on free and paid per-seat plans.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "productivity_saas"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Notion Affiliate Program",
+        "programType": "affiliate",
+        "status": "unavailable",
+        "network": "PartnerStack",
+        "programUrl": "https://www.notion.com/affiliates",
+        "applicationUrl": "https://notion.partnerstack.com/",
+        "compensationModels": [
+          "cpa_trial",
+          "cps_percent"
+        ],
+        "commissionRatePct": 20,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 5000,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Earn up to $50 per activated sign up plus 20% of year one revenue for each referral you drive. Program is currently not accepting new affiliates.",
+        "termsSourceUrl": "https://www.notion.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Notion Plus/Business plans",
+        "vertical": "productivity_saas",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "partnership_email",
+        "value": "affiliates@makenotion.com",
+        "sourceUrl": "https://www.notion.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.notion.com/affiliates",
+        "title": "Join Notion's Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Official page states the program is currently not accepting new affiliates. $50 is a stated maximum per activated sign-up. Eligibility window: workspaces upgrading within 180 days of click."
+  },
+  {
+    "id": "clickup",
+    "brandName": "ClickUp",
+    "website": "https://clickup.com",
+    "description": "Project management and workplace productivity software with free and paid plans.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "productivity_saas"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "ClickUp Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "PartnerStack",
+        "programUrl": "https://clickup.com/partners/affiliates",
+        "applicationUrl": "https://clickup.partnerstack.com/?group=standardtermsactivationstandardgeosculinks",
+        "compensationModels": [
+          "cpl"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 2500,
+        "currency": "USD",
+        "cookieDays": 30,
+        "conversionEvent": "registration",
+        "termsExcerpt": "Get up to $25 for every new free workspace referral... How long does the cookie last? 30 days. Please note some countries are not currently commissionable.",
+        "termsSourceUrl": "https://clickup.com/partners/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "ClickUp workspace plans",
+        "vertical": "productivity_saas",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://clickup.partnerstack.com/?group=standardtermsactivationstandardgeosculinks",
+        "sourceUrl": "https://clickup.com/partners/affiliates"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates@clickup.com",
+        "sourceUrl": "https://clickup.com/partners/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://clickup.com/partners/affiliates",
+        "title": "ClickUp Partnership Program - Affiliates",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "$25 is a stated maximum ('up to $25 per signup'); some countries not commissionable."
+  },
+  {
+    "id": "grammarly",
+    "brandName": "Grammarly",
+    "website": "https://www.grammarly.com",
+    "description": "AI writing assistance software (part of Superhuman Platform) offered as a browser extension and desktop app with free and paid plans.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "ai_tools",
+      "productivity_saas"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Grammarly Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.grammarly.com/affiliates",
+        "applicationUrl": "https://app.impact.com/advertiser-advertiser-info/Grammarly.brand",
+        "compensationModels": [
+          "hybrid"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 90,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Extra generous 90-day cookie window... Our unique affiliate commission structure gives you the chance to earn in two ways, with even higher payouts for top performers.",
+        "termsSourceUrl": "https://www.grammarly.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Grammarly Pro",
+        "vertical": "ai_tools",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/advertiser-advertiser-info/Grammarly.brand",
+        "sourceUrl": "https://www.grammarly.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.grammarly.com/affiliates",
+        "title": "Affiliates | Grammarly",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Specific payout amounts not published on fetched page ('earn in two ways'). Page also references a separate Grammarly Collective ambassador community."
+  },
+  {
+    "id": "envato",
+    "brandName": "Envato",
+    "website": "https://www.envato.com",
+    "description": "Subscription marketplace for creative assets (stock video, music, templates, graphics) via Envato Elements.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "creator_tools"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Envato Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.envato.com/affiliates/",
+        "applicationUrl": "https://app.impact.com/campaign-mediapartner-signup/Envato-Elements.brand",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 2000,
+        "currency": "USD",
+        "cookieDays": 90,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "CPA table: monthly plans $20 / $40 / $80 per month (maximum first 3 months) for Core / Plus / Ultimate; annual plans $120 / $250 / $500 single payment. Our first click attribution (using a 90 day cookie).",
+        "termsSourceUrl": "https://www.envato.com/affiliates/"
+      }
+    ],
+    "products": [
+      {
+        "name": "Envato subscription",
+        "vertical": "creator_tools",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-mediapartner-signup/Envato-Elements.brand",
+        "sourceUrl": "https://www.envato.com/affiliates/"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates@envato.com",
+        "sourceUrl": "https://www.envato.com/affiliates/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.envato.com/affiliates/",
+        "title": "Envato Affiliates",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "payoutPerConversionMinor is the lowest CPA in the published table ($20/month on Core monthly); highest listed is $500 for Ultimate annual. Uses first-click attribution."
+  },
+  {
+    "id": "rocket-money",
+    "brandName": "Rocket Money",
+    "website": "https://www.rocketmoney.com",
+    "description": "Personal finance app for tracking spending, budgeting and managing recurring subscriptions, with a paid premium tier.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "personal_finance"
+    ],
+    "targetMarkets": [
+      "US",
+      "CA"
+    ],
+    "programs": [
+      {
+        "name": "Rocket Money Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.rocketmoney.com/affiliates",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/Truebill.brand",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 400,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "registration",
+        "termsExcerpt": "The Rocket Money Affiliate Program is accepting applications! ... hosted on Impact. Commission: $4.00 - $10.00. You cater to anyone who is between 23-55 years old, in the USA or CA.",
+        "termsSourceUrl": "https://www.rocketmoney.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Rocket Money Premium",
+        "vertical": "personal_finance",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/Truebill.brand",
+        "sourceUrl": "https://www.rocketmoney.com/affiliates"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliates@rocketmoney.com",
+        "sourceUrl": "https://www.rocketmoney.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.rocketmoney.com/affiliates",
+        "title": "Affiliates | Rocket Money",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission range $4-$10; conversion event (sign up vs premium) not specified on page beyond 'sales and sign ups'. Impact campaign still under legacy Truebill brand name."
+  },
+  {
+    "id": "descript",
+    "brandName": "Descript",
+    "website": "https://www.descript.com",
+    "description": "Text-based audio and video editing software with AI features, sold on subscription plans.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "creator_tools",
+      "ai_tools"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Descript Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "PartnerStack",
+        "programUrl": "https://www.descript.com/affiliate",
+        "applicationUrl": "https://dash.partnerstack.com/application?company=descriptinc&group=affiliates",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 2500,
+        "currency": "USD",
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Earn a $25 commission for each new Descript subscriber that you refer. Terms: Valid Purchase of an Eligible Product (Descript Creator, Descript Pro) within 30 days of the first click of the Unique URL.",
+        "termsSourceUrl": "https://www.descript.com/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "Descript subscription",
+        "vertical": "creator_tools",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://dash.partnerstack.com/application?company=descriptinc&group=affiliates",
+        "sourceUrl": "https://www.descript.com/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.descript.com/affiliate",
+        "title": "Affiliate Program | Descript",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.descript.com/affiliate-terms",
+        "title": "Descript Affiliate Program Terms",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Program migrated from LinkMink to PartnerStack; prior affiliates must reapply."
+  },
+  {
+    "id": "riverside",
+    "brandName": "Riverside",
+    "website": "https://riverside.com",
+    "description": "Browser-based remote recording and editing platform for podcasts and video.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "creator_tools"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Riverside Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "PartnerStack",
+        "programUrl": "https://riverside.com/affiliate-program",
+        "applicationUrl": "https://riverside.partnerstack.com/?group=applicants",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 20,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Riverside's Affiliate Program lets you earn up to 20% commission for every customer you refer (up to $85+ per sale)... Like clockwork, monthly payouts.",
+        "termsSourceUrl": "https://riverside.com/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Riverside subscription",
+        "vertical": "creator_tools",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://riverside.partnerstack.com/?group=applicants",
+        "sourceUrl": "https://riverside.com/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://riverside.com/affiliate-program",
+        "title": "Riverside Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Only a maximum ('up to 20%') is stated. Page also links an Impact campaign; primary application via PartnerStack. Cookie window not published."
+  },
+  {
+    "id": "epidemic-sound",
+    "brandName": "Epidemic Sound",
+    "website": "https://www.epidemicsound.com",
+    "description": "Subscription library of royalty-free music and sound effects licensed for online video creators.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "creator_tools"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Epidemic Sound Community Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.epidemicsound.com/community-program/",
+        "applicationUrl": "https://www.epidemicsound.com/community-program/",
+        "compensationModels": [
+          "cps_percent",
+          "product_seeding"
+        ],
+        "commissionRatePct": 50,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "If you bring in 12 new paying subscribers via your link, you can become an Ambassador... 50% of what the new subscriber pays for their plan during their first 12 paying months.",
+        "termsSourceUrl": "https://www.epidemicsound.com/community-program/"
+      }
+    ],
+    "products": [
+      {
+        "name": "Epidemic Sound subscription",
+        "vertical": "creator_tools",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://www.epidemicsound.com/community-program/",
+        "sourceUrl": "https://www.epidemicsound.com/community-program/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.epidemicsound.com/community-program/",
+        "title": "The Epidemic Sound Community program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Tiered: Referrer tier earns subscription credits; Ambassador tier (after 12 paying referrals) earns 50% revenue share plus free subscription."
+  },
+  {
+    "id": "artlist",
+    "brandName": "Artlist",
+    "website": "https://artlist.io",
+    "description": "Subscription licensing platform for stock music, sound effects, footage, templates and AI creative tools.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "creator_tools"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Artlist Ambassador / Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://artlist.io/lp/ambassador-program",
+        "applicationUrl": "https://app.impact.com/campaign-campaign-info-v2/Artlist-Ambassador-Program.brand",
+        "compensationModels": [
+          "cps_flat"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": 3000,
+        "currency": "USD",
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Through our tier system, affiliates earn between $30 and $70 on monthly subscriptions, and between $80 and $120 on yearly plans... We've partnered with Impact.",
+        "termsSourceUrl": "https://artlist.io/lp/ambassador-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Artlist subscription",
+        "vertical": "creator_tools",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-campaign-info-v2/Artlist-Ambassador-Program.brand",
+        "sourceUrl": "https://artlist.io/lp/ambassador-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://artlist.io/lp/ambassador-program",
+        "title": "Artlist Ambassador program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://artlist.io/help-center/privacy-terms/affiliation-terms/",
+        "title": "Artlist Affiliation Program Terms",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Branded keyword bidding prohibited. Acceptance selective based on audience size (per Artlist help center via search)."
+  },
+  {
+    "id": "monday-com",
+    "brandName": "monday.com",
+    "website": "https://monday.com",
+    "description": "Work management platform for project tracking, CRM and workflows, sold on per-seat subscription plans.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "productivity_saas"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "monday.com Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "PartnerStack",
+        "programUrl": "https://monday.com/affiliate-program",
+        "applicationUrl": "https://mondaycom.partnerstack.com/?group=mbmarketplace",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 100,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "With our tier model, you can earn up to 100% commission on the first year's sales of each customer you refer.",
+        "termsSourceUrl": "https://monday.com/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "monday.com work management plans",
+        "vertical": "productivity_saas",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://mondaycom.partnerstack.com/?group=mbmarketplace",
+        "sourceUrl": "https://monday.com/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://monday.com/affiliate-program",
+        "title": "monday.com's Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Only a maximum tier is stated on page; base tier rate and cookie window not in fetched text."
+  },
+  {
+    "id": "ground-news",
+    "brandName": "Ground News",
+    "website": "https://ground.news",
+    "description": "News aggregation app and website that compares coverage and source bias across outlets, with paid subscription tiers.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "productivity_saas"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Ground News Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://ground.news/affiliates",
+        "applicationUrl": "https://ground.news/affiliates",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Earn a commission on each sale that you refer to Ground News. We offer a competitive commission rate.",
+        "termsSourceUrl": "https://ground.news/affiliates"
+      },
+      {
+        "name": "Ground News Creator Partnership Program",
+        "programType": "sponsorship",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://help.ground.news/en/articles/11672961",
+        "applicationUrl": "https://help.ground.news/en/articles/11672961",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "If you have an active presence on YouTube, Instagram, Facebook, X, TikTok, Substack, or any podcast with an engaged audience, you can apply to partner with Ground News.",
+        "termsSourceUrl": "https://help.ground.news/en/articles/11672961"
+      }
+    ],
+    "products": [
+      {
+        "name": "Ground News subscription",
+        "vertical": "productivity_saas",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://ground.news/affiliates",
+        "sourceUrl": "https://ground.news/affiliates"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://help.ground.news/en/articles/11672961",
+        "sourceUrl": "https://help.ground.news/en/articles/11672961"
+      },
+      {
+        "type": "partnership_email",
+        "value": "sponsorships@ground.news",
+        "sourceUrl": "https://help.ground.news/en/articles/11672961"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ground.news/affiliates",
+        "title": "Ground News Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://help.ground.news/en/articles/11672961",
+        "title": "Apply as an Independent Creator",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://help.ground.news/en/articles/11672641",
+        "title": "Partnership Eligibility",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rate not published. Sponsorship program compensation not stated. Vertical 'news_media' would be a better fit; productivity_saas used as closest taxonomy slug."
+  },
+  {
+    "id": "backblaze",
+    "brandName": "Backblaze",
+    "website": "https://www.backblaze.com",
+    "description": "Cloud backup and B2 cloud object storage provider for consumers and businesses.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "cloud_storage"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Backblaze Affiliate Program",
+        "programType": "affiliate",
+        "status": "unavailable",
+        "network": "in-house",
+        "programUrl": "https://backblaze.com/affiliate.html",
+        "applicationUrl": null,
+        "compensationModels": [
+          "recurring_percent"
+        ],
+        "commissionRatePct": 10,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Search snippet of official page: general affiliate program 'will be concluding for most partners, effective August 30, 2025... we will also no longer be accepting new affiliate applications.' Older FAQ: 10% commission, 30-day cookie.",
+        "termsSourceUrl": "https://backblaze.com/affiliate.html"
+      }
+    ],
+    "products": [
+      {
+        "name": "Backblaze Computer Backup",
+        "vertical": "cloud_storage",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://backblaze.com/affiliate.html",
+        "title": "Backblaze Affiliate Program (search result)",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "search_result_only",
+    "notes": "Fetching affiliate.html and /partners/roles/affiliate returned 404 on 2026-12-09; status based on search snippet of official page stating the program concluded Aug 30 2025 and no new applications. Historic terms (10%, 30-day cookie) from older official FAQ snippet. Backblaze has a public history of YouTube sponsorships."
+  },
+  {
+    "id": "pcloud",
+    "brandName": "pCloud",
+    "website": "https://www.pcloud.com",
+    "description": "Swiss-based cloud storage service offering subscription and lifetime storage plans.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "cloud_storage"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "pCloud Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.pcloud.com/affiliate.html",
+        "applicationUrl": "https://partner.pcloud.com/login/register",
+        "compensationModels": [
+          "cps_percent",
+          "recurring_percent"
+        ],
+        "commissionRatePct": 20,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": "USD",
+        "cookieDays": 90,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Sign-up commissions: 20% of each one-time payment for Lifetime plans. Recurring commissions: 20% of each monthly or annual payment for subscription plans. Your affiliate links track referrals for up to 90 days.",
+        "termsSourceUrl": "https://www.pcloud.com/affiliate.html"
+      }
+    ],
+    "products": [
+      {
+        "name": "pCloud storage plans",
+        "vertical": "cloud_storage",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://partner.pcloud.com/login/register",
+        "sourceUrl": "https://www.pcloud.com/affiliate.html"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pcloud.com/affiliate.html",
+        "title": "pCloud Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Page also shows '300 USD per sale' in a promotional example. Payouts via PayPal monthly, not earlier than 45 days after referral."
+  },
+  {
+    "id": "elevenlabs",
+    "brandName": "ElevenLabs",
+    "website": "https://elevenlabs.io",
+    "description": "AI voice generation, text-to-speech and dubbing platform sold on tiered subscriptions.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "ai_tools",
+      "creator_tools"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "ElevenLabs Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "PartnerStack",
+        "programUrl": "https://elevenlabs.io/affiliates",
+        "applicationUrl": "https://elevenlabs.io/affiliates",
+        "compensationModels": [
+          "recurring_percent"
+        ],
+        "commissionRatePct": 22,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "For every new paid subscriber plan, you'll earn 22% of all payments for the first 12 months with no limits.",
+        "termsSourceUrl": "https://elevenlabs.io/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "ElevenLabs Creator plan",
+        "vertical": "ai_tools",
+        "priceMinMinor": 2200,
+        "priceMaxMinor": 2200,
+        "currency": "USD",
+        "sourceUrl": "https://elevenlabs.io/affiliates"
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://elevenlabs.io/affiliates",
+        "sourceUrl": "https://elevenlabs.io/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://elevenlabs.io/affiliates",
+        "title": "ElevenLabs Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Creator tier price ($22/month) stated on affiliate page. Page also mentions an 'Impact Program' section; primary tracking via PartnerStack."
+  },
+  {
+    "id": "bitdefender",
+    "brandName": "Bitdefender",
+    "website": "https://www.bitdefender.com",
+    "description": "Cybersecurity software vendor offering antivirus, VPN and identity protection subscriptions for consumers and businesses.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Bitdefender Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.bitdefender.com/en-us/partners/affiliate-partners/",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/Bitdefender.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 20,
+        "commissionRateMaxPct": 100,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Our base deal starts at a 20% Revenue Share for New Customers and 50% Commission for our Business products... can provide generous payouts - even up to or exceeding 100% revenue share.",
+        "termsSourceUrl": "https://www.bitdefender.com/en-us/partners/affiliate-partners/"
+      }
+    ],
+    "products": [
+      {
+        "name": "Bitdefender consumer security suites",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/Bitdefender.brand",
+        "sourceUrl": "https://www.bitdefender.com/en-us/partners/affiliate-partners/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.bitdefender.com/en-us/partners/affiliate-partners/",
+        "title": "Bitdefender Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "100% is for custom deals. Payout threshold $10. Cookie window not stated."
+  },
+  {
+    "id": "webflow",
+    "brandName": "Webflow",
+    "website": "https://webflow.com",
+    "description": "Visual website builder and hosting platform for designers and marketing teams.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "website_builders"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Webflow Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "PartnerStack",
+        "programUrl": "https://webflow.com/solutions/affiliates",
+        "applicationUrl": "https://dash.partnerstack.com/handshake?company=webflow&group=webflowaffiliates",
+        "compensationModels": [
+          "recurring_percent"
+        ],
+        "commissionRatePct": 50,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 90,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "Earn a 50% commission on a new customer's first subscription for up to 12 months... First-touch attribution and 90-day cookie window.",
+        "termsSourceUrl": "https://webflow.com/solutions/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Webflow site plans",
+        "vertical": "website_builders",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://dash.partnerstack.com/handshake?company=webflow&group=webflowaffiliates",
+        "sourceUrl": "https://webflow.com/solutions/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://webflow.com/solutions/affiliates",
+        "title": "Webflow Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Higher tiers add 10-15% for up to 12 additional months on renewals. Requirement: publish a piece of content within 30 days; agencies/freelancers directed to separate Partner Program."
+  },
+  {
+    "id": "malwarebytes",
+    "brandName": "Malwarebytes",
+    "website": "https://www.malwarebytes.com",
+    "description": "Anti-malware and cybersecurity software for consumers and businesses, including VPN and identity protection products.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "vpn_security"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Malwarebytes Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Partnerize",
+        "programUrl": "https://www.malwarebytes.com/affiliates",
+        "applicationUrl": "https://join.partnerize.com/malwarebytes",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 30,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Up to 30% commission for each sale. Receive commission 30 days within point-of-sale.",
+        "termsSourceUrl": "https://www.malwarebytes.com/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Malwarebytes Premium",
+        "vertical": "vpn_security",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://join.partnerize.com/malwarebytes",
+        "sourceUrl": "https://www.malwarebytes.com/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.malwarebytes.com/affiliates",
+        "title": "Malwarebytes Antivirus Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Only maximum rate stated. '30 days within point-of-sale' refers to payout timing, not cookie window."
+  },
+  {
+    "id": "dashlane",
+    "brandName": "Dashlane",
+    "website": "https://www.dashlane.com",
+    "description": "Password manager and credential security software for individuals and businesses.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "password_managers"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Dashlane Affiliate Partnership",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": null,
+        "programUrl": "https://www.dashlane.com/partnerships/affiliates",
+        "applicationUrl": "https://www.dashlane.com/partnerships/affiliates#PartnershipsForm",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": null,
+        "termsSourceUrl": null
+      }
+    ],
+    "products": [
+      {
+        "name": "Dashlane Premium",
+        "vertical": "password_managers",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "contact_form",
+        "value": "https://www.dashlane.com/partnerships/affiliates#PartnershipsForm",
+        "sourceUrl": "https://www.dashlane.com/partnerships/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.dashlane.com/partnerships/affiliates",
+        "title": "Affiliates | Dashlane",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Official page offers a partnership form with 'Affiliate' as partnership type; no commission terms on page. Third-party directories (not used for figures) cite CJ and conflicting rates; Dashlane affiliate terms PDF dated 2020."
+  },
+  {
+    "id": "nordpass",
+    "brandName": "NordPass",
+    "website": "https://nordpass.com",
+    "description": "Password manager from Nord Security for individuals and businesses.",
+    "industry": "software_productivity",
+    "productVerticals": [
+      "password_managers"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "NordPass Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://nordpass.com/affiliate/",
+        "applicationUrl": "https://nordvpn.com/affiliate-signup/",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "paid_subscription",
+        "termsExcerpt": "NordVPN affiliate page: 'When you register for the NordVPN Affiliate Program, you'll get access to affiliate opportunities for all other Nord Security products.'",
+        "termsSourceUrl": "https://nordvpn.com/affiliate/"
+      }
+    ],
+    "products": [
+      {
+        "name": "NordPass Premium",
+        "vertical": "password_managers",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://nordvpn.com/affiliate-signup/",
+        "sourceUrl": "https://nordvpn.com/affiliate/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://nordvpn.com/affiliate/",
+        "title": "NordVPN Affiliate Program (covers Nord Security products)",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://nordpass.com/affiliate/",
+        "title": "Join the NordPass affiliate program (fetch blocked)",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "nordpass.com/affiliate returned a Cloudflare challenge (403) to curl and WebFetch; not bypassed. Status relies on the fetched NordVPN affiliate page stating registration grants access to all Nord Security product offers. NordPass rates not verified; third-party listings conflict."
+  }
+]

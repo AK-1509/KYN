@@ -1,0 +1,56 @@
+{
+  "dataset": "CASCADE (alimamaTech/CASCADE, HF revision dcca178668b60d937f66535a60a0a92c74c1dfde)",
+  "license": "Apache-2.0",
+  "warning": "Re-sampled benchmark (refund-heavy users upsampled; paper: 'does not represent real-world business metrics'). NOT a KYN benchmark.",
+  "files": {
+    "data_20250501.txt": {
+      "clicks": 1205682,
+      "pay_any": 80545,
+      "pay_3d": 59047,
+      "refund_any_given_pay": 40635,
+      "refund_3d_given_pay3d": 12092,
+      "multi_pay_rows": 18549,
+      "pay_before_click_rows": 0
+    },
+    "data_20250502.txt": {
+      "clicks": 1201350,
+      "pay_any": 83965,
+      "pay_3d": 59859,
+      "refund_any_given_pay": 42250,
+      "refund_3d_given_pay3d": 12215,
+      "multi_pay_rows": 19613,
+      "pay_before_click_rows": 0
+    },
+    "data_20250503.txt": {
+      "clicks": 1212094,
+      "pay_any": 86493,
+      "pay_3d": 60660,
+      "refund_any_given_pay": 43183,
+      "refund_3d_given_pay3d": 12181,
+      "multi_pay_rows": 20478,
+      "pay_before_click_rows": 1
+    }
+  },
+  "totals": {
+    "clicks": 3619126,
+    "pay_any": 251003,
+    "pay_3d": 179566,
+    "refund_any_given_pay": 126068,
+    "refund_3d_given_pay3d": 36488,
+    "multi_pay_rows": 58640,
+    "pay_before_click_rows": 1
+  },
+  "rates": {
+    "click_to_pay_any": 0.06935459003085276,
+    "click_to_pay_3d": 0.049615846477851284,
+    "refund_any_given_pay_any": 0.502256945136114,
+    "refund_3d_given_pay_3d": 0.20320105142398895
+  },
+  "pay_delay_seconds_quantiles_3d_window": {
+    "p10": 113,
+    "p50": 3107,
+    "p90": 153473
+  },
+  "generated_at": "2026-12-09T00:31:06Z",
+  "runtime_seconds": 2.9
+}

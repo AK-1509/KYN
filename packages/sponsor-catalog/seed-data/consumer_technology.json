@@ -1,0 +1,1704 @@
+[
+  {
+    "id": "raycon",
+    "brandName": "Raycon",
+    "website": "https://rayconglobal.com",
+    "description": "Consumer audio brand selling wireless earbuds, headphones and speakers direct-to-consumer.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "audio"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Raycon Influencers & Affiliates Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://rayconglobal.com/pages/partnerships",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Please send us an e-mail at partnerships@rayconglobal.com and we'll get back to you about our influencers and affiliates program. We evaluate applications at the beginning of every month.",
+        "termsSourceUrl": "https://rayconglobal.com/pages/partnerships"
+      }
+    ],
+    "products": [
+      {
+        "name": "Raycon wireless earbuds",
+        "vertical": "audio",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      },
+      {
+        "name": "Raycon headphones",
+        "vertical": "audio",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "partnership_email",
+        "value": "partnerships@rayconglobal.com",
+        "sourceUrl": "https://rayconglobal.com/pages/partnerships"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://rayconglobal.com/pages/partnerships",
+        "title": "Raycon Influencers & Affiliates Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Application is by email; compensation terms not published. Raycon has a long public history of YouTube sponsorships. Product prices on the storefront were promotional (Cyber Week) at fetch time, so not recorded."
+  },
+  {
+    "id": "anker",
+    "brandName": "Anker",
+    "website": "https://www.anker.com",
+    "description": "Consumer electronics brand known for chargers, power banks, cables and charging accessories.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "mobile_accessories"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Anker Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.anker.com/become-an-affiliate",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/Anker.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 8,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn a consistent 8% commission on all transactions. Benefit from a 30-day cookie duration, surpassing industry norms.",
+        "termsSourceUrl": "https://www.anker.com/become-an-affiliate"
+      },
+      {
+        "name": "Anker SuperChargers Program",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.anker.com/content-creator",
+        "applicationUrl": "https://www.anker.com/content-creator",
+        "compensationModels": [
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "A long-term initiative that invites content creators to collaborate with Anker on producing original video content related to mobile charging products... Potential inclusion in Anker's affiliate program.",
+        "termsSourceUrl": "https://www.anker.com/content-creator"
+      }
+    ],
+    "products": [
+      {
+        "name": "Anker products",
+        "vertical": "mobile_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/Anker.brand",
+        "sourceUrl": "https://www.anker.com/become-an-affiliate"
+      },
+      {
+        "type": "affiliate_signup",
+        "value": "https://signup.linkshare.com/publishers/registration/landing?mid=43469",
+        "sourceUrl": "https://www.anker.com/become-an-affiliate"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@anker.com",
+        "sourceUrl": "https://www.anker.com/become-an-affiliate"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://www.anker.com/content-creator",
+        "sourceUrl": "https://www.anker.com/content-creator"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.anker.com/become-an-affiliate",
+        "title": "Anker Affiliate Program",
+        "kind": "official_program"
+      },
+      {
+        "url": "https://www.anker.com/content-creator",
+        "title": "Anker SuperChargers Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Affiliate signup links to both Impact and Rakuten (LinkShare). Separate Anker SuperChargers creator program (long-term video collaborations on charging products, with potential inclusion in the affiliate program)."
+  },
+  {
+    "id": "govee",
+    "brandName": "Govee",
+    "website": "https://us.govee.com",
+    "description": "Smart home lighting brand selling LED strips, lamps and smart home sensors.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "smart_home"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Govee Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://us.govee.com/pages/affiliate",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/GOVEE-(Commission-Up-to-10).brand",
+        "compensationModels": [
+          "cps_percent",
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 10,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Whether you're a shop owner, blogger, streamer, content creator... earn up to 10% commission, plus access other great perks such as even free products to test! ...managed by our Govee Affiliate Manager on the Impact/Awin platform.",
+        "termsSourceUrl": "https://us.govee.com/pages/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "Govee products",
+        "vertical": "smart_home",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/GOVEE-(Commission-Up-to-10).brand",
+        "sourceUrl": "https://us.govee.com/pages/affiliate"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@govee.com",
+        "sourceUrl": "https://us.govee.com/pages/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://us.govee.com/pages/affiliate",
+        "title": "Govee Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Program runs on Impact and Awin. Commission varies with traffic and spend; free products not guaranteed. Govee also links a separate Content Creator Program from its site footer."
+  },
+  {
+    "id": "ecoflow",
+    "brandName": "EcoFlow",
+    "website": "https://us.ecoflow.com",
+    "description": "Maker of portable power stations, home battery backup and solar generators.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "portable_power"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "EcoFlow Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://us.ecoflow.com/pages/affiliate-program",
+        "applicationUrl": "https://app.impact.com/advertiser-advertiser-info/EcoFlow-Technology-Inc.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 5,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 7,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn up to 5% commission each month! ... What is the cookie duration for tracking sales? 7 days.",
+        "termsSourceUrl": "https://us.ecoflow.com/pages/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "EcoFlow products",
+        "vertical": "portable_power",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/advertiser-advertiser-info/EcoFlow-Technology-Inc.brand",
+        "sourceUrl": "https://us.ecoflow.com/pages/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@ecoflow.com",
+        "sourceUrl": "https://us.ecoflow.com/pages/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://us.ecoflow.com/pages/affiliate-program",
+        "title": "EcoFlow Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "New vertical 'portable_power' (power stations) since no taxonomy slug fits."
+  },
+  {
+    "id": "jackery",
+    "brandName": "Jackery",
+    "website": "https://www.jackery.com",
+    "description": "Maker of portable power stations and solar panels for outdoor and backup use.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "portable_power"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Jackery Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.jackery.com/pages/affiliate-program",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/Jackery.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 5,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn 5% affiliate commissions from qualifying purchases. Join thousands of creators, bloggers, and publishers who are earning commissions from Jackery's Affiliate Program.",
+        "termsSourceUrl": "https://www.jackery.com/pages/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Jackery products",
+        "vertical": "portable_power",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/Jackery.brand",
+        "sourceUrl": "https://www.jackery.com/pages/affiliate-program"
+      },
+      {
+        "type": "affiliate_signup",
+        "value": "https://signup.cj.com/member/signup/publisher/?cid=7443634#/branded",
+        "sourceUrl": "https://www.jackery.com/pages/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.jackery.com/pages/affiliate-program",
+        "title": "Jackery Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Signup links on page for Impact, CJ and Awin. Cookie window not extracted."
+  },
+  {
+    "id": "elgato",
+    "brandName": "Elgato",
+    "website": "https://www.elgato.com",
+    "description": "Corsair-owned brand making streaming and content creation gear such as capture cards, Stream Deck, lights and microphones.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Elgato Partnership Application",
+        "programType": "creator_partnership",
+        "status": "unavailable",
+        "network": "in-house",
+        "programUrl": "https://www.elgato.com/us/en/s/partnerships",
+        "applicationUrl": null,
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "We have closed the submission portal for a short while, but don't worry, this is not permanent. Soon we will once again open our doors for all creators out there!",
+        "termsSourceUrl": "https://www.elgato.com/us/en/s/partnerships"
+      }
+    ],
+    "products": [
+      {
+        "name": "Elgato products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.elgato.com/us/en/s/partnerships",
+        "title": "Elgato Partnership Application",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Creator partnership submissions temporarily closed at fetch time. elgato.com/us/en/s/affiliate-program returned 404."
+  },
+  {
+    "id": "smallrig",
+    "brandName": "SmallRig",
+    "website": "https://www.smallrig.com",
+    "description": "Maker of camera rigs, cages, mounts and accessories for photographers and videographers.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "SmallRig Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.smallrig.com/affiliate-program",
+        "applicationUrl": "https://www.smallrig.com/affiliate-program",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 10,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Get 10% commissions on referral orders and other benefits as you progress. 30-Day Cookie: When someone clicks your affiliate link and any purchases made within 30 days count towards your commission.",
+        "termsSourceUrl": "https://www.smallrig.com/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "SmallRig products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://www.smallrig.com/affiliate-program",
+        "sourceUrl": "https://www.smallrig.com/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@smallrig.com",
+        "sourceUrl": "https://www.smallrig.com/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.smallrig.com/affiliate-program",
+        "title": "SmallRig Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Application via on-site dialog."
+  },
+  {
+    "id": "baseus",
+    "brandName": "Baseus",
+    "website": "https://www.baseus.com",
+    "description": "Consumer electronics brand selling chargers, power banks, cables, hubs and audio accessories.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "mobile_accessories"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Baseus Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.baseus.com/pages/affiliate-program",
+        "applicationUrl": "https://app.impact.com/advertiser-advertiser-info/BASEUS-TECHNOLOGY-(HK)-CO-LIMITED.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 8,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earning 8-15% Commission. 30 Days Order Validation Period... we pay you a commission based on the product's official price.",
+        "termsSourceUrl": "https://www.baseus.com/pages/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Baseus products",
+        "vertical": "mobile_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/advertiser-advertiser-info/BASEUS-TECHNOLOGY-(HK)-CO-LIMITED.brand",
+        "sourceUrl": "https://www.baseus.com/pages/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@baseus.com",
+        "sourceUrl": "https://www.baseus.com/pages/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.baseus.com/pages/affiliate-program",
+        "title": "Baseus Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Also on Awin. '30 Days Order Validation Period' is not a cookie window, so cookieDays left null."
+  },
+  {
+    "id": "moment",
+    "brandName": "Moment",
+    "website": "https://www.shopmoment.com",
+    "description": "Maker and retailer of mobile photography lenses, phone cases, bags and creator gear.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear",
+      "mobile_accessories"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Moment Super Affiliates Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Shopify Collabs",
+        "programUrl": "https://www.shopmoment.com/pages/affiliates",
+        "applicationUrl": "https://form.typeform.com/to/pxuwpHKH",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 10,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Join the Super Affiliates team and earn 10% commission on everything you sell... We run our affiliate program on Shopify Collabs... Shopify Collabs pays out once your balance reaches $25 USD.",
+        "termsSourceUrl": "https://www.shopmoment.com/pages/affiliates"
+      }
+    ],
+    "products": [
+      {
+        "name": "Moment products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://form.typeform.com/to/pxuwpHKH",
+        "sourceUrl": "https://www.shopmoment.com/pages/affiliates"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.shopmoment.com/pages/affiliates",
+        "title": "Moment Super Affiliates Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commissions confirmed after a 30-day holding period. Joining is by invite after application review."
+  },
+  {
+    "id": "skullcandy",
+    "brandName": "Skullcandy",
+    "website": "https://www.skullcandy.com",
+    "description": "Consumer audio brand selling earbuds, headphones and speakers.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "audio"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Skullcandy Affiliates + Creators",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.skullcandy.com/pages/affiliates-and-creators",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/Skullcandy.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Sign up for the Affiliate Program or the Influencer Program — whichever best suits your content style.",
+        "termsSourceUrl": "https://www.skullcandy.com/pages/affiliates-and-creators"
+      }
+    ],
+    "products": [
+      {
+        "name": "Skullcandy products",
+        "vertical": "audio",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/Skullcandy.brand",
+        "sourceUrl": "https://www.skullcandy.com/pages/affiliates-and-creators"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.skullcandy.com/pages/affiliates-and-creators",
+        "title": "Skullcandy Affiliates + Creators",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission rate and cookie window not published on page; separate influencer program referenced on the same page."
+  },
+  {
+    "id": "shokz",
+    "brandName": "Shokz",
+    "website": "https://shokz.com",
+    "description": "Maker of open-ear and bone-conduction headphones for sports and everyday use.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "audio"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Shokz Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://shokz.com/pages/become-an-affiliate",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/SHOKZ-US.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 5,
+        "commissionRateMaxPct": 10,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "5% Average Commission. Earn up to 10% commission on all sales. 30 Days: Use 30-day cookies to maximize your promotion.",
+        "termsSourceUrl": "https://shokz.com/pages/become-an-affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "Shokz products",
+        "vertical": "audio",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/SHOKZ-US.brand",
+        "sourceUrl": "https://shokz.com/pages/become-an-affiliate"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://shokz.com/pages/shokzsquad-signup",
+        "sourceUrl": "https://shokz.com/pages/become-an-affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://shokz.com/pages/become-an-affiliate",
+        "title": "Shokz Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "5% is stated as the average (used as lower reference), 10% as maximum. Page also links a ShokzSquad signup."
+  },
+  {
+    "id": "belkin",
+    "brandName": "Belkin",
+    "website": "https://www.belkin.com",
+    "description": "Consumer electronics accessory maker (chargers, cables, docks, screen protectors).",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "mobile_accessories",
+      "computing_accessories"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Belkin Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.belkin.com/company/affiliates/",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/Belkin-US.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn commission on sales... 30-day cookie window... We welcome Affiliates from anywhere in the world; however, customers that buy from our site must pay in US dollars.",
+        "termsSourceUrl": "https://www.belkin.com/company/affiliates/"
+      }
+    ],
+    "products": [
+      {
+        "name": "Belkin products",
+        "vertical": "mobile_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/Belkin-US.brand",
+        "sourceUrl": "https://www.belkin.com/company/affiliates/"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://belkin.grin.live/",
+        "sourceUrl": "https://www.belkin.com/company/affiliates/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.belkin.com/company/affiliates/",
+        "title": "Belkin Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission percentage not stated. Payout threshold $50 via Impact. Creator applications appear to route via a GRIN portal linked on the page."
+  },
+  {
+    "id": "mous",
+    "brandName": "Mous",
+    "website": "https://www.mous.co",
+    "description": "Maker of protective phone cases and mobile accessories.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "mobile_accessories"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Mous Partner and Influencer Application",
+        "programType": "creator_partnership",
+        "status": "verified_open",
+        "network": "Rakuten",
+        "programUrl": "https://www.mous.co/pages/partnership-influencer-collaborations",
+        "applicationUrl": "https://www.mous.co/pages/partnership-influencer-collaborations",
+        "compensationModels": [
+          "unknown"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Apply to Collaborate. Affiliate Publishers / Commission-based Creators: Apply as an Affiliate on Rakuten.",
+        "termsSourceUrl": "https://www.mous.co/pages/partnership-influencer-collaborations"
+      }
+    ],
+    "products": [
+      {
+        "name": "Mous products",
+        "vertical": "mobile_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://www.mous.co/pages/partnership-influencer-collaborations",
+        "sourceUrl": "https://www.mous.co/pages/partnership-influencer-collaborations"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.mous.co/pages/partnership-influencer-collaborations",
+        "title": "Mous Partner and Influencer Application",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission terms not published; affiliates directed to Rakuten Advertising."
+  },
+  {
+    "id": "insta360",
+    "brandName": "Insta360",
+    "website": "https://www.insta360.com",
+    "description": "Maker of 360-degree and action cameras and related accessories.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "Insta360 Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://store.insta360.com/affiliate/intro",
+        "applicationUrl": "https://store.insta360.com/affiliate/intro",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 5,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn 5% average commission, withdrawable in cash... Earn commission when your friends/followers purchase successfully through your link within 30 days... Sell to customers in 59+ countries and regions.",
+        "termsSourceUrl": "https://store.insta360.com/affiliate/intro"
+      }
+    ],
+    "products": [
+      {
+        "name": "Insta360 products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://store.insta360.com/affiliate/intro",
+        "sourceUrl": "https://store.insta360.com/affiliate/intro"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://store.insta360.com/affiliate/intro",
+        "title": "Insta360 Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "5% is an average, not a fixed rate. insta360.com/affiliate is behind a bot challenge; the store.insta360.com page was fetched."
+  },
+  {
+    "id": "dji",
+    "brandName": "DJI",
+    "website": "https://www.dji.com",
+    "description": "Maker of consumer drones, gimbals, action cameras and wireless microphones.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear"
+    ],
+    "targetMarkets": [
+      "GLOBAL"
+    ],
+    "programs": [
+      {
+        "name": "DJI Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://u.dji.com/",
+        "applicationUrl": "https://u.dji.com/",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 2,
+        "commissionRateMaxPct": 5,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn 2-5% commission by promoting eligible products through your affiliate link... DJI Affiliate will receive commission, in the form of DJI Credits... DJI Credit cannot be redeemed for cash.",
+        "termsSourceUrl": "https://u.dji.com/"
+      }
+    ],
+    "products": [
+      {
+        "name": "DJI products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://u.dji.com/",
+        "sourceUrl": "https://u.dji.com/"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://u.dji.com/",
+        "title": "DJI Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission paid as DJI Store credit, not cash, in the direct program. djiusa.com advertises an 'up to 8%' Impact program, but its Impact brand is registered to a third-party trading company, so it was not treated as DJI's official program."
+  },
+  {
+    "id": "ugreen",
+    "brandName": "UGREEN",
+    "website": "https://www.ugreen.com",
+    "description": "Consumer electronics accessory brand selling chargers, hubs, cables, NAS and docking stations.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "computing_accessories",
+      "mobile_accessories"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "UGREEN Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://us.ugreen.com/pages/affiliate",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/Ugreen.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 8,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn Up to 15% Commission... Earn a minimum of 8% commission on qualifying purchases made through your affiliate links... The cookie duration is 30 days.",
+        "termsSourceUrl": "https://us.ugreen.com/pages/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "UGREEN products",
+        "vertical": "computing_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/Ugreen.brand",
+        "sourceUrl": "https://us.ugreen.com/pages/affiliate"
+      },
+      {
+        "type": "affiliate_signup",
+        "value": "https://public.cj.com/signup/publisher?pageId=b27afe5c-9c60-4dce-a1e1-94a7c82ccb09",
+        "sourceUrl": "https://us.ugreen.com/pages/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://us.ugreen.com/pages/affiliate",
+        "title": "UGREEN Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Also available on Awin and CJ per signup links on page; regional programs exist for EU/CA."
+  },
+  {
+    "id": "logitech",
+    "brandName": "Logitech",
+    "website": "https://www.logitech.com",
+    "description": "Maker of computer peripherals, webcams and audio products across brands including Logitech G, Blue and Ultimate Ears.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "computing_accessories",
+      "cameras_creator_gear"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Logitech Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.logitech.com/en-us/programs/affiliate-program",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/Logitech.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 4,
+        "commissionRateMaxPct": 10,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "4 - 10% Standard Commission* $125 average order value. 30 Day Cookie. Simply use the link below to apply through our affiliate program vendor, Impact. *Standard commission varies by brand.",
+        "termsSourceUrl": "https://www.logitech.com/en-us/programs/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Logitech products",
+        "vertical": "computing_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/Logitech.brand",
+        "sourceUrl": "https://www.logitech.com/en-us/programs/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "logitechaffiliateus@digitalriver.com",
+        "sourceUrl": "https://www.logitech.com/en-us/programs/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.logitech.com/en-us/programs/affiliate-program",
+        "title": "Logitech Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Per-brand rates (search snippet of logitech.com/en-us/affiliates, which returned 502 on fetch): Logitech 4%, Logitech G/ASTRO 5%, Blue 5%, Ultimate Ears 10%."
+  },
+  {
+    "id": "esr",
+    "brandName": "ESR",
+    "website": "https://www.esrtech.com",
+    "description": "Mobile accessory brand making phone and tablet cases, screen protectors and MagSafe chargers.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "mobile_accessories"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "ESR Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.esrtech.com/pages/affiliate",
+        "applicationUrl": "http://app.impact.com/advertiser-advertiser-info/ESR-Tech.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "We partner with multiple affiliate platforms, including Impact, Awin, TradeTracker, and others... Earn up to 15% commission on each sale. Plus, earn a bonus when you reach the monthly sales target.",
+        "termsSourceUrl": "https://www.esrtech.com/pages/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "ESR products",
+        "vertical": "mobile_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/advertiser-advertiser-info/ESR-Tech.brand",
+        "sourceUrl": "https://www.esrtech.com/pages/affiliate"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@esrtech.com",
+        "sourceUrl": "https://www.esrtech.com/pages/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.esrtech.com/pages/affiliate",
+        "title": "ESR Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Awin used for US market per page."
+  },
+  {
+    "id": "eufy",
+    "brandName": "eufy",
+    "website": "https://www.eufy.com",
+    "description": "Anker Innovations smart home brand (security cameras, robot vacuums, baby monitors).",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "smart_home"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "eufy Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.eufy.com/affiliate",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/Eufy-US.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 7,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Start at 7% commission rate on all approved sales... Get a cookie life of 30 days, which exceeds industry averages.",
+        "termsSourceUrl": "https://www.eufy.com/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "eufy products",
+        "vertical": "smart_home",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/Eufy-US.brand",
+        "sourceUrl": "https://www.eufy.com/affiliate"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@eufylife.com",
+        "sourceUrl": "https://www.eufy.com/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.eufy.com/affiliate",
+        "title": "eufy Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": null
+  },
+  {
+    "id": "ulanzi",
+    "brandName": "Ulanzi",
+    "website": "https://www.ulanzi.com",
+    "description": "Maker of camera, phone and desk accessories for content creators (mounts, tripods, lights).",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Ulanzi Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.ulanzi.com/pages/ulanzi-affiliate-program",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/VIJIM-LIMITED.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 10,
+        "commissionRateMaxPct": 12,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "10%-12% commission. 30 days' cookie. With the Ulanzi Affiliate Program content creators, bloggers, and publishers can earn revenue.",
+        "termsSourceUrl": "https://www.ulanzi.com/pages/ulanzi-affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Ulanzi products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/VIJIM-LIMITED.brand",
+        "sourceUrl": "https://www.ulanzi.com/pages/ulanzi-affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@ulanzi.com",
+        "sourceUrl": "https://www.ulanzi.com/pages/ulanzi-affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ulanzi.com/pages/ulanzi-affiliate-program",
+        "title": "Ulanzi Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Impact campaign is registered under VIJIM Limited (Ulanzi's sub-brand)."
+  },
+  {
+    "id": "torras",
+    "brandName": "TORRAS",
+    "website": "https://torraslife.com",
+    "description": "Mobile accessory brand making phone cases, chargers and cooling accessories.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "mobile_accessories"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "TORRAS Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://torraslife.com/pages/affiliate",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/TORRAS.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Competitive Commission: our commission rates go up to 15%. Long Cookie Life: 30-Day cookies... Share an affiliate link provided by Impact.",
+        "termsSourceUrl": "https://torraslife.com/pages/affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "TORRAS products",
+        "vertical": "mobile_accessories",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/TORRAS.brand",
+        "sourceUrl": "https://torraslife.com/pages/affiliate"
+      },
+      {
+        "type": "creator_application",
+        "value": "https://forms.gle/aH3WAVNFY3fhQDZh8",
+        "sourceUrl": "https://torraslife.com/pages/affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://torraslife.com/pages/affiliate",
+        "title": "TORRAS Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Page also includes a separate 'UGC Apply' form for creators."
+  },
+  {
+    "id": "roborock",
+    "brandName": "Roborock",
+    "website": "https://us.roborock.com",
+    "description": "Maker of robot vacuums, mops and wet-dry vacuums.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "smart_home"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Roborock Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://us.roborock.com/pages/roborock-affiliate-program",
+        "applicationUrl": "https://app.impact.com/campaign-promo-signup/Roborock-Official-Store-Program.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 4,
+        "commissionRateMaxPct": 7,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 45,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Each valid referral will earn the affiliate a 4%-7% commission on the value of every item sold. 45-day cookie duration. Roborock will review all applications.",
+        "termsSourceUrl": "https://us.roborock.com/pages/roborock-affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Roborock products",
+        "vertical": "smart_home",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://app.impact.com/campaign-promo-signup/Roborock-Official-Store-Program.brand",
+        "sourceUrl": "https://us.roborock.com/pages/roborock-affiliate-program"
+      },
+      {
+        "type": "affiliate_signup",
+        "value": "https://signup.cj.com/member/signup/publisher/?cid=6100283#/branded",
+        "sourceUrl": "https://us.roborock.com/pages/roborock-affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@roborock.com",
+        "sourceUrl": "https://us.roborock.com/pages/roborock-affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://us.roborock.com/pages/roborock-affiliate-program",
+        "title": "Roborock Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Available on both Impact and CJ with identical benefits per page."
+  },
+  {
+    "id": "dreame",
+    "brandName": "Dreame",
+    "website": "https://www.dreametech.com",
+    "description": "Maker of robot vacuums, cordless vacuums and hair dryers.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "smart_home"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "Dreame Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Impact",
+        "programUrl": "https://www.dreametech.com/pages/affiliate-program",
+        "applicationUrl": "http://app.impact.com/campaign-campaign-info-v2/Dreame-affiliate-program.brand",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Our Affiliate Program enables every possible partner to join and promote Dreame... Dreame has cooperated with Impact and Webgains... What is your cookie duration? 30 days.",
+        "termsSourceUrl": "https://www.dreametech.com/pages/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Dreame products",
+        "vertical": "smart_home",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "http://app.impact.com/campaign-campaign-info-v2/Dreame-affiliate-program.brand",
+        "sourceUrl": "https://www.dreametech.com/pages/affiliate-program"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@dreame.tech",
+        "sourceUrl": "https://www.dreametech.com/pages/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.dreametech.com/pages/affiliate-program",
+        "title": "Dreame Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Page displays a '6%' commission figure without clear qualifier; rate left null."
+  },
+  {
+    "id": "hollyland",
+    "brandName": "Hollyland",
+    "website": "https://www.hollyland.com",
+    "description": "Maker of wireless microphones, video transmission systems and intercoms for creators and production crews.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "Hollyland Influencer Program",
+        "programType": "ambassador",
+        "status": "verified_open",
+        "network": "in-house",
+        "programUrl": "https://www.hollyland.com/brand-events/hollyland-influencer-program",
+        "applicationUrl": "https://www.hollyland.com/brand-events/hollyland-influencer-program#apply-now",
+        "compensationModels": [
+          "product_seeding"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": null,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": null,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Hollyland Ambassador: advanced influencers... deep, long-term partnership with the brand. What You Can Get: Brand Recognition, Hollyland Gear, Exclusive Brand Giftbox, Official Brand Spotlight.",
+        "termsSourceUrl": "https://www.hollyland.com/brand-events/hollyland-influencer-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "Hollyland products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "creator_application",
+        "value": "https://www.hollyland.com/brand-events/hollyland-influencer-program#apply-now",
+        "sourceUrl": "https://www.hollyland.com/brand-events/hollyland-influencer-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.hollyland.com/brand-events/hollyland-influencer-program",
+        "title": "Hollyland Influencer Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Benefits are gear/recognition; no cash commission stated. Affiliate page /affiliate-program returned 404."
+  },
+  {
+    "id": "soundcore",
+    "brandName": "soundcore",
+    "website": "https://www.soundcore.com",
+    "description": "Anker Innovations audio brand selling earbuds, headphones and portable speakers.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "audio"
+    ],
+    "targetMarkets": [
+      "US"
+    ],
+    "programs": [
+      {
+        "name": "soundcore Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "CJ",
+        "programUrl": "https://www.soundcore.com/become-an-affiliate",
+        "applicationUrl": "https://public.cj.com/signup/publisher?pageId=dc6d7aca-a971-4b78-8e59-483bd74821b4",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": null,
+        "commissionRateMaxPct": 15,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Our Affiliate Program enables select affiliates to promote the soundcore brand... Up to 15% commissions on all sales. Use 30-day cookies which exceed industry standards.",
+        "termsSourceUrl": "https://www.soundcore.com/become-an-affiliate"
+      }
+    ],
+    "products": [
+      {
+        "name": "soundcore products",
+        "vertical": "audio",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://public.cj.com/signup/publisher?pageId=dc6d7aca-a971-4b78-8e59-483bd74821b4",
+        "sourceUrl": "https://www.soundcore.com/become-an-affiliate"
+      },
+      {
+        "type": "partnership_email",
+        "value": "affiliate@anker.com",
+        "sourceUrl": "https://www.soundcore.com/become-an-affiliate"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.soundcore.com/become-an-affiliate",
+        "title": "soundcore Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Affiliate contact is Anker's shared affiliate address. Page calculator also shows 2%; only the stated maximum recorded."
+  },
+  {
+    "id": "maono",
+    "brandName": "MAONO",
+    "website": "https://www.maono.com",
+    "description": "Maker of USB/XLR microphones, audio interfaces and podcasting gear.",
+    "industry": "consumer_technology",
+    "productVerticals": [
+      "cameras_creator_gear",
+      "audio"
+    ],
+    "targetMarkets": [],
+    "programs": [
+      {
+        "name": "MAONO Affiliate Program",
+        "programType": "affiliate",
+        "status": "verified_open",
+        "network": "Awin",
+        "programUrl": "https://www.maono.com/pages/affiliate-program",
+        "applicationUrl": "https://ui.awin.com/express-signup/en/awin/83571/e56122ce-9aa3-41fa-8dc1-03f57ace9172",
+        "compensationModels": [
+          "cps_percent"
+        ],
+        "commissionRatePct": 5,
+        "commissionRateMaxPct": 20,
+        "payoutPerConversionMinor": null,
+        "currency": null,
+        "cookieDays": 30,
+        "conversionEvent": "purchase",
+        "termsExcerpt": "Earn 5%–20% commission on every successful referral... Our 30-day cookie window gives your referrals more time to convert.",
+        "termsSourceUrl": "https://www.maono.com/pages/affiliate-program"
+      }
+    ],
+    "products": [
+      {
+        "name": "MAONO products",
+        "vertical": "cameras_creator_gear",
+        "priceMinMinor": null,
+        "priceMaxMinor": null,
+        "currency": null,
+        "sourceUrl": null
+      }
+    ],
+    "contacts": [
+      {
+        "type": "affiliate_signup",
+        "value": "https://ui.awin.com/express-signup/en/awin/83571/e56122ce-9aa3-41fa-8dc1-03f57ace9172",
+        "sourceUrl": "https://www.maono.com/pages/affiliate-program"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.maono.com/pages/affiliate-program",
+        "title": "MAONO Affiliate Program",
+        "kind": "official_program"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "verificationMethod": "fetched_official_page",
+    "notes": "Commission varies by product."
+  }
+]
