@@ -7,7 +7,7 @@ import { BrandMark, Logo } from "@/components/kyn";
 import { Button } from "@/components/ui/button";
 import { Skeleton, Tooltip } from "@/components/ui/primitives";
 import { useActiveCreator, useMe } from "@/hooks/queries";
-import { api, useLiveTransport } from "@/lib/api";
+import { api, restoreLiveTransport } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { resetDemo } from "@/lib/demo";
 import { useSession } from "@/stores/session";
@@ -209,7 +209,7 @@ export function DemoBanner() {
   const navigate = useNavigate();
   const exit = () => {
     resetDemo();
-    useLiveTransport();
+    restoreLiveTransport();
     setMode("live");
     setCreatorId(null);
     qc.clear();

@@ -5,7 +5,7 @@ import { BrandMark, Logo } from "@/components/kyn";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Notice } from "@/components/ui/primitives";
 import { errorMessage, useMe } from "@/hooks/queries";
-import { api, useLiveTransport } from "@/lib/api";
+import { api, restoreLiveTransport } from "@/lib/api";
 import { resetDemo } from "@/lib/demo";
 import { useSession } from "@/stores/session";
 
@@ -48,7 +48,7 @@ function useEnterLive() {
   return () => {
     if (useSession.getState().mode === "demo") {
       resetDemo();
-      useLiveTransport();
+      restoreLiveTransport();
       setMode("live");
       setCreatorId(null);
       qc.clear();

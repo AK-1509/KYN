@@ -10,7 +10,7 @@ const liveTransport: Transport = (path, init) => fetch(`/api${path}`, { ...init,
 let transport: Transport = liveTransport;
 let csrfToken = "";
 
-export function useLiveTransport() {
+export function restoreLiveTransport() {
   transport = liveTransport;
   csrfToken = "";
 }

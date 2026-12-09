@@ -1,0 +1,44 @@
+name: Deploy
+
+# Manual only. Requires repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and the D1
+# database ids filled in apps/api/wrangler.jsonc. Uses only Cloudflare's free Workers + D1 tiers.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm deploy:${{ inputs.environment }}
+      - name: Seed sponsor catalog
+        run: pnpm --filter @kyn/api exec wrangler d1 execute ${{ inputs.environment == 'production' && 'kyn-db' || 'kyn-db-staging' }} --remote --env ${{ inputs.environment }} --file=../../packages/database/seed/sponsors.sql
+      - name: Smoke test
+        run: pnpm smoke
+        env:
+          SMOKE_BASE_URL: ${{ vars.SMOKE_BASE_URL }}

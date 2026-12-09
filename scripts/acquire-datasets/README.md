@@ -41,10 +41,11 @@ Then compute derived statistics and rebuild the registry:
 
 ```bash
 pip install duckdb            # tested with duckdb 2.0.1
-python3 -I research/preprocessing/rees46_funnel_stats.py --store multicategory   # ~10–20 min, ~8 GB RAM cap
+python3 -I research/preprocessing/rees46_funnel_stats.py --store multicategory   # ~36 min here; DuckDB 4 GB RAM cap, 4 threads; per-month results cached, so reruns resume
 python3 -I research/preprocessing/rees46_funnel_stats.py --store cosmetics       # ~15 s
 python3 -I research/preprocessing/cascade_descriptives.py                         # documentation only
 python3 -I research/preprocessing/build_registry.py                               # writes packages/intelligence/benchmarks/registry.json
+python3 -m pytest -q research/tests/test_registry.py                              # registry invariants (12 tests)
 ```
 
 ## Validation performed

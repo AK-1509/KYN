@@ -1,0 +1,10 @@
+# Copy to apps/api/.dev.vars for `pnpm dev` (wrangler dev --local). Never commit .dev.vars.
+KYN_ENV=development
+# Enables the "Local development sign-in" button. Refused by the app in staging/production.
+DEV_AUTH=1
+# Optional: 32-byte base64 key for encrypting OAuth tokens at rest (openssl rand -base64 32).
+TOKEN_ENCRYPTION_KEY=
+# Optional YouTube Data API OAuth client (Google Cloud console, free quota). Leave blank to disable.
+YOUTUBE_CLIENT_ID=
+YOUTUBE_CLIENT_SECRET=
+YOUTUBE_REDIRECT_URI=http://localhost:8787/api/integrations/youtube/callback

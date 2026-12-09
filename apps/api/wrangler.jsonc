@@ -12,8 +12,8 @@
     "run_worker_first": ["/api/*"]
   },
   "observability": { "enabled": true },
-  // Local development (wrangler dev --local). Dev auth is opt-in via .dev.vars (DEV_AUTH=1).
-  "vars": { "KYN_ENV": "development" },
+  // Defaults to production. Local development sets KYN_ENV=development (and optionally DEV_AUTH=1) in .dev.vars.
+  "vars": { "KYN_ENV": "production" },
   "d1_databases": [
     { "binding": "DB", "database_name": "kyn-db", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../../packages/database/migrations" }
   ],

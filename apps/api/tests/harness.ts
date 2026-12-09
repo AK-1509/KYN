@@ -52,7 +52,7 @@ export class Client {
     const type = res.headers.get("content-type") ?? "";
     const data = type.includes("json") ? await res.json() : await res.text();
     if (data && typeof data === "object" && "csrfToken" in data && typeof (data as { csrfToken: unknown }).csrfToken === "string") this.csrf = (data as { csrfToken: string }).csrfToken;
-    return { status: res.status, data: data as any, headers: res.headers }; // eslint-disable-line @typescript-eslint/no-explicit-any
+    return { status: res.status, data: data as any, headers: res.headers };
   }
   get(p: string) {
     return this.req("GET", p);
