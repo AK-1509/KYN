@@ -12,6 +12,8 @@
     "run_worker_first": ["/api/*"]
   },
   "observability": { "enabled": true },
+  // Daily housekeeping (free plan includes Cron Triggers): purge expired sessions, OAuth states, rate-limit rows.
+  "triggers": { "crons": ["17 4 * * *"] },
   // Defaults to production. Local development sets KYN_ENV=development (and optionally DEV_AUTH=1) in .dev.vars.
   "vars": { "KYN_ENV": "production" },
   "d1_databases": [
@@ -21,6 +23,7 @@
     "staging": {
       "name": "kyn-staging",
       "vars": { "KYN_ENV": "staging" },
+      "triggers": { "crons": ["17 4 * * *"] },
       "d1_databases": [
         { "binding": "DB", "database_name": "kyn-db-staging", "database_id": "REPLACE_WITH_STAGING_D1_ID", "migrations_dir": "../../packages/database/migrations" }
       ]
@@ -28,6 +31,7 @@
     "production": {
       "name": "kyn",
       "vars": { "KYN_ENV": "production" },
+      "triggers": { "crons": ["17 4 * * *"] },
       "d1_databases": [
         { "binding": "DB", "database_name": "kyn-db", "database_id": "REPLACE_WITH_PRODUCTION_D1_ID", "migrations_dir": "../../packages/database/migrations" }
       ]

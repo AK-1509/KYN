@@ -4,6 +4,7 @@ import { createApp } from "./app";
 import type { AppMode } from "./context";
 import { schema } from "./db";
 import { applySecurityHeaders } from "./middleware/security";
+import { purgeExpired } from "./services/maintenance";
 
 export interface Env {
   DB: D1Database;
@@ -53,5 +54,9 @@ export default {
     applySecurityHeaders(out.headers);
     if (/\/assets\//.test(url.pathname)) out.headers.set("Cache-Control", "public, max-age=31536000, immutable");
     return out;
+  },
+  /** Daily Cron Trigger (wrangler.jsonc `triggers.crons`): purge expired sessions, OAuth states and rate-limit rows. */
+  async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
+    await purgeExpired(drizzle(env.DB, { schema }));
   },
 } satisfies ExportedHandler<Env>;
