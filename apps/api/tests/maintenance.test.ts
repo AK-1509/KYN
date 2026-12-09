@@ -6,7 +6,7 @@ describe("daily maintenance", () => {
   it("purges expired sessions, OAuth states and stale rate-limit rows, keeping live ones", async () => {
     const { app, sqlite, db } = await makeApp();
     const cl = new Client(app);
-    expect((await cl.post("/auth/signup", { email: "dora@example.com", password: "a long enough password", name: "Dora" })).status).toBe(201);
+    expect((await cl.signup("dora@example.com", "a long enough password", "Dora")).status).toBe(201);
     const uid = sqlite.exec("SELECT id FROM users")[0]!.values[0]![0] as string;
 
     const now = new Date("2026-12-09T12:00:00Z");

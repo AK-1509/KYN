@@ -5,6 +5,7 @@
  * same features live in the page specs.
  */
 import { expect, test } from "@playwright/test";
+import { deriveAuthKey } from "../packages/shared/src/authKey";
 import { Api, PASSWORD, creatorBody, signUpApi, workspace } from "./helpers";
 
 const videos = [
@@ -191,5 +192,5 @@ test("28/29. account export and deletion", async ({ page, baseURL }) => {
   expect((await api.del("/account", { confirm: "DELETE" })).status).toBe(200);
   expect((await api.get("/creators")).status).toBe(401);
   const fresh = new Api(page.request, baseURL!);
-  expect((await fresh.post("/auth/login", { email, password: PASSWORD })).status).toBe(401);
+  expect((await fresh.post("/auth/login", { email, authKey: await deriveAuthKey(email, PASSWORD) })).status).toBe(401);
 });

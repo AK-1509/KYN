@@ -146,7 +146,7 @@ describe("demo workspace", () => {
     // A real (non-demo) user on the same database never sees demo records.
     const prod = createApp(() => db, { mode: "production" });
     const other = new Client(prod);
-    expect((await other.post("/auth/signup", { email: "real@example.com", password: "correct horse battery staple", name: "Real" })).status).toBe(201);
+    expect((await other.signup("real@example.com", "correct horse battery staple", "Real")).status).toBe(201);
     expect((await other.get("/sponsors/demo-factor")).status).toBe(404);
     const list = (await other.get("/sponsors")).data.sponsors as Array<{ id: string; isFictional: boolean }>;
     expect(list.some((s) => s.id.startsWith("demo-") || s.isFictional)).toBe(false);

@@ -6,7 +6,7 @@ import { schema } from "../db";
 import { createSession, destroySession } from "../middleware/auth";
 import { ApiError, body } from "../middleware/errors";
 import { durableRateLimit } from "../middleware/security";
-import { hashPassword, newId, verifyPassword } from "../services/crypto";
+import { hashAuthKey, newId, randomToken, verifyAuthKey } from "../services/crypto";
 
 export const authRoutes = new Hono<AppEnv>();
 
@@ -28,7 +28,7 @@ authRoutes.post("/auth/signup", async (c) => {
   const email = b.email.trim().toLowerCase();
   const exists = await c.var.db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, email)).get();
   if (exists) throw new ApiError(409, "email_taken", "An account with this email already exists. Try signing in.");
-  const pw = await hashPassword(b.password);
+  const pw = await hashAuthKey(b.authKey);
   const id = newId("u_");
   await c.var.db.insert(schema.users).values({ id, email, name: b.name.trim(), passwordHash: pw.hash, passwordSalt: pw.salt, passwordIterations: pw.iterations });
   const csrfToken = await createSession(c, id);
@@ -41,7 +41,7 @@ authRoutes.post("/auth/login", async (c) => {
   const b = await body(c, loginSchema);
   const u = await c.var.db.select().from(schema.users).where(eq(schema.users.email, b.email.trim().toLowerCase())).get();
   // Always run a hash to keep timing similar whether or not the account exists.
-  const ok = u ? await verifyPassword(b.password, u.passwordHash, u.passwordSalt, u.passwordIterations) : (await hashPassword(b.password), false);
+  const ok = u ? await verifyAuthKey(b.authKey, u) : (await hashAuthKey(b.authKey), false);
   if (!u || !ok) throw new ApiError(401, "invalid_credentials", "Email or password is incorrect");
   const csrfToken = await createSession(c, u.id);
   return c.json({ user: { id: u.id, email: u.email, name: u.name }, csrfToken });
@@ -59,7 +59,7 @@ export function registerDevAuth(app: Hono<AppEnv>) {
     const email = "dev@kyn.local";
     let u = await c.var.db.select().from(schema.users).where(eq(schema.users.email, email)).get();
     if (!u) {
-      const pw = await hashPassword(crypto.randomUUID(), undefined, 1000);
+      const pw = await hashAuthKey(randomToken(32)); // random key: this account cannot sign in with a password
       const id = newId("u_");
       await c.var.db.insert(schema.users).values({ id, email, name: "Local developer", passwordHash: pw.hash, passwordSalt: pw.salt, passwordIterations: pw.iterations });
       u = (await c.var.db.select().from(schema.users).where(eq(schema.users.id, id)).get())!;

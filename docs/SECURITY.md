@@ -2,7 +2,14 @@
 
 ## Authentication
 
-- **Passwords**: PBKDF2-SHA-256 with 100,000 iterations (the maximum Workers supports), a random 16-byte salt, and the iteration count stored per user so it can be raised later. Comparison is constant-time.
+- **Passwords**: stretched in the browser, checked cheaply on the server (`packages/shared/src/authKey.ts`, `apps/api/src/services/crypto.ts`).
+  - The browser runs PBKDF2-SHA-256 with 600,000 iterations (the OWASP 2023 recommendation) and sends only the 256-bit derived key. The raw password never reaches the server, its logs or its error reports.
+  - The PBKDF2 salt is SHA-256 of `kyn-auth-v1:` plus the normalised email. It is unique per account and per service, and the browser can compute it without asking the server, so there is no salt endpoint that would reveal whether an email is registered.
+  - The server stores SHA-256 of a random 16-byte salt plus the derived key, and compares in constant time. A leaked database still costs an attacker 600,000 PBKDF2 rounds per password guess.
+  - The server cannot enforce password length any more, because it never sees the password, so the 10-character minimum is enforced in the sign-up form. The API rejects anything that is not a 43-character base64url key, so a client that sends a raw password gets a 400, not an account.
+  - Why: server-side PBKDF2 at Workers' maximum of 100,000 iterations took 56 ms of CPU per sign-up on staging, against the free plan's 10 ms per request. Moving the work to the browser gives a stronger work factor and keeps the Worker inside the limit.
+  - `password_iterations` records the client work factor (600000). Rows with any other value, including the demo account's placeholder, never verify, so a future change of work factor is detectable per row.
+  - Like any scheme where the client sends a password equivalent, the derived key must be protected in transit; HTTPS and HSTS do that.
 - **Sessions**: a random 32-byte token lives only in the `kyn_session` cookie. The database stores only its SHA-256 hash. The cookie is `HttpOnly`, `SameSite=Lax` and `Path=/`, lasts 30 days, and is `Secure` everywhere except plain-http local development. Logging out deletes the session row.
 - **Development auth**: `POST /auth/dev-login` exists only when `KYN_ENV=development` **and** `DEV_AUTH=1`. In `production` and `staging`, `createApp` throws if dev auth is requested, and the route is never registered, so it returns 404. Tests: "refuses development auth in production and staging" and "does not expose the dev-login route in production". The smoke test checks it again after each deploy.
 

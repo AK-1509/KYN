@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
+import { MIN_PASSWORD_LENGTH, deriveAuthKey } from "@kyn/shared";
 import { BrandMark, Logo } from "@/components/kyn";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Notice } from "@/components/ui/primitives";
@@ -75,7 +76,8 @@ export function Login() {
     setBusy(true);
     setError(null);
     try {
-      await api.post("/auth/login", { email, password });
+      // The password is stretched here; only the derived key is sent.
+      await api.post("/auth/login", { email, authKey: await deriveAuthKey(email, password) });
       await qc.invalidateQueries();
       navigate(safeNext, { replace: true });
     } catch (err) {
@@ -144,16 +146,16 @@ export function Signup() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const tooShort = form.password.length > 0 && form.password.length < 10;
+  const tooShort = form.password.length > 0 && form.password.length < MIN_PASSWORD_LENGTH;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (form.password.length < 10) return setError("Use at least 10 characters for your password.");
+    if (form.password.length < MIN_PASSWORD_LENGTH) return setError("Use at least 10 characters for your password.");
     enterLive();
     setBusy(true);
     setError(null);
     try {
-      await api.post("/auth/signup", form);
+      await api.post("/auth/signup", { name: form.name, email: form.email, authKey: await deriveAuthKey(form.email, form.password) });
       await qc.invalidateQueries();
       navigate("/onboarding", { replace: true });
     } catch (err) {

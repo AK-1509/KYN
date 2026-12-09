@@ -21,7 +21,7 @@ describe("free-plan D1 budget", () => {
   beforeAll(async () => {
     const { app } = await makeApp();
     cl = new Client(app);
-    await cl.post("/auth/signup", { email: "budget@example.com", password: "correct horse battery staple", name: "B" });
+    await cl.signup("budget@example.com", "correct horse battery staple", "B");
     creatorId = (await cl.post("/creators", { creatorName: "B", channelName: "Budget", platform: "youtube", subscribers: 90000, medianViews: 30000, uploadsPerMonth: 4, primaryNiche: "fitness", secondaryNiches: [], geography: { US: 1 }, scenarioCtr: 0.02 })).data.creator.id;
     sponsorIds = (await cl.get("/sponsors?limit=300")).data.sponsors.map((s: { id: string }) => s.id);
   });

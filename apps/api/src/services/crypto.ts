@@ -1,6 +1,6 @@
 /** Web Crypto helpers that run identically in Workers, browsers and Node 20+. */
 
-export const PBKDF2_ITERATIONS = 100_000; // Workers' maximum supported PBKDF2 iteration count
+import { AUTH_KDF_ITERATIONS } from "@kyn/shared";
 
 const enc = new TextEncoder();
 
@@ -32,11 +32,19 @@ export async function sha256Hex(s: string): Promise<string> {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function hashPassword(password: string, saltB64?: string, iterations = PBKDF2_ITERATIONS): Promise<{ hash: string; salt: string; iterations: number }> {
+/**
+ * Server half of the password scheme. The browser stretches the password with
+ * PBKDF2 (AUTH_KDF_ITERATIONS, see @kyn/shared authKey.ts) and sends the derived
+ * key; the server stores a salted SHA-256 of it. `iterations` records the client
+ * work factor so a future change can be detected per row.
+ */
+export async function hashAuthKey(authKey: string, saltB64?: string): Promise<{ hash: string; salt: string; iterations: number }> {
   const salt = saltB64 ? fromB64url(saltB64) : crypto.getRandomValues(new Uint8Array(16));
-  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations }, key, 256);
-  return { hash: b64url(new Uint8Array(bits)), salt: b64url(salt), iterations };
+  const material = new Uint8Array(salt.length + authKey.length);
+  material.set(salt, 0);
+  material.set(enc.encode(authKey), salt.length);
+  const d = await crypto.subtle.digest("SHA-256", material);
+  return { hash: b64url(new Uint8Array(d)), salt: b64url(salt), iterations: AUTH_KDF_ITERATIONS };
 }
 
 export function timingSafeEqual(a: string, b: string): boolean {
@@ -46,9 +54,11 @@ export function timingSafeEqual(a: string, b: string): boolean {
   return r === 0;
 }
 
-export async function verifyPassword(password: string, hash: string, salt: string, iterations: number): Promise<boolean> {
-  const h = await hashPassword(password, salt, iterations);
-  return timingSafeEqual(h.hash, hash);
+/** Rows written under another scheme (or the demo placeholder) never verify. */
+export async function verifyAuthKey(authKey: string, row: { passwordHash: string; passwordSalt: string; passwordIterations: number }): Promise<boolean> {
+  if (row.passwordIterations !== AUTH_KDF_ITERATIONS || !row.passwordSalt) return false;
+  const h = await hashAuthKey(authKey, row.passwordSalt);
+  return timingSafeEqual(h.hash, row.passwordHash);
 }
 
 async function aesKey(secret: string): Promise<CryptoKey> {

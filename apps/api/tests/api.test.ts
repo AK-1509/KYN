@@ -1,3 +1,4 @@
+import { AUTH_KDF_ITERATIONS, deriveAuthKey } from "@kyn/shared";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../src/app";
 import { Client, makeApp } from "./harness";
@@ -17,7 +18,7 @@ const creatorBody = {
 
 async function signedIn(app: ReturnType<typeof createApp>, email: string) {
   const cl = new Client(app);
-  const r = await cl.post("/auth/signup", { email, password: "correct horse battery staple", name: email.split("@")[0] });
+  const r = await cl.signup(email, "correct horse battery staple", email.split("@")[0]!);
   expect(r.status).toBe(201);
   return cl;
 }
@@ -38,13 +39,14 @@ describe("app construction", () => {
 
 describe("API", () => {
   let app: ReturnType<typeof createApp>;
+  let sqlite: Awaited<ReturnType<typeof makeApp>>["sqlite"];
   let a: Client;
   let b: Client;
   let creatorA: string;
   let creatorB: string;
 
   beforeAll(async () => {
-    ({ app } = await makeApp());
+    ({ app, sqlite } = await makeApp());
     a = await signedIn(app, "alice@example.com");
     b = await signedIn(app, "bob@example.com");
     creatorA = (await a.post("/creators", creatorBody)).data.creator.id;
@@ -66,23 +68,42 @@ describe("API", () => {
 
   it("sets a secure HttpOnly session cookie and supports login/logout", async () => {
     const cl = new Client(app);
-    const r = await cl.post("/auth/signup", { email: "carol@example.com", password: "another long password", name: "Carol" });
+    const r = await cl.signup("carol@example.com", "another long password", "Carol");
     const cookie = r.headers.get("set-cookie") ?? "";
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/Secure/i);
     expect(cookie).toMatch(/SameSite=Lax/i);
     expect((await cl.post("/auth/logout")).status).toBe(200);
     expect((await cl.get("/creators")).status).toBe(401);
-    const bad = await cl.post("/auth/login", { email: "carol@example.com", password: "wrong password here" });
+    const bad = await cl.login("carol@example.com", "wrong password here");
     expect(bad.status).toBe(401);
-    const ok = await cl.post("/auth/login", { email: "carol@example.com", password: "another long password" });
+    const ok = await cl.login("carol@example.com", "another long password");
     expect(ok.status).toBe(200);
     expect((await cl.get("/creators")).status).toBe(200);
   });
 
   it("rejects duplicate sign-up", async () => {
-    const r = await new Client(app).post("/auth/signup", { email: "alice@example.com", password: "correct horse battery staple", name: "x" });
+    const r = await new Client(app).signup("alice@example.com", "correct horse battery staple", "x");
     expect(r.status).toBe(409);
+  });
+
+  it("accepts only a client-derived key, never a raw password", async () => {
+    const cl = new Client(app);
+    const raw = await cl.post("/auth/signup", { email: "erin@example.com", password: "correct horse battery staple", name: "Erin" });
+    expect(raw.status).toBe(400);
+    const plain = await cl.post("/auth/signup", { email: "erin@example.com", authKey: "correct horse battery staple", name: "Erin" });
+    expect(plain.status).toBe(400);
+    const key = await deriveAuthKey("Erin@Example.com ", "correct horse battery staple");
+    expect(key).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(key).toBe(await deriveAuthKey("erin@example.com", "correct horse battery staple"));
+    expect((await cl.post("/auth/signup", { email: "erin@example.com", authKey: key, name: "Erin" })).status).toBe(201);
+    const row = sqlite.exec("SELECT password_hash, password_salt, password_iterations FROM users WHERE email = 'erin@example.com'")[0]!.values[0]!;
+    expect(row[0]).not.toBe(key); // only a salted hash of the derived key is stored
+    expect(row[1]).toBeTruthy();
+    expect(row[2]).toBe(AUTH_KDF_ITERATIONS);
+    // A key derived for another email does not sign in.
+    const other = await deriveAuthKey("someone@example.com", "correct horse battery staple");
+    expect((await new Client(app).post("/auth/login", { email: "erin@example.com", authKey: other })).status).toBe(401);
   });
 
   it("enforces CSRF on state-changing requests", async () => {
@@ -216,7 +237,7 @@ describe("API", () => {
     expect((await cl.del("/account", { confirm: "nope" })).status).toBe(400);
     expect((await cl.del("/account", { confirm: "DELETE" })).status).toBe(200);
     expect((await cl.get("/creators")).status).toBe(401);
-    const relog = await new Client(app).post("/auth/login", { email: "dave@example.com", password: "correct horse battery staple" });
+    const relog = await new Client(app).login("dave@example.com", "correct horse battery staple");
     expect(relog.status).toBe(401);
   });
 });

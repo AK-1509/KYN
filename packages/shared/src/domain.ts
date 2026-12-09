@@ -420,12 +420,15 @@ export const classificationCorrectionSchema = z.object({
 /* Auth                                                                */
 /* ------------------------------------------------------------------ */
 
+/** The browser sends a PBKDF2-derived key, never the password (see authKey.ts). Password length is checked client-side. */
+const authKeyField = z.string().regex(/^[A-Za-z0-9_-]{43}$/, "Expected a derived key, not a password");
+export const MIN_PASSWORD_LENGTH = 10;
 export const signupSchema = z.object({
   email: z.string().email().max(200),
-  password: z.string().min(10).max(200),
+  authKey: authKeyField,
   name: z.string().min(1).max(120),
 });
-export const loginSchema = z.object({ email: z.string().email().max(200), password: z.string().min(1).max(200) });
+export const loginSchema = z.object({ email: z.string().email().max(200), authKey: authKeyField });
 
 /* ------------------------------------------------------------------ */
 /* Errors                                                              */

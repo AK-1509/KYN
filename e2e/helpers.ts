@@ -1,4 +1,5 @@
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
+import { deriveAuthKey } from "../packages/shared/src/authKey";
 
 export const PASSWORD = "correct horse battery staple";
 
@@ -66,7 +67,7 @@ export class Api {
 export async function signUpApi(request: APIRequestContext, baseURL: string, tag: string) {
   const api = new Api(request, baseURL);
   const email = uniqueEmail(tag);
-  const r = await api.post("/auth/signup", { email, password: PASSWORD, name: `E2E ${tag}` });
+  const r = await api.post("/auth/signup", { email, name: `E2E ${tag}`, authKey: await deriveAuthKey(email, PASSWORD) });
   expect(r.status, JSON.stringify(r.data)).toBe(201);
   return { api, email };
 }

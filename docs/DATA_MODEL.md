@@ -23,7 +23,7 @@ The source of truth is `packages/database/src/schema.ts` (Drizzle). Migrations l
 ### Identity
 | Table | Purpose |
 | --- | --- |
-| `users` | Email, name, PBKDF2 password hash, salt and iteration count |
+| `users` | Email, name, salted SHA-256 of the browser-derived PBKDF2 key, its salt, and the client work factor (see SECURITY.md) |
 | `sessions` | SHA-256 hash of the session token, CSRF token, expiry. The raw token exists only in the cookie |
 | `oauth_states` | Single-use OAuth `state` values for YouTube connect |
 | `social_connections` | Encrypted (AES-GCM) YouTube access and refresh tokens, scopes and channel ID; owned by a user and optionally linked to a creator profile |

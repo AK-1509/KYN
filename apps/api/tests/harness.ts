@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { deriveAuthKey } from "@kyn/shared";
 import initSqlJs, { type Database } from "sql.js";
 import { createApp } from "../src/app";
 import type { AppConfig } from "../src/context";
@@ -65,6 +66,13 @@ export class Client {
   }
   del(p: string, b?: unknown) {
     return this.req("DELETE", p, b);
+  }
+  /** Sign up as the browser does: the password is stretched client-side and only the derived key is sent. */
+  async signup(email: string, password: string, name: string) {
+    return this.post("/auth/signup", { email, name, authKey: await deriveAuthKey(email, password) });
+  }
+  async login(email: string, password: string) {
+    return this.post("/auth/login", { email, authKey: await deriveAuthKey(email, password) });
   }
 }
 

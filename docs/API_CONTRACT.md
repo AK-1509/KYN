@@ -16,9 +16,9 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | Method and path | Purpose |
 | --- | --- |
 | `GET /health` | `{ ok, mode }` |
-| `GET /me` | `{ user, mode, devAuth, youtubeEnabled }`. `user` (or `null`) includes `csrfToken`, `isDemo` and creator names. `devAuth` is always `false` outside development |
-| `POST /auth/signup` | Create an account. Rate limit: 10 per hour per IP |
-| `POST /auth/login` | Sign in. Rate limit: 10 per 15 minutes per IP |
+| `GET /me` | Signed in: `{ user: { id, email, name, isDemo }, csrfToken, creators, mode, youtubeEnabled }`. Signed out: `{ user: null, mode, devAuth }`; `devAuth` is always `false` outside development |
+| `POST /auth/signup` | `{ email, name, authKey }`. Create an account. `authKey` is the browser-derived PBKDF2 key (`deriveAuthKey` in `@kyn/shared`), never the password; anything else is a `validation_error`. Rate limit: 10 per hour per IP |
+| `POST /auth/login` | `{ email, authKey }`. Sign in. Rate limit: 10 per 15 minutes per IP |
 | `POST /auth/logout` | End the session |
 | `POST /auth/dev-login` | **Development mode only.** Returns 404 in staging and production |
 
