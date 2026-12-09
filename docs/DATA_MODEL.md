@@ -52,7 +52,7 @@ The source of truth is `packages/database/src/schema.ts` (Drizzle). Migrations l
 | --- | --- |
 | `marketing_benchmarks` | Registry records: stage, channel, vertical, rate, counts, evidence class, source and licence |
 | `model_versions` | Engine and registry versions referenced by snapshots |
-| `forecast_snapshots` | **Immutable.** The full forecast result together with its assumptions, benchmark IDs, model, profile, program and catalog versions. `kind` is `hitlist`, `saved` or `campaign_original` |
+| `forecast_snapshots` | **Immutable.** The full forecast result together with its assumptions, benchmark IDs, model, profile, program and catalog versions. `kind` is `hitlist`, `saved` or `campaign_original`. Recalculating a hitlist writes a new snapshot only for forecasts that changed (result, profile version, program version or model version); an identical forecast keeps its existing snapshot rather than gaining a duplicate |
 | `creator_hitlists` | A saved sponsor for a creator, with a pointer to its latest snapshot, rank and sort |
 
 ### Outreach and campaigns
