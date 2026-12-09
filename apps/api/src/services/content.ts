@@ -6,11 +6,37 @@
  * stored rows are identical, value and type, to a Drizzle insert.
  */
 import { sql, type SQL } from "drizzle-orm";
-import type { ChannelProfile } from "@kyn/intelligence";
+import { z } from "zod";
+import { CLASSIFICATION_LABELS as L, CLASSIFIER_VERSION, type StoredClassification } from "@kyn/intelligence";
 import type { VideoInput } from "@kyn/shared";
 import { newId } from "./crypto";
 
-export const CLASSIFIER_VERSION = "kyn-lexicon-tfidf-1.0";
+export { CLASSIFIER_VERSION };
+
+/*
+ * A classification computed in the browser (the same classifier, CLASSIFIER_VERSION). It only
+ * affects the importing user's own workspace, where they can already correct any classification,
+ * so the API checks its shape rather than recomputing it: every label must be one the classifier
+ * can emit, and every size and number is bounded. Keys are declared in the order the classifier
+ * writes them, so the stored JSON is byte-identical to a server-side classification.
+ */
+const score = z.number().finite().min(0).max(1e6);
+const evidenceSchema = z.object({ term: z.string().max(80), field: z.enum(["title", "description", "transcript"]), weight: score });
+const evidenceList = z.array(evidenceSchema).max(6);
+export const storedClassificationSchema = z.object({
+  primaryNiche: z.enum(L.niches).nullable(),
+  secondaryNiche: z.enum(L.niches).nullable(),
+  topic: z.enum(L.topics).nullable(),
+  format: z.enum(L.formats),
+  commercialIntent: z.enum(L.intents),
+  productVerticals: z.array(z.object({ label: z.enum(L.verticals), score })).max(4),
+  placements: z.array(z.enum(L.placements)).max(L.placements.length),
+  offerTypes: z.array(z.enum(L.offerTypes)).max(L.offerTypes.length),
+  markets: z.array(z.enum(L.markets)).max(L.markets.length),
+  explanation: z.string().max(600),
+  evidence: z.object({ topics: z.array(z.object({ label: z.enum(L.topics), score, evidence: evidenceList })).max(5), format: evidenceList, intent: evidenceList }),
+  confidenceNote: z.string().max(120),
+}) satisfies z.ZodType<StoredClassification>;
 
 const RECORD_COLUMNS = [
   "id", "user_id", "creator_id", "external_id", "title", "description", "transcript", "views", "likes", "comments", "published_at",
@@ -52,12 +78,12 @@ export function contentInserts(
   userId: string,
   creatorId: string,
   videos: VideoInput[],
-  profile: ChannelProfile,
+  classifications: StoredClassification[],
   source: string,
   batchId: string | null,
 ): SQL[] {
   const records: Array<Row<typeof RECORD_COLUMNS>> = [];
-  const classifications: Array<Row<typeof CLASSIFICATION_COLUMNS>> = [];
+  const classificationRows: Array<Row<typeof CLASSIFICATION_COLUMNS>> = [];
   videos.forEach((v, i) => {
     const cid = newId("ct_");
     records.push({
@@ -78,8 +104,8 @@ export function contentInserts(
       source,
       import_batch_id: batchId,
     });
-    const k = profile.items[i]!;
-    classifications.push({
+    const k = classifications[i]!;
+    classificationRows.push({
       id: newId("cc_"),
       content_id: cid,
       user_id: userId,
@@ -88,15 +114,15 @@ export function contentInserts(
       topic: k.topic,
       format: k.format,
       commercial_intent: k.commercialIntent,
-      product_verticals: JSON.stringify(k.productVerticals.map((p) => ({ label: p.label, score: p.score }))),
+      product_verticals: JSON.stringify(k.productVerticals),
       placements: JSON.stringify(k.placements),
       offer_types: JSON.stringify(k.offerTypes),
       markets: JSON.stringify(k.markets),
       explanation: k.explanation,
-      evidence: JSON.stringify({ topics: k.topics, format: k.formatEvidence, intent: k.intentEvidence }),
+      evidence: JSON.stringify(k.evidence),
       confidence_note: k.confidenceNote,
       classifier_version: CLASSIFIER_VERSION,
     });
   });
-  return [...insertJson("content_records", RECORD_COLUMNS, records), ...insertJson("content_classifications", CLASSIFICATION_COLUMNS, classifications)];
+  return [...insertJson("content_records", RECORD_COLUMNS, records), ...insertJson("content_classifications", CLASSIFICATION_COLUMNS, classificationRows)];
 }

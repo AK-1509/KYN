@@ -87,8 +87,8 @@ test("17/18/19. drafts can be edited and copied, compose links work, sending nee
   expect(detail.data.opportunity.stage).toBe("contacted");
 });
 
-test("live discovery is computed in the browser: the Worker only serves /discovery/context", async ({ page, baseURL }) => {
-  await workspace(page, baseURL!, "local-discovery", { scenarioCtr: 0.02 });
+test("work moved to the browser: discovery is computed locally and CSV imports are classified locally", async ({ page, baseURL }) => {
+  const { api, creatorId } = await workspace(page, baseURL!, "local-discovery", { scenarioCtr: 0.02 });
   const apiCalls: string[] = [];
   page.on("request", (r) => {
     const u = new URL(r.url());
@@ -100,4 +100,22 @@ test("live discovery is computed in the browser: the Worker only serves /discove
   await expect(page.locator('main a[href^="/app/discover/"]').first()).toBeVisible();
   expect(apiCalls).toContain("GET /api/discovery/context");
   expect(apiCalls.filter((c) => /^GET \/api\/sponsors$|^POST \/api\/discovery\/(search|recommend)$/.test(c)), apiCalls.join("\n")).toEqual([]);
+  // Same account (sign-ups are limited to 10 an hour, which the suite already uses): video imports
+  // are classified in the browser too, and the Worker stores what was sent.
+  await expectPage(page, "/app/audience", errors);
+  await page.getByRole("button", { name: "Import CSV" }).first().click();
+  const csv = ["title,views,description", ...Array.from({ length: 12 }, (_, i) => `Budget meal prep and protein ${i},${20000 + i * 500},"Supplements, groceries and home workouts"`)].join("\n");
+  await page.locator('input[type="file"]').setInputFiles({ name: "videos.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
+  const sent = page.waitForRequest((r) => r.method() === "POST" && new URL(r.url()).pathname === "/api/audience/import");
+  const answered = page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/api/audience/import");
+  await page.getByRole("button", { name: /^Import 12 videos$/ }).click();
+  const body = (await sent).postDataJSON();
+  expect((await answered).status()).toBe(200);
+  expect(body.classifierVersion).toMatch(/^kyn-lexicon/);
+  expect(body.classifications).toHaveLength(12);
+  const content = (await api.get(`/content/${creatorId}`)).data.content as Array<{ title: string; classification: { topic: string | null } }>;
+  expect(content).toHaveLength(12);
+  const sentTopics = new Map(body.rows.map((r: { title: string }, i: number) => [r.title, body.classifications[i].topic]));
+  for (const c of content) expect(c.classification.topic).toBe(sentTopics.get(c.title));
+  expect(errors).toEqual([]);
 });

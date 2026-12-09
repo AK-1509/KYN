@@ -11,10 +11,10 @@ import {
   distributionSchema,
   videoInputSchema,
 } from "@kyn/shared";
-import { classifyChannel, TOPIC_TO_NICHE } from "@kyn/intelligence";
+import { classifyChannel, toStoredClassification, TOPIC_TO_NICHE, type StoredClassification } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema, inIds, runBatch, runRawBatch, type BatchItem } from "../db";
-import { CLASSIFIER_VERSION, contentInserts } from "../services/content";
+import { CLASSIFIER_VERSION, contentInserts, storedClassificationSchema } from "../services/content";
 import { badRequest, body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { getOwnedCreator, loadBenchmarks, loadLatestAudience } from "../services/workspace";
@@ -86,16 +86,42 @@ creatorRoutes.patch("/creators/:id", async (c) => {
   return c.json({ creator: updated });
 });
 
-/** Classifies the videos as one channel and returns the statements that store them. */
-function videoInserts(c: Context<AppEnv>, creatorId: string, videos: z.infer<typeof videoInputSchema>[], source: string, batchId: string | null): SQL[] {
-  const profile = classifyChannel(videos.map((v) => ({ title: v.title, description: v.description, transcript: v.transcript, durationSeconds: v.durationSeconds })));
-  return contentInserts(c.var.user!.id, creatorId, videos, profile, source, batchId);
+/**
+ * The statements that store the videos with their classifications. The web app classifies an import
+ * in the browser (with the same classifier) and sends the results; otherwise, or when its classifier
+ * version differs, the videos are classified here as one channel.
+ */
+function videoInserts(
+  c: Context<AppEnv>,
+  creatorId: string,
+  videos: z.infer<typeof videoInputSchema>[],
+  source: string,
+  batchId: string | null,
+  supplied?: { classifierVersion?: string; classifications?: StoredClassification[] },
+): SQL[] {
+  const classifications =
+    supplied?.classifications && supplied.classifierVersion === CLASSIFIER_VERSION
+      ? supplied.classifications
+      : classifyChannel(videos.map((v) => ({ title: v.title, description: v.description, transcript: v.transcript, durationSeconds: v.durationSeconds }))).items.map(toStoredClassification);
+  return contentInserts(c.var.user!.id, creatorId, videos, classifications, source, batchId);
 }
 
 /* ---------------------------- Audience ---------------------------- */
 
 const importSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("videos"), creatorId: z.string(), filename: z.string().max(200).optional(), replace: z.boolean().default(false), rows: z.array(videoInputSchema).min(1).max(1000), rejected: z.array(z.string().max(300)).max(1000).default([]) }),
+  z
+    .object({
+      kind: z.literal("videos"),
+      creatorId: z.string(),
+      filename: z.string().max(200).optional(),
+      replace: z.boolean().default(false),
+      rows: z.array(videoInputSchema).min(1).max(1000),
+      rejected: z.array(z.string().max(300)).max(1000).default([]),
+      // Optional: classifications computed in the browser, one per row (see videoInserts).
+      classifierVersion: z.string().max(40).optional(),
+      classifications: z.array(storedClassificationSchema).max(1000).optional(),
+    })
+    .refine((b) => !b.classifications || b.classifications.length === b.rows.length, { message: "Send one classification per row", path: ["classifications"] }),
   z.object({
     kind: z.literal("audience"),
     creatorId: z.string(),
@@ -119,7 +145,7 @@ creatorRoutes.post("/audience/import", async (c) => {
       db.insert(schema.importBatches).values({ id: batchId, userId, creatorId: creator.id, kind: "videos", filename: b.filename ?? null, rowCount: b.rows.length + b.rejected.length, accepted: b.rows.length, rejected: b.rejected.length, errors: b.rejected.slice(0, 50) }).getSQL(),
     ];
     if (b.replace) statements.push(db.delete(schema.contentRecords).where(eq(schema.contentRecords.creatorId, creator.id)).getSQL());
-    statements.push(...videoInserts(c, creator.id, b.rows, "csv_import", batchId));
+    statements.push(...videoInserts(c, creator.id, b.rows, "csv_import", batchId, b));
     // keep the profile's median in sync with imported data
     const views = b.rows.map((r) => r.views).filter((v): v is number => v != null).sort((x, y) => x - y);
     if (views.length >= 5) {

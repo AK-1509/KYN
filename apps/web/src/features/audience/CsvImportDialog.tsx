@@ -193,10 +193,14 @@ export function CsvImportDialog({ open, onOpenChange, creatorId, initialKind = "
   const tooMany = valid.length > MAX_ROWS;
 
   const submit = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       const rejected = invalid.slice(0, 1000).map((r) => `Row ${r.n}: ${r.error}`.slice(0, 300));
-      if (kind === "videos")
-        return api.post<{ accepted: number; rejected: number }>("/audience/import", { kind: "videos", creatorId, filename: parsed?.filename.slice(0, 200), replace, rows: valid.slice(0, MAX_ROWS).map((r) => r.value as VideoInput), rejected });
+      if (kind === "videos") {
+        const rows = valid.slice(0, MAX_ROWS).map((r) => r.value as VideoInput);
+        // Classified in the browser; if that fails for any reason the API classifies instead.
+        const classified = await import("@/lib/classifyImport").then((m) => m.classifyForImport(rows)).catch(() => ({}));
+        return api.post<{ accepted: number; rejected: number }>("/audience/import", { kind: "videos", creatorId, filename: parsed?.filename.slice(0, 200), replace, rows, rejected, ...classified });
+      }
       const dist: Record<string, number> = {};
       for (const r of valid) {
         const v = r.value as { key: string; share: number };

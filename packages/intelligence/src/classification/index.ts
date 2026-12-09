@@ -302,3 +302,54 @@ export function cosine(a: ArrayLike<number>, b: ArrayLike<number>): number {
   }
   return na && nb ? dot / Math.sqrt(na * nb) : 0;
 }
+
+/**
+ * Version of the classifier's output. The web app classifies imports in the browser with this same
+ * code and sends the version; the API classifies again itself whenever the versions differ.
+ */
+export const CLASSIFIER_VERSION = "kyn-lexicon-tfidf-1.0";
+
+/** A classification as stored in `content_classifications` (and sent by the web app with an import). */
+export interface StoredClassification {
+  primaryNiche: string | null;
+  secondaryNiche: string | null;
+  topic: string | null;
+  format: ContentFormat;
+  commercialIntent: CommercialIntent;
+  productVerticals: Array<{ label: string; score: number }>;
+  placements: string[];
+  offerTypes: string[];
+  markets: string[];
+  explanation: string;
+  evidence: { topics: Scored[]; format: Evidence[]; intent: Evidence[] };
+  confidenceNote: string;
+}
+
+export function toStoredClassification(k: Classification): StoredClassification {
+  return {
+    primaryNiche: k.primaryNiche,
+    secondaryNiche: k.secondaryNiche,
+    topic: k.topic,
+    format: k.format,
+    commercialIntent: k.commercialIntent,
+    productVerticals: k.productVerticals.map((p) => ({ label: p.label, score: p.score })),
+    placements: k.placements,
+    offerTypes: k.offerTypes,
+    markets: k.markets,
+    explanation: k.explanation,
+    evidence: { topics: k.topics, format: k.formatEvidence, intent: k.intentEvidence },
+    confidenceNote: k.confidenceNote,
+  };
+}
+
+/** Every label the classifier can emit, for validating classifications that arrive from a browser. */
+export const CLASSIFICATION_LABELS = {
+  topics: Object.keys(TOPIC_LEXICON),
+  niches: [...new Set(Object.values(TOPIC_TO_NICHE))],
+  verticals: Object.keys(VERTICAL_LEXICON),
+  formats: [...new Set([...Object.keys(FORMAT_LEXICON), "educational", "short"])] as ContentFormat[],
+  intents: [...new Set([...Object.keys(INTENT_LEXICON), "informational", "entertainment"])] as CommercialIntent[],
+  placements: [...new Set(PLACEMENT_CUES.map(([, p]) => p))],
+  offerTypes: [...new Set(OFFER_CUES.map(([, p]) => p))],
+  markets: [...new Set(MARKET_CUES.map(([, m]) => m))],
+};
