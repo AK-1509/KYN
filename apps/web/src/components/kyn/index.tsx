@@ -1,7 +1,7 @@
 import { CONVERSION_FAMILY_LABELS, EVIDENCE_TEXT, PROGRAM_STATUS_LABELS, type ConversionFamily, type EvidenceLabel, type ProgramStatus } from "@kyn/shared";
 import { motion, useReducedMotion } from "motion/react";
 import { CircleDashed, FlaskConical, Info, ShieldCheck, Sparkles, UserRound } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { money, num, pct } from "@/lib/format";
 import type { Forecast, StageResult } from "@/lib/types";
@@ -153,6 +153,12 @@ const STAGE_FILL: Record<string, string> = {
  */
 export function FunnelBars({ forecast, compact = false }: { forecast: Forecast; compact?: boolean }) {
   const reduce = useReducedMotion();
+  // Staggered reveal on first paint only; later forecasts (assumption edits) retarget quickly together.
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+  }, []);
+  const settle = mounted.current ? { duration: 0.2, ease: [0.23, 1, 0.32, 1] as const } : null;
   const stages = forecast.stages.filter((s) => s.count !== null || s.key === "hits");
   const max = Math.max(1, ...stages.map((s) => s.count ?? 0));
   const width = (c: number | null) => (c === null || c <= 0 ? 0 : Math.max(0.04, Math.log10(c + 1) / Math.log10(max + 1)));
@@ -171,7 +177,7 @@ export function FunnelBars({ forecast, compact = false }: { forecast: Forecast; 
                 style={{ background: STAGE_FILL[s.key] ?? "#B8B5EF", transformOrigin: "left" }}
                 initial={reduce ? false : { scaleX: 0 }}
                 animate={{ scaleX: width(s.count) }}
-                transition={{ duration: 0.5, delay: reduce ? 0 : 0.05 * i, ease: [0.23, 1, 0.32, 1] }}
+                transition={settle ?? { duration: 0.5, delay: reduce ? 0 : 0.05 * i, ease: [0.23, 1, 0.32, 1] }}
               />
             </div>
             <span className="tnum w-16 shrink-0 text-right text-small font-semibold text-ink">{s.count === null ? "—" : num(s.count, s.count < 10 ? 1 : 0)}</span>

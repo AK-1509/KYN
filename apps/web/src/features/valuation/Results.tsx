@@ -1,8 +1,9 @@
 import type { Forecast, ScenarioResult } from "@kyn/intelligence";
-import { AlertTriangle, ChevronDown } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { AlertTriangle } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { EvidenceBadge, ForecastStatusBadge, FunnelBars, StageSourceNote, Term } from "@/components/kyn";
+import { Disclosure } from "@/features/discovery/ForecastParts";
 import { Badge, Card, CardHeader, Notice } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
 import { money, num, pct } from "@/lib/format";
@@ -76,7 +77,6 @@ export function KpiRow({ forecast: f }: { forecast: Forecast }) {
 }
 
 export function StatusStrip({ forecast: f }: { forecast: Forecast }) {
-  const [open, setOpen] = useState(false);
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-ink-2">
@@ -101,19 +101,13 @@ export function StatusStrip({ forecast: f }: { forecast: Forecast }) {
         </Notice>
       ) : null}
       {f.limitations.length ? (
-        <div className="rounded-input border border-line-soft bg-sunken/60">
-          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-small font-medium text-ink">
-            Limitations ({f.limitations.length})
-            <ChevronDown className={cn("size-4 text-ink-3 transition-transform duration-200 ease-[var(--ease-out)]", open && "rotate-180")} aria-hidden />
-          </button>
-          {open ? (
-            <ul className="list-disc space-y-1 px-3.5 pb-3 pl-8 text-small text-ink-2">
-              {f.limitations.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
+        <Disclosure title={`Limitations (${f.limitations.length})`}>
+          <ul className="list-disc space-y-1 pl-5 text-small text-ink-2">
+            {f.limitations.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </Disclosure>
       ) : null}
     </div>
   );

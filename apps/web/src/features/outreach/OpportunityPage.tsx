@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { INDUSTRY_LABELS, verticalLabel, type Industry, type PipelineStage } from "@kyn/shared";
-import { ArrowLeft, BarChart3, CircleAlert, Rocket, XCircle } from "lucide-react";
+import { ArrowLeft, BarChart3, CheckCircle2, CircleAlert, Rocket, XCircle } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
@@ -134,11 +135,7 @@ function Opportunity({ detail }: { detail: OpportunityDetail }) {
           This brand asked not to be contacted. Outbound drafts and follow-ups are blocked.
         </Notice>
       ) : null}
-      {opp.stage === "secured" && !detail.campaignId ? (
-        <Notice tone="positive" className="mb-4">
-          Deal secured. Convert it to a campaign to track results against an original forecast that uses your agreed terms.
-        </Notice>
-      ) : null}
+      <SecuredNotice show={opp.stage === "secured" && !detail.campaignId} />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-6">
@@ -226,5 +223,44 @@ function DetailSkeleton() {
         </div>
       </div>
     </div>
+  );
+}
+
+const MotionCheck = motion.create(CheckCircle2);
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+/**
+ * A rare milestone, so it earns a small moment: the notice rises in and the check lands with a slight
+ * bounce. `initial={false}` keeps it still when the page loads already secured.
+ */
+function SecuredNotice({ show }: { show: boolean }) {
+  const reduce = useReducedMotion();
+  return (
+    <AnimatePresence initial={false}>
+      {show ? (
+        <motion.div
+          key="secured"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_OUT } }}
+          transition={{ duration: reduce ? 0.15 : 0.24, ease: EASE_OUT }}
+          className="mb-4"
+        >
+          <Notice
+            tone="positive"
+            icon={
+              <MotionCheck
+                aria-hidden
+                initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", duration: 0.45, bounce: 0.25, delay: 0.06 }}
+              />
+            }
+          >
+            Deal secured. Convert it to a campaign to track results against an original forecast that uses your agreed terms.
+          </Notice>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
   );
 }

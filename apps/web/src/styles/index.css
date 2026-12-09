@@ -243,10 +243,45 @@
   to { transform: translateX(100%); }
 }
 
+/* Reduced motion keeps a gentle fade rather than none. !important + higher specificity beats the global 1ms rule. */
 @media (prefers-reduced-motion: reduce) {
   .kyn-sheet[data-state="open"],
+  .kyn-drawer-left[data-state="open"],
   .kyn-dialog[data-state="open"],
   .kyn-pop[data-state="open"] {
-    animation: kyn-fade-in 150ms ease;
+    animation: kyn-fade-in 150ms var(--ease-out) !important;
+  }
+  .kyn-sheet[data-state="closed"],
+  .kyn-drawer-left[data-state="closed"],
+  .kyn-dialog[data-state="closed"],
+  .kyn-pop[data-state="closed"] {
+    animation: kyn-fade-out 120ms var(--ease-out) forwards !important;
+  }
+}
+
+/* Native disclosures grow open instead of snapping (progressive enhancement; instant elsewhere). */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition:
+      block-size 200ms var(--ease-out),
+      opacity 160ms var(--ease-out),
+      content-visibility 200ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition:
+        opacity 150ms var(--ease-out),
+        content-visibility 150ms allow-discrete !important;
+    }
   }
 }
