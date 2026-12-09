@@ -1,8 +1,8 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, sql, type SQL } from "drizzle-orm";
 import { forecast, ENGINE_VERSION, type Forecast } from "@kyn/intelligence";
 import type { Assumptions } from "@kyn/shared";
 import type { DB } from "../db";
-import { schema, inIds, type BatchItem } from "../db";
+import { schema, inIds } from "../db";
 import { newId } from "./crypto";
 import { forecastRows, offerDefaults } from "./catalog-view";
 import {
@@ -160,21 +160,21 @@ const SNAPSHOT_COLUMN_LIST = sql.raw(SNAPSHOT_COLUMNS.join(", "));
 const SNAPSHOT_PICKS = sql.raw(SNAPSHOT_COLUMNS.map((col) => `json_extract(value, '$.${col}')`).join(", "));
 
 /** Inserts snapshots in statements of up to 50 rows (about 5 KB each, far below D1's 2 MB value limit). */
-export function insertSnapshots(db: DB, records: SnapshotRecord[], chunk = 50): BatchItem[] {
-  const out: BatchItem[] = [];
+export function insertSnapshots(records: SnapshotRecord[], chunk = 50): SQL[] {
+  const out: SQL[] = [];
   for (let i = 0; i < records.length; i += chunk) {
-    out.push(db.run(sql`INSERT INTO forecast_snapshots (${SNAPSHOT_COLUMN_LIST}) SELECT ${SNAPSHOT_PICKS} FROM json_each(${JSON.stringify(records.slice(i, i + chunk))})`));
+    out.push(sql`INSERT INTO forecast_snapshots (${SNAPSHOT_COLUMN_LIST}) SELECT ${SNAPSHOT_PICKS} FROM json_each(${JSON.stringify(records.slice(i, i + chunk))})`);
   }
   return out;
 }
 
 /** Points each hitlist entry at its new snapshot, keeping the old one as `previous`, in one statement. */
-export function relinkHitlist(db: DB, userId: string, links: Array<{ hitlistId: string; forecastId: string }>): BatchItem {
+export function relinkHitlist(userId: string, links: Array<{ hitlistId: string; forecastId: string }>): SQL {
   const payload = JSON.stringify(links.map((l) => ({ h: l.hitlistId, f: l.forecastId })));
-  return db.run(sql`UPDATE creator_hitlists
+  return sql`UPDATE creator_hitlists
     SET previous_forecast_id = latest_forecast_id,
         latest_forecast_id = (SELECT json_extract(j.value, '$.f') FROM json_each(${payload}) AS j WHERE json_extract(j.value, '$.h') = creator_hitlists.id)
-    WHERE user_id = ${userId} AND id IN (SELECT json_extract(value, '$.h') FROM json_each(${payload}))`);
+    WHERE user_id = ${userId} AND id IN (SELECT json_extract(value, '$.h') FROM json_each(${payload}))`;
 }
 
 /** The latest snapshots of a hitlist, with the forecast left as stored text (no JSON parsing in the Worker). */

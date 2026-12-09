@@ -6,6 +6,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { forecastFor, insertSnapshots, snapshotInsert, snapshotRecord } from "../src/services/forecasts";
 import { getOwnedCreator } from "../src/services/workspace";
+import { runRawBatch } from "../src/db";
 import { Client, makeApp } from "./harness";
 
 describe("hitlist recalculation", () => {
@@ -65,7 +66,7 @@ describe("hitlist recalculation", () => {
     const viaDrizzle = snapshotInsert(ctx.db, user, creator, forecast, "hitlist", null, 3);
     await viaDrizzle.query;
     const rec = snapshotRecord(user, creator, forecast, "hitlist", 3);
-    for (const q of insertSnapshots(ctx.db, [rec])) await q;
+    await runRawBatch(ctx.db, insertSnapshots([rec]));
     const cols = "user_id, creator_id, sponsor_id, program_id, kind, label, profile_version, program_version, catalog_version, horizon_days, assumptions, benchmark_ids, model_version, data_availability, limitations, family, status, expected_approved, net_earnings_minor, currency, result";
     const typed = cols.split(", ").map((c) => `typeof(${c})`).join(", ");
     const [a, b] = [viaDrizzle.id, rec.id].map((id) => ctx.sqlite.exec(`SELECT ${cols}, ${typed} FROM forecast_snapshots WHERE id = '${id}'`)[0]!.values[0]);

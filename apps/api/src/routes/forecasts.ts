@@ -4,7 +4,7 @@ import { z } from "zod";
 import { assumptionsSchema, forecastRequestSchema, toCsv, CONVERSION_FAMILY_LABELS, EVIDENCE_TEXT } from "@kyn/shared";
 import { explainRankingChanges, rankHitlist, type Forecast, type HitlistSort } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema, inIds, runBatch } from "../db";
+import { schema, inIds, runRawBatch } from "../db";
 import { body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { MODEL_VERSION, forecastContext, forecastFor, forecastMany, getOwnedSnapshot, insertSnapshots, rawSnapshotsByIds, relinkHitlist, saveSnapshot, snapshotRecord, snapshotsByIds, type SnapshotRecord } from "../services/forecasts";
@@ -222,7 +222,7 @@ export async function recalculateHitlist(c: { var: AppEnv["Variables"] }, creato
     records.push(rec);
     links.push({ hitlistId: r.id, forecastId: rec.id as string });
   }
-  await runBatch(db, records.length ? [...insertSnapshots(db, records), relinkHitlist(db, userId, links)] : []);
+  await runRawBatch(db, records.length ? [...insertSnapshots(records), relinkHitlist(userId, links)] : []);
   return { changes: explainRankingChanges(before, after, sort), updated: after.length, rewritten: records.length, sort };
 }
 

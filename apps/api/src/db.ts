@@ -33,3 +33,24 @@ export async function runBatch(db: DB, items: BatchItem[], chunk = 200): Promise
     else for (const q of part) await q;
   }
 }
+
+/**
+ * Runs raw SQL statements as one batch (one D1 query, atomic). Drizzle's D1 driver cannot batch a
+ * raw statement that has parameters (its SQLiteRaw has no prepared statement to bind), so on D1
+ * the statements go to the binding's own `batch()`. Elsewhere (sql.js) they use `runBatch`.
+ */
+export async function runRawBatch(db: DB, statements: SQL[]): Promise<void> {
+  if (!statements.length) return;
+  type D1Like = { prepare(sql: string): { bind(...params: unknown[]): unknown }; batch(statements: unknown[]): Promise<unknown> };
+  const inner = db as unknown as { $client?: Partial<D1Like>; dialect: { sqlToQuery(s: SQL): { sql: string; params: unknown[] } } };
+  const client = inner.$client;
+  if (client && typeof client.prepare === "function" && typeof client.batch === "function") {
+    const d1 = client as D1Like;
+    await d1.batch(statements.map((s) => {
+      const q = inner.dialect.sqlToQuery(s);
+      return d1.prepare(q.sql).bind(...q.params);
+    }));
+    return;
+  }
+  await runBatch(db, statements.map((s) => db.run(s)));
+}
