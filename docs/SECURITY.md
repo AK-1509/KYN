@@ -23,6 +23,7 @@ For requests that change state (anything other than `GET`, `HEAD` or `OPTIONS`),
 - The shared sponsor catalog has `owner_user_id = NULL`. Sponsors a user submits carry that user's ID and are invisible to everyone else.
 - The demo workspace runs entirely in the browser (sql.js) and makes no server writes (e2e 27).
 - Forecast snapshots are immutable: a database trigger rejects `UPDATE` (migration `0001`).
+- Video classifications can come from the browser. The web app runs the API's own classifier and sends the results with the import; the API accepts them only if the classifier version matches, every label is one the classifier can emit, and every list, string and number is within the classifier's bounds (`storedClassificationSchema`, `content-import.test.ts`). A classification only affects the importing user's own workspace, where the user can already correct any classification, so a client sending its own values gains nothing it could not already do.
 
 ## Rate limiting
 

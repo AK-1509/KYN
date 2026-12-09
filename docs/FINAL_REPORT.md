@@ -118,6 +118,15 @@ Video imports were then optimised (commit 8ddfcd6). The classifier had built a n
 | 300 videos | 3 | 52.8 ms | 57.9 ms |
 | 1,000 videos (the minute also has one small `GET`) | 3 | 133.9 ms | 197.7 ms |
 
-All of them succeeded, and all 1,000 videos were stored and classified. Classification costs about 0.1 ms per video, so imports of more than a few dozen videos still exceed 10 ms. Imports are occasional and these succeeded, but nothing guarantees that a large import will: on the free plan it could fail with error 1102. Moving classification to the browser would remove this; it has not been done. These figures come from a low-traffic probe, so most requests ran on isolates whose code was not yet optimised. Cloudflare tolerates occasional overruns on the free plan; a sustained overrun returns error 1102, and the Worker then answers 503 only for that request.
+All of them succeeded, and all 1,000 videos were stored and classified. Classification costs about 0.1 ms per video, so imports of more than a few dozen videos still exceed 10 ms. Imports are occasional and these succeeded, but nothing guarantees that a large import will: on the free plan it could fail with error 1102. 
+
+Classification then moved to the browser (commit 941379e): the import dialog runs the same classifier and sends the results; the Worker validates and stores them (SECURITY.md). Measured on staging as an A/B on one deployment, with the same rows sent with and without browser classifications (2026-12-09 19:55–19:58 UTC):
+
+| Video import | Classified on the Worker | Classified in the browser |
+| --- | --- | --- |
+| 1,000 videos (3 requests each) | p50 163.5 ms, max 223.6 ms | p50 101.2 ms, max 108.7 ms |
+| 300 videos (4 requests each) | p50 31.9 ms, max 99.5 ms | p50 51.7 ms, max 72.0 ms |
+
+At 1,000 videos that is about 40% less; at 300 the two overlap within this probe's noise. The classifications make a 1,000-video request about 1 MB, and what remains is proportional to that size: reading the body, validating it and building the insert payloads (locally about 51 ms of JavaScript per 1,000 videos under a profiler; the rest of a local run is sql.js, which on Workers is D1's work). A 30-video import measured 7.9 ms. Large imports therefore still exceed 10 ms. Fitting them would mean uploading in chunks of a few dozen videos and committing them together, which has not been built. These figures come from a low-traffic probe, so most requests ran on isolates whose code was not yet optimised. Cloudflare tolerates occasional overruns on the free plan; a sustained overrun returns error 1102, and the Worker then answers 503 only for that request.
 
 Two changes brought the Worker close to the free plan's budget: password stretching moved into the browser (PBKDF2-SHA-256 at 600,000 iterations; `docs/SECURITY.md`), and so did listing, search and recommendations, which forecast the whole catalog (`docs/ARCHITECTURE.md`). A test checks that the browser and the Worker return identical results.
