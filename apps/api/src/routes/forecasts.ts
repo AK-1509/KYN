@@ -62,8 +62,10 @@ forecastRoutes.get("/forecasts", async (c) => {
       currency: schema.forecastSnapshots.currency,
       status: schema.forecastSnapshots.status,
       family: schema.forecastSnapshots.family,
+      brandName: schema.sponsors.brandName,
     })
     .from(schema.forecastSnapshots)
+    .leftJoin(schema.sponsors, eq(schema.sponsors.id, schema.forecastSnapshots.sponsorId))
     .where(and(...conds))
     .orderBy(desc(schema.forecastSnapshots.createdAt))
     .limit(100)
@@ -183,7 +185,7 @@ forecastRoutes.delete("/hitlist/:id", async (c) => {
 });
 
 /** Recalculate all hitlist forecasts; previous snapshots are preserved and changes explained. */
-export async function recalculateHitlist(c: { var: AppEnv["Variables"] }, creatorId: string) {
+export async function recalculateHitlist(c: { var: AppEnv["Variables"] }, creatorId: string, sort: HitlistSort = "expected_sales") {
   const db = c.var.db;
   const userId = c.var.user!.id;
   const creator = await getOwnedCreator(db, userId, creatorId);
@@ -204,12 +206,12 @@ export async function recalculateHitlist(c: { var: AppEnv["Variables"] }, creato
     const fid = await saveSnapshot(db, userId, creator, f, "hitlist");
     await db.update(schema.creatorHitlists).set({ previousForecastId: r.latestForecastId, latestForecastId: fid }).where(eq(schema.creatorHitlists.id, r.id));
   }
-  return { changes: explainRankingChanges(before, after), updated: after.length };
+  return { changes: explainRankingChanges(before, after, sort), updated: after.length, sort };
 }
 
 forecastRoutes.post("/hitlist/recalculate", async (c) => {
-  const b = await body(c, z.object({ creatorId: z.string() }));
-  return c.json(await recalculateHitlist(c, b.creatorId));
+  const b = await body(c, z.object({ creatorId: z.string(), sort: sortSchema.optional() }));
+  return c.json(await recalculateHitlist(c, b.creatorId, b.sort ?? "expected_sales"));
 });
 
 forecastRoutes.get("/hitlist/export", async (c) => {

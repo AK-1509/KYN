@@ -1,0 +1,1 @@
+ALTER TABLE `sponsor_programs` ADD `offered_fee_minor` integer;

@@ -120,6 +120,10 @@ export async function extractFromUrl(raw: string, fetchImpl: typeof fetch = fetc
       url = validateExternalUrl(new URL(loc, url).toString());
       continue;
     }
+    if (!res.ok || !/text\/html|application\/xhtml/i.test(res.headers.get("content-type") ?? "")) {
+      clearTimeout(timer);
+      void res.body?.cancel().catch(() => {});
+    }
     if (res.status === 401 || res.status === 403 || res.status === 429)
       throw new ExtractionError("This site doesn't allow automated reading (it may need a login or block bots). Please enter the terms manually.");
     if (!res.ok) throw new ExtractionError(`The page returned HTTP ${res.status}. Please enter the terms manually.`);
@@ -129,6 +133,7 @@ export async function extractFromUrl(raw: string, fetchImpl: typeof fetch = fetc
     if (!reader) throw new ExtractionError("Empty response.");
     const chunks: Uint8Array[] = [];
     let size = 0;
+    try {
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -139,7 +144,9 @@ export async function extractFromUrl(raw: string, fetchImpl: typeof fetch = fetc
       }
       chunks.push(value);
     }
-    clearTimeout(timer);
+    } finally {
+      clearTimeout(timer);
+    }
     const buf = new Uint8Array(Math.min(size, MAX_BYTES));
     let off = 0;
     for (const ch of chunks) {

@@ -228,6 +228,8 @@ export const sponsorPrograms = sqliteTable(
     isFictional: integer("is_fictional", { mode: "boolean" }).notNull().default(false),
     /** Fictional per-program fallback assumptions; only ever set on fictional demo programs. */
     demoAssumptions: json<Record<string, unknown>>("demo_assumptions"),
+    /** Guaranteed (flat) fee of a specific offer a creator entered themselves; null for catalog programs. */
+    offeredFeeMinor: integer("offered_fee_minor"),
     version: integer("version").notNull().default(1),
     verifiedAt: text("verified_at"),
   },

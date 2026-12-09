@@ -69,10 +69,20 @@ campaignRoutes.get("/campaigns", async (c) => {
   if (creatorId) conds.push(eq(schema.campaigns.creatorId, creatorId));
   const camps = await db.select().from(schema.campaigns).where(and(...conds)).orderBy(desc(schema.campaigns.createdAt)).all();
   const obs = camps.length ? await db.select().from(schema.campaignObservations).where(inArray(schema.campaignObservations.campaignId, camps.map((x) => x.id))).orderBy(desc(schema.campaignObservations.observedAt), desc(schema.campaignObservations.createdAt)).all() : [];
-  const sponsors = camps.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName, v: schema.sponsors.productVerticals }).from(schema.sponsors).where(inArray(schema.sponsors.id, camps.map((x) => x.sponsorId))).all() : [];
+  const sponsors = camps.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName, v: schema.sponsors.productVerticals, isFictional: schema.sponsors.isFictional }).from(schema.sponsors).where(inArray(schema.sponsors.id, camps.map((x) => x.sponsorId))).all() : [];
+  const fids = camps.map((x) => x.originalForecastId).filter((x): x is string => !!x);
+  const originals = fids.length
+    ? await db
+        .select({ id: schema.forecastSnapshots.id, expectedApproved: schema.forecastSnapshots.expectedApproved, netEarningsMinor: schema.forecastSnapshots.netEarningsMinor, currency: schema.forecastSnapshots.currency, createdAt: schema.forecastSnapshots.createdAt })
+        .from(schema.forecastSnapshots)
+        .where(and(eq(schema.forecastSnapshots.userId, c.var.user!.id), inArray(schema.forecastSnapshots.id, fids)))
+        .all()
+    : [];
   return c.json({
     campaigns: camps.map((camp) => ({
       ...camp,
+      isFictional: !!sponsors.find((s) => s.id === camp.sponsorId)?.isFictional,
+      originalForecast: originals.find((o) => o.id === camp.originalForecastId) ?? null,
       brandName: sponsors.find((s) => s.id === camp.sponsorId)?.brandName ?? "",
       vertical: ((sponsors.find((s) => s.id === camp.sponsorId)?.v as string[]) ?? [])[0] ?? null,
       metrics: campaignMetrics(camp, obs.find((o) => o.campaignId === camp.id)),
@@ -264,13 +274,16 @@ campaignRoutes.post("/campaigns/:id/observations", async (c) => {
 });
 
 /**
- * CSV import of campaign results. Rows are parsed client-side (Papa Parse) and posted as JSON;
- * daily rows are summed into a single cumulative observation so nothing is double counted.
+ * CSV import of campaign results. Rows are parsed client-side (Papa Parse) and posted as JSON.
+ * `rowsAre: "daily"` (default) sums per-period rows into one cumulative observation;
+ * `rowsAre: "running_total"` takes the latest row (by date when present, else the last row),
+ * so files of running totals are never double counted.
  */
 const importSchema = z.object({
   campaignId: z.string(),
   filename: z.string().max(200).optional(),
-  rows: z.array(observationSchema.pick({ hits: true, outboundClicks: true, leads: true, sales: true, approvedConversions: true, merchantRevenueMinor: true, commissionsMinor: true, refunds: true })).min(1).max(5000),
+  rows: z.array(observationSchema.pick({ observedAt: true, hits: true, outboundClicks: true, leads: true, sales: true, approvedConversions: true, merchantRevenueMinor: true, commissionsMinor: true, refunds: true })).min(1).max(5000),
+  rowsAre: z.enum(["daily", "running_total"]).default("daily"),
   rejected: z.array(z.string().max(300)).max(5000).default([]),
   maturity: z.enum(["in_progress", "mature"]).default("mature"),
   attributionMethod: observationSchema.shape.attributionMethod,
@@ -279,7 +292,13 @@ const importSchema = z.object({
 campaignRoutes.post("/campaigns/import", async (c) => {
   const b = await body(c, importSchema);
   const camp = await ownedCampaign(c, b.campaignId);
-  const sum = (k: keyof (typeof b.rows)[number]) => {
+  type Row = (typeof b.rows)[number];
+  type NumKey = Exclude<keyof Row, "observedAt">;
+  const dated = b.rows.filter((r) => r.observedAt && !Number.isNaN(Date.parse(r.observedAt)));
+  const latestDate = dated.length ? dated.map((r) => r.observedAt!).sort((x, y) => Date.parse(x) - Date.parse(y)).at(-1)! : undefined;
+  const lastRow = latestDate ? dated.filter((r) => r.observedAt === latestDate).at(-1)! : b.rows.at(-1)!;
+  const sum = (k: NumKey) => {
+    if (b.rowsAre === "running_total") return lastRow[k] ?? null;
     const vals = b.rows.map((r) => r[k]).filter((v): v is number => v != null);
     return vals.length ? vals.reduce((s, v) => s + v, 0) : null;
   };
@@ -294,10 +313,11 @@ campaignRoutes.post("/campaigns/import", async (c) => {
     merchantRevenueMinor: sum("merchantRevenueMinor"),
     commissionsMinor: sum("commissionsMinor"),
     refunds: sum("refunds"),
+    ...(latestDate ? { observedAt: latestDate } : {}),
     maturity: b.maturity,
     attributionMethod: b.attributionMethod,
     dataSource: "csv_import",
-    notes: `Imported ${b.rows.length} rows${b.filename ? ` from ${b.filename}` : ""}`,
+    notes: `Imported ${b.rows.length} rows${b.filename ? ` from ${b.filename}` : ""} (${b.rowsAre === "running_total" ? "latest running total" : "rows summed"})`,
   });
   return c.json({ ...(await recordObservation(c, camp, o, batchId)), rowsImported: b.rows.length, rowsRejected: b.rejected.length }, 201);
 });
@@ -321,7 +341,7 @@ campaignRoutes.get("/campaigns/validation/:creatorId", async (c) => {
     ctrBacktest: backtest,
     message:
       ctrRows.length < 3
-        ? "At least three mature campaigns are needed before KYN can check its forecasts against your own results. Until then, no accuracy claims are made."
+        ? "At least three campaigns with final results that include both views and link clicks are needed before KYN can check its forecasts against your own results. Until then, no accuracy claims are made."
         : backtest
           ? "Leave-one-campaign-out check of the CTR personalization against your scenario prior. Results cover only your own campaigns and are subject to selection bias, because you chose these sponsors."
           : "Set a scenario CTR in your profile to compare against.",

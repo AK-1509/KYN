@@ -16,6 +16,15 @@ import {
   type SponsorRow,
 } from "./workspace";
 
+/**
+ * Terms of an offer the creator entered themselves (e.g. "Evaluate an offer"): its flat fee becomes
+ * the default fee assumption. Explicit assumption overrides still win. Catalog programs have none.
+ */
+function offerDefaults(programs: Array<{ id: string; offeredFeeMinor: number | null }>, programId?: string | null): Partial<Assumptions> {
+  const p = (programId ? programs.find((x) => x.id === programId) : null) ?? programs.find((x) => x.offeredFeeMinor != null);
+  return p?.offeredFeeMinor != null ? { guaranteedFeeMinor: p.offeredFeeMinor } : {};
+}
+
 export const MODEL_VERSION = `${ENGINE_VERSION}+beta-binomial`;
 
 export async function forecastContext(db: DB, userId: string, creator: CreatorRow) {
@@ -38,7 +47,7 @@ export async function forecastFor(
     sponsor: sponsorContext(sponsor, programs, products, opts.programId),
     benchmarks: ctx.benchmarks,
     outcomes: ctx.outcomes,
-    assumptions: mergeAssumptions(creator.campaignAssumptions, opts.assumptions),
+    assumptions: mergeAssumptions(creator.campaignAssumptions, { ...offerDefaults(programs, opts.programId), ...(opts.assumptions ?? {}) }),
     now: opts.now,
   });
   return { forecast: f, sponsor };
@@ -49,15 +58,18 @@ export async function forecastMany(db: DB, userId: string, creator: CreatorRow, 
   const out = new Map<string, Forecast>();
   if (!sponsors.length) return out;
   const [{ programs, products }, ctx] = await Promise.all([loadSponsorBundle(db, sponsors.map((s) => s.id)), forecastContext(db, userId, creator)]);
-  const assumptions = mergeAssumptions(creator.campaignAssumptions);
+  const base = mergeAssumptions(creator.campaignAssumptions);
   for (const s of sponsors) {
+    const own = programs.filter((p) => p.sponsorId === s.id);
+    const offer = offerDefaults(own);
+    const assumptions = offer.guaranteedFeeMinor != null ? mergeAssumptions(creator.campaignAssumptions, offer) : base;
     out.set(
       s.id,
       forecast({
         creator: ctx.creatorCtx,
         sponsor: sponsorContext(
           s,
-          programs.filter((p) => p.sponsorId === s.id),
+          own,
           products.filter((p) => p.sponsorId === s.id),
         ),
         benchmarks: ctx.benchmarks,

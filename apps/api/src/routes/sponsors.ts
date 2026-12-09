@@ -14,6 +14,9 @@ import { defaultProgram, getOwnedCreator, getVisibleSponsor, loadContacts, loadS
 
 export const sponsorRoutes = new Hono<AppEnv>();
 
+/** Query-string boolean: only "true"/"1" are true (z.coerce.boolean would treat "false" as true). */
+const queryBool = z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1").optional();
+
 const listSchema = z.object({
   q: z.string().max(100).optional(),
   industry: z.string().max(40).optional(),
@@ -22,9 +25,9 @@ const listSchema = z.object({
   programType: z.string().max(40).optional(),
   compensation: z.string().max(40).optional(),
   market: z.string().max(6).optional(),
-  verifiedOnly: z.coerce.boolean().optional(),
-  hasContact: z.coerce.boolean().optional(),
-  hasForecast: z.coerce.boolean().optional(),
+  verifiedOnly: queryBool,
+  hasContact: queryBool,
+  hasForecast: queryBool,
   creatorId: z.string().max(64).optional(),
   limit: z.coerce.number().int().min(1).max(300).default(300),
 });
@@ -168,8 +171,17 @@ sponsorRoutes.post("/discovery/recommend", async (c) => {
       (b.forecast?.expectedApproved ?? 0) - (a.forecast?.expectedApproved ?? 0) ||
       (b.forecast?.netEarningsMinor ?? -1) - (a.forecast?.netEarningsMinor ?? -1),
   );
+  // Take the strongest few from each family so one family cannot crowd out the others.
+  const perFamily = Math.max(2, Math.ceil(limit / 2));
+  const counts = new Map<string, number>();
+  const picked = relevant.filter((s) => {
+    const k = s.forecast?.family ?? "other";
+    const n = counts.get(k) ?? 0;
+    counts.set(k, n + 1);
+    return n < perFamily;
+  });
   return c.json({
-    sponsors: relevant.slice(0, limit),
+    sponsors: picked.slice(0, limit),
     basis: { niches, verticals: [...affinity] },
     note: "Relevance comes from your niches and content. Sponsors are grouped by conversion type (sales, subscriptions, leads, installs) and ranked only within their group, by expected approved conversions.",
   });
@@ -241,6 +253,7 @@ sponsorRoutes.post("/sponsors/submit", async (c) => {
     compensationModels: b.compensationModels,
     commissionRatePct: b.commissionPct ?? null,
     payoutPerConversionMinor: b.payoutPerConversionMinor ?? null,
+    offeredFeeMinor: b.guaranteedFeeMinor ?? null,
     currency: b.currency,
     cookieDays: b.cookieDays ?? null,
     conversionEvent: b.conversionEvent,

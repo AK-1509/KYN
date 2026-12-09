@@ -8,6 +8,13 @@
       "when": 1796778733206,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796796686635,
+      "tag": "0002_offered_fee",
+      "breakpoints": true
     }
   ]
 }

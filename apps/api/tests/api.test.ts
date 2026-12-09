@@ -133,6 +133,27 @@ describe("API", () => {
     expect((await b.get(`/sponsors/${id}`)).status).toBe(404);
   });
 
+  it("evaluates an arbitrary offer with its flat fee (acceptance 9)", async () => {
+    const r = await a.post("/sponsors/submit", {
+      brandName: "Hydra Bottle Co",
+      productVertical: "supplements",
+      compensationModels: ["hybrid"],
+      guaranteedFeeMinor: 50000,
+      commissionPct: 10,
+      currency: "USD",
+    });
+    expect(r.status).toBe(201);
+    const est = await a.post("/forecasts/estimate", { creatorId: creatorA, sponsorId: r.data.sponsorId });
+    expect(est.status).toBe(200);
+    expect(est.data.forecast.guaranteedFeeMinor).toBe(50000);
+    // An explicit override still wins over the offer's default.
+    const edited = await a.post("/forecasts/estimate", { creatorId: creatorA, sponsorId: r.data.sponsorId, assumptions: { guaranteedFeeMinor: 80000 } });
+    expect(edited.data.forecast.guaranteedFeeMinor).toBe(80000);
+    // Bulk listings apply the same default.
+    const list = await a.get(`/sponsors?creatorId=${creatorA}&q=Hydra`);
+    expect(list.data.sponsors[0].forecast.netEarningsMinor ?? 50000).toBeGreaterThanOrEqual(50000);
+  });
+
   it("maintains a hitlist and exports CSV", async () => {
     const add = await a.post("/hitlist", { creatorId: creatorA, sponsorId: "factor" });
     expect([200, 201]).toContain(add.status);
