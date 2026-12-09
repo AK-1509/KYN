@@ -6,7 +6,7 @@ Date: 2026-12-09 · Branch `claude/optimistic-cray-fwdmo3`
 
 KYN is built end to end: all six modules, the forecasting engine, a source-linked sponsor catalog, an isolated demo workspace, security controls, documentation, and automated tests at four levels. Every result below comes from a run in this repository.
 
-Staging and production are **not yet deployed**. Deploying needs a Cloudflare API token, which only the account owner can provide (§10). Everything else is ready: the configuration, migrations, seed, deploy scripts and smoke test.
+**Staging is deployed** at https://kyn-staging.double-agent.workers.dev through the GitHub Actions Deploy workflow. The smoke test and the e2e suite pass against it. **Production is not deployed yet**: the forecast routes use more CPU than the Workers free plan allows per request (§10), and that has to be resolved first.
 
 ## 2. Completed functionality
 
@@ -64,7 +64,7 @@ A transparent funnel model: hits from comparable videos × eligible exposure × 
 | pytest (research registry) | **12 / 12 passed** |
 | Typecheck and ESLint | Pass |
 
-The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md`. Tests 1–29 pass. Test 30 (production smoke) is blocked on deployment.
+The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md`. Tests 1–29 pass, locally and against staging. Test 30 (production smoke) waits on the production deploy; the same smoke test passes on staging.
 
 ## 8. Limitations
 
@@ -73,7 +73,7 @@ The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md
 - MANSCAPED and Scentbird are `prospective`, because bot protection blocked verification. They need a manual check.
 - YouTube OAuth needs the operator's own Google OAuth client. Without it, CSV import covers the same analysis.
 - The YouTube connection is tied to the account's first creator profile. That's fine for the single-profile MVP.
-- CPU time per request has not been measured on Workers yet. In Node, forecasting the full catalog costs about 5 ms against the 10 ms free limit.
+- Forecast routes exceed the free plan's 10 ms CPU per request on Workers: about 33–52 ms at p50 (§10).
 - The main JS chunk is 467 kB (144 kB gzipped). Routes and charts are already split.
 
 ## 9. Costs
@@ -84,9 +84,21 @@ The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md
 
 | Item | Status |
 | --- | --- |
-| Worker configuration (`apps/api/wrangler.jsonc`, staging and production environments, cron) | Ready; the dry-run build passes (247 KiB gzipped) |
-| Migrations and seed | Ready; applied locally and exercised by the e2e suite |
-| Smoke test (`scripts/smoke-test.mjs`) | Ready |
-| Staging and production | **Not deployed.** Blocked on a Cloudflare API token (Workers Scripts: Edit, D1: Edit, Account Settings: Read) |
+| Deploy pipeline | `.github/workflows/deploy.yml`, dispatched by hand per environment: tests, build, migrations, deploy, seed, smoke test. Runs from GitHub because this session's network proxy rewrites the `Authorization` header that Wrangler's asset upload needs |
+| Staging | **Deployed** (run 48346081328, commit 015c991). D1 `kyn-db-staging` migrated (0000–0002) and seeded with 2,828 rows. Smoke test 11/11. e2e 13/13 with `E2E_BASE_URL` set to staging |
+| Production | **Not deployed.** D1 `kyn-db` exists but is not migrated. Held because of CPU time, below |
 
-Once the token is available, the steps are in `docs/DEPLOYMENT.md`: create the two D1 databases, put their IDs in `wrangler.jsonc`, set `TOKEN_ENCRYPTION_KEY`, run `pnpm deploy:staging`, seed, smoke test, then repeat for production.
+| Route (staging, 2026-12-09 16:15–16:23 UTC, Workers Analytics per minute) | Requests | CPU p50 | CPU max |
+| --- | --- | --- | --- |
+| `GET /health` | 20 | 1.3 ms | 18.3 ms (a cold isolate just after the deploy) |
+| Sign-up and sign-in (with `/me`), after browser-side key stretching | 9 | 16.9 ms | 49.5 ms |
+| `GET /sponsors?creatorId` (forecasts all 144 sponsors) | 10 | 33.5 ms | 94.7 ms |
+| `POST /discovery/recommend` | 4 | 33.1 ms | 80.9 ms |
+| `POST /discovery/search` | 6 | 51.8 ms | 97.3 ms |
+| `POST /hitlist` (one forecast and a snapshot each) | 24 | 13.8 ms | 45.3 ms |
+| `POST /hitlist/recalculate` (25 entries) | 3 | 21.1 ms | 29.6 ms |
+| `GET /overview` and `GET /hitlist` | 10 | 13.5 ms | 48.6 ms |
+
+No request failed, but the free plan allows 10 ms of CPU per request, and Cloudflare only tolerates occasional overruns. Before the change, server-side PBKDF2 alone cost 56 ms per sign-up. Locally, with a warm JIT in Node, `GET /sponsors?creatorId` costs about 14 ms. The time is spread across forecasting every sponsor, Drizzle row mapping and serialising a 192 KB response; there is no single hot spot.
+
+Sign-up and sign-in were fixed by moving password stretching into the browser (PBKDF2-SHA-256 at 600,000 iterations; see `docs/SECURITY.md`). The forecast routes still need work before production is safe on the free plan.

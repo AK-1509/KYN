@@ -38,7 +38,25 @@ YouTube OAuth is optional. Without it, the Connect YouTube option says "not conf
 
 **Never** set `DEV_AUTH` outside local development. The Worker ignores it unless `KYN_ENV=development`, `createApp` throws if dev auth reaches it in staging or production, and the smoke test checks that dev login returns 404.
 
-## Deploy
+## Deploy from GitHub Actions (how staging is deployed)
+
+`.github/workflows/deploy.yml` is a manually dispatched workflow with one input, `environment` (`staging` or `production`). It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (the token above) and `CLOUDFLARE_ACCOUNT_ID`. In order, it:
+
+1. checks out the commit (the repository uses SHA-256 object IDs, which `actions/checkout` cannot fetch, so the workflow runs `git init --object-format=sha256` and fetches the ref itself);
+2. installs and runs `pnpm test`;
+3. builds, applies D1 migrations and deploys the Worker with its assets;
+4. seeds the sponsor catalog (an idempotent upsert);
+5. runs the smoke test against the URL the deploy printed.
+
+Dispatch it from the Actions tab (Deploy → Run workflow), or with the GitHub API:
+
+```bash
+gh api -X POST repos/<owner>/<repo>/actions/workflows/deploy.yml/dispatches -f ref=main -f 'inputs[environment]=staging'
+```
+
+A workflow can only be dispatched once its file exists on the default branch; after that, `ref` can name any branch.
+
+## Deploy from a workstation
 
 ```bash
 pnpm deploy:staging
@@ -62,7 +80,7 @@ When staging passes, repeat with `pnpm deploy:production`, the production seed (
 
 ### After the first production deploy
 
-- In Workers Observability, check the **CPU time** for `/api/discovery/recommend` and `/api/hitlist/recalculate`. The free plan allows 10 ms of CPU per request. The engine needed about 5 ms for 144 sponsors in Node, but that hasn't been measured on Workers.
+- Check **CPU time** per request (Workers Analytics, `workersInvocationsAdaptive`, CPU quantiles by minute). The free plan allows 10 ms. On staging, the forecast routes measured 33–52 ms at p50; see `docs/IMPLEMENTATION_STATUS.md` for the per-route table.
 - The D1 query budget (50 per request on free) is enforced by `apps/api/tests/limits.test.ts`, and it should hold in production too. If you add a route, add it to that test.
 
 ## Rollback
