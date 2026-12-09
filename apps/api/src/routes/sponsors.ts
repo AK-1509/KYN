@@ -10,7 +10,7 @@ import { ExtractionError, extractFromUrl } from "../integrations/extract";
 import { newId } from "../services/crypto";
 import { finishList, listSchema, recommendFrom, recommendSchema, serializeSponsor, type DiscoveryContext, type ForecastInputs, type ListParams } from "../services/catalog-view";
 import { forecastContext } from "../services/forecasts";
-import { getOwnedCreator, getVisibleSponsor, loadContacts, loadContentVerticals, loadCreatorContext, loadOutcomes, loadSponsorBundle, visibleSponsorFilter } from "../services/workspace";
+import { getOwnedCreator, getVisibleSponsor, loadContacts, loadContentVerticals, loadDiscoveryCreator, loadOutcomes, loadSponsorBundle, visibleSponsorFilter } from "../services/workspace";
 
 export const sponsorRoutes = new Hono<AppEnv>();
 
@@ -88,23 +88,10 @@ sponsorRoutes.get("/discovery/context", async (c) => {
   const bundle = await loadSponsorBundle(db, ownSponsors.map((s) => s.id));
   let creator: DiscoveryContext["creator"] = null;
   if (q.creatorId) {
-    const row = await getOwnedCreator(db, userId, q.creatorId);
-    // Benchmarks are left out: the browser has them in the static catalog, under the version checked above.
-    const [creatorCtx, outcomes, hits, verticals] = await Promise.all([
-      loadCreatorContext(db, row),
-      loadOutcomes(db, userId, row.id),
-      db.select({ s: schema.creatorHitlists.sponsorId }).from(schema.creatorHitlists).where(eq(schema.creatorHitlists.creatorId, row.id)).all(),
-      loadContentVerticals(db, row.id),
-    ]);
-    creator = {
-      creatorCtx,
-      outcomes,
-      campaignAssumptions: row.campaignAssumptions,
-      primaryNiche: row.primaryNiche,
-      secondaryNiches: row.secondaryNiches,
-      contentVerticals: verticals,
-      savedSponsorIds: hits.map((h) => h.s),
-    };
+    // One statement for the creator (ownership checked in it). Benchmarks are left out: the browser
+    // has them in the static catalog, under the version checked above.
+    const { hasCampaigns, ...rest } = await loadDiscoveryCreator(db, userId, q.creatorId);
+    creator = { ...rest, outcomes: hasCampaigns ? await loadOutcomes(db, userId, rest.creatorCtx.id) : [] };
   }
   const total = Number(pub?.total ?? 0);
   const payload: DiscoveryContext = {

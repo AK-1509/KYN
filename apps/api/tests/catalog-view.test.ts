@@ -8,6 +8,9 @@ import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { exportPublicCatalog } from "../src/services/catalog-export";
 import { listSchema, localList, localRecommend, type DiscoveryContext, type PublicCatalog } from "../src/services/catalog-view";
+import { getOwnedCreator, loadContentVerticals, loadCreatorContext, loadDiscoveryCreator, loadOutcomes } from "../src/services/workspace";
+import { schema, type DB } from "../src/db";
+import { eq } from "drizzle-orm";
 import { Client, makeApp, queryCounter } from "./harness";
 
 const NOW = new Date("2026-12-01T12:00:00Z");
@@ -17,9 +20,13 @@ describe("browser-side discovery matches the Worker", () => {
   let creatorId: string;
   let pub: PublicCatalog;
   let ctx: DiscoveryContext;
+  let db: DB;
+  let userId: string;
 
   beforeAll(async () => {
-    const { app, db } = await makeApp({ now: () => NOW });
+    const made = await makeApp({ now: () => NOW });
+    const app = made.app;
+    db = made.db;
     cl = new Client(app);
     await cl.signup("local@example.com", "correct horse battery staple", "Local");
     creatorId = (
@@ -33,6 +40,7 @@ describe("browser-side discovery matches the Worker", () => {
     const first = (await cl.get("/sponsors?limit=5")).data.sponsors[0];
     expect((await cl.post("/hitlist", { creatorId, sponsorId: first.id })).status).toBe(201);
 
+    userId = (await cl.get("/me")).data.user.id;
     pub = await exportPublicCatalog(db);
     const r = await cl.get(`/discovery/context?creatorId=${creatorId}&catalogVersion=${pub.catalogVersion}&catalogCount=${pub.sponsors.length}`);
     expect(r.status).toBe(200);
@@ -124,5 +132,36 @@ describe("browser-side discovery matches the Worker", () => {
     expect(mine.data.own.sponsors).toEqual([]);
     expect(mine.data.own.contacts).toEqual([]);
     expect((await new Client(cl.app).get("/discovery/context")).status).toBe(401);
+  });
+
+  // Last, because it adds a campaign, which changes the forecasts the tests above compare.
+  it("loads the creator in one statement with exactly the separate loaders' values, outcomes included", async () => {
+    const check = async () => {
+      const row = await getOwnedCreator(db, userId, creatorId);
+      const got = await loadDiscoveryCreator(db, userId, creatorId);
+      expect(got.creatorCtx).toStrictEqual(await loadCreatorContext(db, row));
+      expect(got.creatorCtx.videos.length).toBe(30);
+      expect(got.primaryNiche).toBe(row.primaryNiche);
+      expect(got.secondaryNiches).toStrictEqual(row.secondaryNiches);
+      expect(got.campaignAssumptions).toStrictEqual(row.campaignAssumptions);
+      expect([...got.contentVerticals].sort()).toStrictEqual([...(await loadContentVerticals(db, creatorId))].sort());
+      expect(got.contentVerticals.length).toBeGreaterThan(0);
+      const hits = await db.select({ s: schema.creatorHitlists.sponsorId }).from(schema.creatorHitlists).where(eq(schema.creatorHitlists.creatorId, creatorId)).all();
+      expect([...got.savedSponsorIds].sort()).toStrictEqual(hits.map((h) => h.s).sort());
+      return got;
+    };
+    expect((await check()).hasCampaigns).toBe(false);
+
+    const op = (await cl.post("/outreach/opportunities", { creatorId, sponsorId: "factor" })).data.opportunity.id;
+    expect((await cl.patch(`/outreach/opportunities/${op}`, { stage: "secured", agreedPayoutMinor: 2500, agreedGuaranteedFeeMinor: 0 })).status).toBe(200);
+    const cp = (await cl.post("/campaigns", { opportunityId: op, sponsorId: "factor" })).data.id;
+    expect((await cl.post(`/campaigns/${cp}/observations`, { hits: 54200, outboundClicks: 1420, sales: 81, approvedConversions: 81, maturity: "mature" })).status).toBe(201);
+    expect((await check()).hasCampaigns).toBe(true);
+
+    const fresh = (await cl.get(`/discovery/context?creatorId=${creatorId}&catalogVersion=${pub.catalogVersion}&catalogCount=${pub.sponsors.length}`)).data as DiscoveryContext;
+    expect(fresh.creator!.outcomes).toStrictEqual(JSON.parse(JSON.stringify(await loadOutcomes(db, userId, creatorId))));
+    expect(fresh.creator!.outcomes.length).toBe(1);
+    const server = await cl.get(`/sponsors?creatorId=${creatorId}&limit=300`);
+    expect(JSON.parse(JSON.stringify(localList(pub, fresh, listSchema.parse({ creatorId, limit: "300" }), NOW)))).toStrictEqual(server.data);
   });
 });

@@ -53,6 +53,8 @@ export async function loadCreatorContext(db: DB, creator: CreatorRow): Promise<C
       .from(cr)
       .leftJoin(k, eq(k.contentId, cr.id))
       .where(eq(cr.creatorId, creator.id))
+      // Insertion order, explicitly: forecasts list comparable videos in this order (loadDiscoveryCreator matches it).
+      .orderBy(sql`${cr}.rowid`)
       .all(),
   ]);
   return {
@@ -78,13 +80,80 @@ export async function loadCreatorContext(db: DB, creator: CreatorRow): Promise<C
 
 /** Distinct product-vertical labels across the creator's classified content, computed inside the database. */
 export async function loadContentVerticals(db: DB, creatorId: string): Promise<string[]> {
-  const rows = await db.all<{ label: string | null }>(sql`
+  // values(), not all(): raw rows are objects on D1 but arrays on sqlite-proxy; values() is arrays on both.
+  const rows = await db.values<[string | null]>(sql`
     SELECT DISTINCT json_extract(v.value, '$.label') AS label
     FROM ${schema.contentClassifications} AS k
     JOIN ${schema.contentRecords} AS r ON r.id = k.content_id
     JOIN json_each(k.product_verticals) AS v
     WHERE r.creator_id = ${creatorId}`);
-  return rows.map((r) => r.label).filter((l): l is string => typeof l === "string");
+  return rows.map((r) => r[0]).filter((l): l is string => typeof l === "string");
+}
+
+export interface DiscoveryCreator {
+  creatorCtx: CreatorContext;
+  primaryNiche: string;
+  secondaryNiches: string[];
+  campaignAssumptions: Record<string, unknown>;
+  savedSponsorIds: string[];
+  contentVerticals: string[];
+  hasCampaigns: boolean;
+}
+
+/**
+ * Everything GET /discovery/context needs about a creator, in one statement: the same values as
+ * getOwnedCreator + loadCreatorContext, the saved sponsor ids, loadContentVerticals and whether
+ * any campaigns exist (outcomes are loaded separately, only then). One statement instead of six
+ * keeps the route inside the free plan's CPU budget. `catalog-view.test.ts` checks it against the
+ * separate loaders.
+ */
+export async function loadDiscoveryCreator(db: DB, userId: string, creatorId: string): Promise<DiscoveryCreator> {
+  type Raw = [
+    id: string, platform: string, medianViews: number, primaryNiche: string, secondaryNiches: string, scenarioCtr: number | null,
+    campaignAssumptions: string, version: number, geography: string | null, videos: string, hits: string, verticals: string, hasCampaigns: number,
+  ];
+  // values(): positional rows on both D1 and sqlite-proxy (raw all() returns objects on one and arrays on the other).
+  const [raw] = await db.values<Raw>(sql`
+    SELECT c.id, c.platform, c.median_views, c.primary_niche, c.secondary_niches, c.scenario_ctr, c.campaign_assumptions, c.version,
+      (SELECT a.geography FROM audience_snapshots AS a WHERE a.creator_id = c.id ORDER BY a.created_at DESC LIMIT 1) AS geography,
+      (SELECT json_group_array(json_array(v.id, v.title, v.views, v.published_at, v.is_sponsored, v.format, v.primary_niche, v.topic)) FROM (
+        SELECT r.id, r.title, r.views, r.published_at, r.is_sponsored, k.format, k.primary_niche, k.topic
+        FROM content_records AS r LEFT JOIN content_classifications AS k ON k.content_id = r.id
+        WHERE r.creator_id = c.id ORDER BY r.rowid) AS v) AS videos,
+      (SELECT json_group_array(h.sponsor_id) FROM creator_hitlists AS h WHERE h.creator_id = c.id) AS hits,
+      (SELECT json_group_array(l.label) FROM (
+        SELECT DISTINCT json_extract(pv.value, '$.label') AS label
+        FROM content_classifications AS k JOIN content_records AS r ON r.id = k.content_id JOIN json_each(k.product_verticals) AS pv
+        WHERE r.creator_id = c.id) AS l WHERE l.label IS NOT NULL) AS verticals,
+      EXISTS (SELECT 1 FROM campaigns AS g WHERE g.user_id = c.user_id AND g.creator_id = c.id) AS has_campaigns
+    FROM creator_profiles AS c
+    WHERE c.id = ${creatorId} AND c.user_id = ${userId}`);
+  if (!raw) throw notFound("Creator profile");
+  const [id, platform, medianViews, primaryNiche, secondaryNiches, scenarioCtr, campaignAssumptions, version, geography, videosJson, hits, verticals, hasCampaigns] = raw;
+  type Video = CreatorContext["videos"][number];
+  const videos = (JSON.parse(videosJson) as [string, string, number | null, string | null, number, string | null, string | null, string | null][]).map(
+    ([vid, title, views, publishedAt, isSponsored, format, niche, topic]): Video => ({
+      id: vid, title, views, publishedAt, format: (format as Video["format"]) ?? null, niche: niche ?? null, topic: topic ?? null, isSponsored: Boolean(isSponsored),
+    }),
+  );
+  return {
+    creatorCtx: {
+      id,
+      platform,
+      medianViews,
+      primaryNiche,
+      scenarioCtr,
+      profileVersion: version,
+      geography: geography ? (JSON.parse(geography) as Record<string, number>) : {},
+      videos,
+    },
+    primaryNiche,
+    secondaryNiches: JSON.parse(secondaryNiches) as string[],
+    campaignAssumptions: JSON.parse(campaignAssumptions) as Record<string, unknown>,
+    savedSponsorIds: JSON.parse(hits) as string[],
+    contentVerticals: (JSON.parse(verticals) as unknown[]).filter((l): l is string => typeof l === "string"),
+    hasCampaigns: Boolean(hasCampaigns),
+  };
 }
 
 import { sortContacts } from "./catalog-view";

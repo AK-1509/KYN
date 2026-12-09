@@ -45,7 +45,7 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | `GET /sponsors/:id` · `/sponsors/:id/programs` · `/sponsors/:id/contacts` | Detail, programs, and published contact pathways with their sources |
 | `POST /discovery/search` | Search with a per-sponsor forecast for a creator |
 | `POST /discovery/recommend` | Recommendations grouped by conversion family |
-| `GET /discovery/context` | `?creatorId&catalogVersion&catalogCount`, all optional. The per-user inputs the web app needs to answer the three routes above in the browser: `{ catalog: { version, publicCount, matches }, own: { sponsors, programs, products, contacts }, creator: { creatorCtx, benchmarks, outcomes, campaignAssumptions, primaryNiche, secondaryNiches, contentVerticals, savedSponsorIds } | null }`. Only the caller's own rows. See ARCHITECTURE.md |
+| `GET /discovery/context` | `?creatorId&catalogVersion&catalogCount`, all optional. The per-user inputs the web app needs to answer the three routes above in the browser: `{ catalog: { version, publicCount, matches }, own: { sponsors, programs, products, contacts }, creator: { creatorCtx, outcomes, campaignAssumptions, primaryNiche, secondaryNiches, contentVerticals, savedSponsorIds } | null }`. Only the caller's own rows. The benchmark registry is not included: it ships in the static catalog, and `matches` covers it, because the catalog version hashes the sponsors and the benchmarks together. See ARCHITECTURE.md |
 | `POST /sponsors/extract` | Extract sponsor details from a public URL (https only; SSRF-guarded; 30 per hour per IP) |
 | `POST /sponsors/submit` · `DELETE /sponsors/:id` | Add a private sponsor (visible only to you), or delete one you added |
 
