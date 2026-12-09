@@ -97,7 +97,7 @@ When staging passes, repeat with `pnpm deploy:production`, the production seed (
 | Task | Cadence | How |
 | --- | --- | --- |
 | Expired sessions, OAuth states and rate-limit rows | Automatic, daily at 04:17 UTC | Cron Trigger → `purgeExpired` (`apps/api/src/services/maintenance.ts`) |
-| Re-verify sponsor programs | Monthly | `pnpm verify:catalog`, then update `packages/sponsor-catalog/seed-data/*.json`, rebuild and reseed. MANSCAPED and Scentbird need a manual browser check (bot protection blocks automated checks) |
+| Re-verify sponsor programs | Monthly | `pnpm verify:catalog`, then update `packages/sponsor-catalog/seed-data/*.json`, run `pnpm seed:sponsors` (it regenerates both `sponsors.sql` and the browser catalog), commit both, and deploy with the workflow, which reseeds. Until the database and the shipped catalog match again, the browser falls back to the Worker for listings. MANSCAPED and Scentbird need a manual browser check (bot protection blocks automated checks) |
 | Benchmark registry | When new *licensed* aggregates are published | Edit `packages/intelligence/benchmarks/registry.json`, then run `pnpm test:py` and `pnpm test`. Never add a record without a source and licence note |
 | Dependencies | Monthly | `pnpm up -r --latest` on a branch, then `pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e` |
 | Schema change | As needed | Edit the schema, run `pnpm db:generate`, renumber the generated file if it collides (see DATA_MODEL.md), apply to staging, then production |

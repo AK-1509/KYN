@@ -86,3 +86,18 @@ test("17/18/19. drafts can be edited and copied, compose links work, sending nee
   detail = await api.get(`/outreach/${id}`);
   expect(detail.data.opportunity.stage).toBe("contacted");
 });
+
+test("live discovery is computed in the browser: the Worker only serves /discovery/context", async ({ page, baseURL }) => {
+  await workspace(page, baseURL!, "local-discovery", { scenarioCtr: 0.02 });
+  const apiCalls: string[] = [];
+  page.on("request", (r) => {
+    const u = new URL(r.url());
+    if (u.pathname.startsWith("/api/")) apiCalls.push(`${r.method()} ${u.pathname}`);
+  });
+  const errors = watchErrors(page);
+  await expectPage(page, "/app/discover", errors);
+  await expect(page.getByRole("heading", { name: "Recommended for your audience" })).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('main a[href^="/app/discover/"]').first()).toBeVisible();
+  expect(apiCalls).toContain("GET /api/discovery/context");
+  expect(apiCalls.filter((c) => /^GET \/api\/sponsors$|^POST \/api\/discovery\/(search|recommend)$/.test(c)), apiCalls.join("\n")).toEqual([]);
+});

@@ -57,8 +57,18 @@ These come from Cloudflare's documentation for the Workers free plan and D1:
 | --- | --- | --- |
 | 50 D1 queries per invocation (a `batch()` counts once) | Bulk writes go through `runBatch` (chunks of 200). Forecast snapshots and hitlist updates are batched. Program versions load in a single query | `apps/api/tests/limits.test.ts` checks query counts for import, listing, recommend, hitlist recalculation, campaign recalibration and the GET routes |
 | 100 bound parameters per statement | `inIds()` passes id lists as a single JSON parameter (`json_each`) instead of `IN (?, ?, …)` | limits: "never binds more than 100 parameters" |
-| 10 ms CPU per request | The engine is pure arithmetic. Forecasting all 144 sponsors costs about 5 ms extra in Node. **Not yet measured on Workers** | Measure after deploy (see DEPLOYMENT.md) |
+| 10 ms CPU per request | Passwords are stretched in the browser (SECURITY.md). Listing, search and recommendations, which forecast the whole catalog, run in the browser (below). The Worker keeps single-sponsor forecasts and snapshots | `catalog-view.test.ts` (browser and Worker agree); CPU measured per route on staging (IMPLEMENTATION_STATUS.md) |
 | No paid inference | Classification is a lexicon plus TF-IDF over the creator's own corpus | engine classification tests |
+
+## Discovery runs in the browser
+
+Forecasting all 144 sponsors for one list request measured 33–52 ms of CPU at p50 on Workers, against the free plan's 10 ms. So in the live workspace the browser answers `GET /sponsors`, `POST /discovery/search` and `POST /discovery/recommend` itself (`apps/web/src/lib/localDiscovery.ts`, hooked into the `api` transport, so no page changed):
+
+1. The public catalog is a static, content-hashed file (`apps/web/src/generated/catalog.json`, about 50 KB gzipped). `pnpm seed:sponsors` generates it by loading the same `sponsors.sql` that D1 is seeded with into sql.js and exporting the rows (`apps/api/scripts/export-catalog.ts`). A unit test fails if the committed file drifts from the seed.
+2. `GET /discovery/context` returns only what is per-user: the user's own sponsors and contacts, the saved hitlist ids, the forecast inputs for the creator, and whether the database still holds exactly the shipped catalog version.
+3. The browser runs the Worker's own pure functions (`apps/api/src/services/catalog-view.ts`) over both. The routes themselves use the same functions, and `apps/api/tests/catalog-view.test.ts` checks that both paths return identical JSON for every filter.
+
+If the catalog doesn't match, the request is invalid, or anything fails, the browser sends the request to the Worker as before. Every write clears the cached context, and it expires after 30 seconds. The demo is unaffected: it already runs the whole API in the page.
 
 ## Front end
 

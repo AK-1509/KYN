@@ -2,16 +2,8 @@
  * Loaders that turn persisted records into engine contexts, with server-side ownership checks.
  */
 import { and, asc, desc, eq, isNull, or } from "drizzle-orm";
-import {
-  CONTACT_PRIORITY,
-  familyOfEvent,
-  type Assumptions,
-  type CompensationModel,
-  type ContactType,
-  type ConversionEvent,
-  type ProgramStatus,
-} from "@kyn/shared";
-import { loadRegistry, type BenchmarkRecord, type CreatorContext, type CreatorOutcome, type SponsorContext } from "@kyn/intelligence";
+import { familyOfEvent, type ConversionEvent } from "@kyn/shared";
+import { loadRegistry, type BenchmarkRecord, type CreatorContext, type CreatorOutcome } from "@kyn/intelligence";
 import type { DB } from "../db";
 import { schema, inIds } from "../db";
 import { notFound } from "../middleware/errors";
@@ -76,56 +68,9 @@ export async function loadCreatorContext(db: DB, creator: CreatorRow): Promise<C
   };
 }
 
-/** Picks the program used for comparable forecasts: open programs with stated terms first. */
-export function defaultProgram(programs: ProgramRow[]): ProgramRow | null {
-  const order: Record<string, number> = { verified_open: 0, prospective: 1, historical: 2, unavailable: 3 };
-  const typeOrder: Record<string, number> = { affiliate: 0, creator_partnership: 1, referral: 2, ambassador: 3, sponsorship: 4 };
-  const termsKnown = (p: ProgramRow) => (p.commissionRatePct != null || p.payoutPerConversionMinor != null ? 0 : 1);
-  return (
-    [...programs].sort(
-      (a, b) =>
-        (order[a.status] ?? 9) - (order[b.status] ?? 9) || termsKnown(a) - termsKnown(b) || (typeOrder[a.programType] ?? 9) - (typeOrder[b.programType] ?? 9),
-    )[0] ?? null
-  );
-}
+import { sortContacts } from "./catalog-view";
 
-export function sponsorContext(s: SponsorRow, programs: ProgramRow[], products: ProductRow[], programId?: string | null): SponsorContext {
-  const program = programId ? programs.find((p) => p.id === programId) ?? null : defaultProgram(programs);
-  const vertical = (s.productVerticals as string[])[0] ?? "unknown";
-  const priced = products.filter((p) => p.priceMinMinor != null && (p.vertical === vertical || products.length === 1));
-  const priceMin = priced.length ? Math.min(...priced.map((p) => p.priceMinMinor!)) : null;
-  const priceMax = priced.length ? Math.max(...priced.map((p) => p.priceMaxMinor ?? p.priceMinMinor!)) : null;
-  const demo = program?.demoAssumptions as SponsorContext["fallbackAssumptions"] | null | undefined;
-  return {
-    id: s.id,
-    brandName: s.brandName,
-    industry: s.industry,
-    vertical,
-    targetMarkets: (s.targetMarkets as string[]) ?? [],
-    priceMinMinor: priceMin,
-    priceMaxMinor: priceMax,
-    priceCurrency: priced[0]?.currency ?? null,
-    priceSourceUrl: priced[0]?.sourceUrl ?? null,
-    isFictional: s.isFictional,
-    catalogVersion: s.catalogVersion ?? undefined,
-    fallbackAssumptions: program?.isFictional && demo ? demo : undefined,
-    program: program
-      ? {
-          id: program.id,
-          name: program.name,
-          status: program.status as ProgramStatus,
-          conversionEvent: (program.conversionEvent as ConversionEvent | null) ?? null,
-          compensationModels: program.compensationModels as CompensationModel[],
-          commissionPct: program.commissionRatePct,
-          payoutPerConversionMinor: program.payoutPerConversionMinor,
-          currency: program.currency,
-          cookieDays: program.cookieDays,
-          termsSourceUrl: program.termsSourceUrl ?? program.programUrl,
-          isFictional: program.isFictional,
-        }
-      : null,
-  };
-}
+export { defaultProgram, mergeAssumptions, sponsorContext } from "./catalog-view";
 
 export async function loadSponsorBundle(db: DB, sponsorIds: string[]) {
   if (sponsorIds.length === 0) return { programs: [] as ProgramRow[], products: [] as ProductRow[] };
@@ -143,7 +88,7 @@ export async function loadContacts(db: DB, userId: string, sponsorIds: string[])
     .from(schema.sponsorContacts)
     .where(and(inIds(schema.sponsorContacts.sponsorId, sponsorIds), or(isNull(schema.sponsorContacts.ownerUserId), eq(schema.sponsorContacts.ownerUserId, userId))))
     .all();
-  return rows.sort((a, b) => (CONTACT_PRIORITY[a.type as ContactType] ?? 9) - (CONTACT_PRIORITY[b.type as ContactType] ?? 9));
+  return sortContacts(rows);
 }
 
 let registryCache: BenchmarkRecord[] | null = null;
@@ -199,8 +144,4 @@ export async function loadOutcomes(db: DB, userId: string, creatorId: string): P
     });
   }
   return out;
-}
-
-export function mergeAssumptions(base: unknown, override?: Partial<Assumptions> | null): Partial<Assumptions> {
-  return { ...((base as Partial<Assumptions>) ?? {}), ...(override ?? {}) };
 }

@@ -1,98 +1,22 @@
-import { and, desc, eq, like, or, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, like, or, sql } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
-import { NICHE_VERTICAL_AFFINITY, extractRequestSchema, sponsorSubmitSchema, industryOfVertical, type ContentNiche } from "@kyn/shared";
-import type { Forecast } from "@kyn/intelligence";
+import { extractRequestSchema, sponsorSubmitSchema, industryOfVertical } from "@kyn/shared";
 import type { AppEnv } from "../context";
 import { schema, inIds } from "../db";
 import { ApiError, body } from "../middleware/errors";
 import { durableRateLimit } from "../middleware/security";
 import { ExtractionError, extractFromUrl } from "../integrations/extract";
 import { newId } from "../services/crypto";
-import { forecastMany } from "../services/forecasts";
-import { defaultProgram, getOwnedCreator, getVisibleSponsor, loadContacts, loadSponsorBundle, visibleSponsorFilter, type ContactRow, type ProgramRow, type SponsorRow } from "../services/workspace";
+import { finishList, listSchema, recommendFrom, recommendSchema, serializeSponsor, type DiscoveryContext, type ForecastInputs, type ListParams } from "../services/catalog-view";
+import { forecastContext } from "../services/forecasts";
+import { getOwnedCreator, getVisibleSponsor, loadContacts, loadSponsorBundle, visibleSponsorFilter } from "../services/workspace";
 
 export const sponsorRoutes = new Hono<AppEnv>();
 
-/** Query-string boolean: only "true"/"1" are true (z.coerce.boolean would treat "false" as true). */
-const queryBool = z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1").optional();
+export { forecastSummary, serializeSponsor } from "../services/catalog-view";
 
-const listSchema = z.object({
-  q: z.string().max(100).optional(),
-  industry: z.string().max(40).optional(),
-  vertical: z.string().max(40).optional(),
-  status: z.string().max(40).optional(),
-  programType: z.string().max(40).optional(),
-  compensation: z.string().max(40).optional(),
-  market: z.string().max(6).optional(),
-  verifiedOnly: queryBool,
-  hasContact: queryBool,
-  hasForecast: queryBool,
-  creatorId: z.string().max(64).optional(),
-  limit: z.coerce.number().int().min(1).max(300).default(300),
-});
-
-export function forecastSummary(f: Forecast | undefined) {
-  if (!f) return null;
-  return {
-    status: f.status,
-    family: f.family,
-    conversionEvent: f.conversionEvent,
-    payableEventLabel: f.payableEventLabel,
-    expectedHits: f.expectedHits,
-    expectedClicks: f.expectedClicks,
-    expectedApproved: f.expectedApproved,
-    netEarningsMinor: f.netEarningsMinor,
-    conservativeNetMinor: f.scenarios.conservative?.netMinor ?? null,
-    epmMinor: f.epmMinor,
-    earningsStatus: f.earningsStatus,
-    weakestEvidence: f.weakestEvidence,
-    currency: f.currency,
-    missing: f.missing,
-  };
-}
-
-export function serializeSponsor(s: SponsorRow, programs: ProgramRow[], contacts: ContactRow[], f?: Forecast, extra: Record<string, unknown> = {}) {
-  const own = programs.filter((p) => p.sponsorId === s.id);
-  const best = defaultProgram(own);
-  const sc = contacts.filter((c) => c.sponsorId === s.id);
-  return {
-    id: s.id,
-    brandName: s.brandName,
-    website: s.website,
-    description: s.description,
-    industry: s.industry,
-    productVerticals: s.productVerticals,
-    targetMarkets: s.targetMarkets,
-    isUserSubmitted: s.ownerUserId != null,
-    isFictional: s.isFictional,
-    verifiedAt: s.verifiedAt,
-    verificationMethod: s.verificationMethod,
-    programStatus: best?.status ?? "prospective",
-    program: best
-      ? {
-          id: best.id,
-          name: best.name,
-          programType: best.programType,
-          network: best.network,
-          compensationModels: best.compensationModels,
-          commissionRatePct: best.commissionRatePct,
-          commissionRateMaxPct: best.commissionRateMaxPct,
-          payoutPerConversionMinor: best.payoutPerConversionMinor,
-          currency: best.currency,
-          cookieDays: best.cookieDays,
-          conversionEvent: best.conversionEvent,
-          isFictional: best.isFictional,
-        }
-      : null,
-    programCount: own.length,
-    contactPathway: sc[0] ? { type: sc[0].type, value: sc[0].value } : best?.applicationUrl ? { type: "creator_application", value: best.applicationUrl } : null,
-    forecast: forecastSummary(f),
-    ...extra,
-  };
-}
-
-async function listSponsors(c: Context<AppEnv>, params: z.infer<typeof listSchema>) {
+async function listSponsors(c: Context<AppEnv>, params: ListParams) {
   const db = c.var.db;
   const userId = c.var.user!.id;
   const conds = [visibleSponsorFilter(userId)];
@@ -102,34 +26,26 @@ async function listSponsors(c: Context<AppEnv>, params: z.infer<typeof listSchem
   }
   if (params.industry) conds.push(eq(schema.sponsors.industry, params.industry));
   if (params.vertical) conds.push(like(schema.sponsors.productVerticals, `%"${params.vertical.replace(/[%_"]/g, "")}"%`));
-  let sponsors = await db.select().from(schema.sponsors).where(and(...conds)).orderBy(schema.sponsors.brandName).limit(params.limit).all();
-  const { programs } = await loadSponsorBundle(db, sponsors.map((s) => s.id));
-  const contacts = await loadContacts(db, userId, sponsors.map((s) => s.id));
-  if (params.market) {
-    const m = params.market.toUpperCase();
-    sponsors = sponsors.filter((s) => {
-      const t = (s.targetMarkets as string[]) ?? [];
-      return t.length === 0 || t.includes(m) || t.includes("GLOBAL");
-    });
-  }
-  if (params.status || params.verifiedOnly) {
-    const want = params.verifiedOnly ? "verified_open" : params.status;
-    sponsors = sponsors.filter((s) => defaultProgram(programs.filter((p) => p.sponsorId === s.id))?.status === want);
-  }
-  if (params.programType) sponsors = sponsors.filter((s) => programs.some((p) => p.sponsorId === s.id && p.programType === params.programType));
-  if (params.compensation) sponsors = sponsors.filter((s) => programs.some((p) => p.sponsorId === s.id && (p.compensationModels as string[]).includes(params.compensation!)));
-  if (params.hasContact) sponsors = sponsors.filter((s) => contacts.some((ct) => ct.sponsorId === s.id) || programs.some((p) => p.sponsorId === s.id && p.applicationUrl));
-  let forecasts = new Map<string, Forecast>();
+  const sponsors = await db.select().from(schema.sponsors).where(and(...conds)).orderBy(schema.sponsors.brandName).limit(params.limit).all();
+  const ids = sponsors.map((s) => s.id);
+  const [bundle, contacts] = await Promise.all([loadSponsorBundle(db, ids), loadContacts(db, userId, ids)]);
+  let inputs: ForecastInputs | null = null;
+  let saved = new Set<string>();
   if (params.creatorId) {
     const creator = await getOwnedCreator(db, userId, params.creatorId);
-    forecasts = await forecastMany(db, userId, creator, sponsors, c.var.config.now?.());
+    const [ctx, hits] = await Promise.all([
+      forecastContext(db, userId, creator),
+      db.select({ s: schema.creatorHitlists.sponsorId }).from(schema.creatorHitlists).where(eq(schema.creatorHitlists.creatorId, creator.id)).all(),
+    ]);
+    inputs = { ...ctx, campaignAssumptions: creator.campaignAssumptions };
+    saved = new Set(hits.map((r) => r.s));
   }
-  if (params.hasForecast) sponsors = sponsors.filter((s) => forecasts.get(s.id)?.status !== "needs_more_data" && forecasts.has(s.id));
-  const saved = params.creatorId
-    ? new Set((await db.select({ s: schema.creatorHitlists.sponsorId }).from(schema.creatorHitlists).where(eq(schema.creatorHitlists.creatorId, params.creatorId)).all()).map((r) => r.s))
-    : new Set<string>();
-  return sponsors.map((s) => serializeSponsor(s, programs, contacts, forecasts.get(s.id), { saved: saved.has(s.id) }));
+  return finishList(sponsors, { ...bundle, contacts }, params, inputs, saved, c.var.config.now?.());
 }
+
+/* The web app answers the next three routes in the browser (lib/localDiscovery.ts) with the same
+   functions, using GET /discovery/context. They stay here for the demo, for other clients, and as
+   the fallback when the browser's catalog does not match the database. */
 
 sponsorRoutes.get("/sponsors", async (c) => {
   const params = listSchema.parse(c.req.query());
@@ -143,48 +59,70 @@ sponsorRoutes.post("/discovery/search", async (c) => {
   return c.json({ sponsors: items, total: items.length });
 });
 
-/** Recommendations: sponsors whose verticals fit the creator's niches and content, ranked by forecast. */
-sponsorRoutes.post("/discovery/recommend", async (c) => {
-  const { creatorId, limit } = await body(c, z.object({ creatorId: z.string().max(64), limit: z.number().int().min(1).max(30).default(8) }));
-  const db = c.var.db;
-  const creator = await getOwnedCreator(db, c.var.user!.id, creatorId);
-  const niches = [creator.primaryNiche, ...((creator.secondaryNiches as string[]) ?? [])].filter((n): n is ContentNiche => n in NICHE_VERTICAL_AFFINITY);
-  const classified = await db
+async function contentVerticals(c: Context<AppEnv>, creatorId: string): Promise<string[]> {
+  const classified = await c.var.db
     .select({ v: schema.contentClassifications.productVerticals })
     .from(schema.contentClassifications)
     .innerJoin(schema.contentRecords, eq(schema.contentRecords.id, schema.contentClassifications.contentId))
-    .where(eq(schema.contentRecords.creatorId, creator.id))
+    .where(eq(schema.contentRecords.creatorId, creatorId))
     .all();
-  const affinity = new Set<string>(niches.flatMap((n) => NICHE_VERTICAL_AFFINITY[n]));
-  for (const row of classified) for (const v of (row.v as Array<{ label: string }>) ?? []) affinity.add(v.label);
-  const all = await listSponsors(c, { creatorId, limit: 300 });
-  const relevant = all.filter((s) => (s.productVerticals as string[]).some((v) => affinity.has(v)) && s.forecast && s.forecast.status !== "needs_more_data" && s.programStatus !== "unavailable");
-  // Conversion families are never ranked against each other: group by family, then rank within it.
-  const familyOrder = ["sales", "subscriptions", "leads", "installs"];
-  const fam = (s: (typeof relevant)[number]) => {
-    const i = familyOrder.indexOf(s.forecast?.family ?? "");
-    return i === -1 ? familyOrder.length : i;
+  const out = new Set<string>();
+  for (const row of classified) for (const v of (row.v as Array<{ label: string }>) ?? []) out.add(v.label);
+  return [...out];
+}
+
+/** Recommendations: sponsors whose verticals fit the creator's niches and content, ranked by forecast. */
+sponsorRoutes.post("/discovery/recommend", async (c) => {
+  const { creatorId, limit } = await body(c, recommendSchema);
+  const creator = await getOwnedCreator(c.var.db, c.var.user!.id, creatorId);
+  const [verticals, all] = await Promise.all([contentVerticals(c, creator.id), listSponsors(c, { creatorId, limit: 300 })]);
+  return c.json(recommendFrom(all, { primaryNiche: creator.primaryNiche, secondaryNiches: creator.secondaryNiches, contentVerticals: verticals }, limit));
+});
+
+/**
+ * What the browser needs to list, search and recommend sponsors itself: the user's own sponsors and
+ * contacts, whether its static public catalog still matches the database, and (with a creator) the
+ * forecast inputs. Only reads; the CPU-heavy forecasting then happens in the browser.
+ */
+sponsorRoutes.get("/discovery/context", async (c) => {
+  const db = c.var.db;
+  const userId = c.var.user!.id;
+  const q = z.object({ creatorId: z.string().max(64).optional(), catalogVersion: z.string().max(64).optional(), catalogCount: z.coerce.number().int().min(0).optional() }).parse(c.req.query());
+  const [ownSponsors, ownContacts, pub] = await Promise.all([
+    db.select().from(schema.sponsors).where(eq(schema.sponsors.ownerUserId, userId)).all(),
+    db.select().from(schema.sponsorContacts).where(eq(schema.sponsorContacts.ownerUserId, userId)).all(),
+    db
+      .select({ total: sql<number>`count(*)`, matching: sql<number>`coalesce(sum(${schema.sponsors.catalogVersion} = ${q.catalogVersion ?? ""}), 0)` })
+      .from(schema.sponsors)
+      .where(isNull(schema.sponsors.ownerUserId))
+      .get(),
+  ]);
+  const bundle = await loadSponsorBundle(db, ownSponsors.map((s) => s.id));
+  let creator: DiscoveryContext["creator"] = null;
+  if (q.creatorId) {
+    const row = await getOwnedCreator(db, userId, q.creatorId);
+    const [ctx, hits, verticals] = await Promise.all([
+      forecastContext(db, userId, row),
+      db.select({ s: schema.creatorHitlists.sponsorId }).from(schema.creatorHitlists).where(eq(schema.creatorHitlists.creatorId, row.id)).all(),
+      contentVerticals(c, row.id),
+    ]);
+    creator = {
+      ...ctx,
+      campaignAssumptions: row.campaignAssumptions,
+      primaryNiche: row.primaryNiche,
+      secondaryNiches: row.secondaryNiches,
+      contentVerticals: verticals,
+      savedSponsorIds: hits.map((h) => h.s),
+    };
+  }
+  const total = Number(pub?.total ?? 0);
+  const payload: DiscoveryContext = {
+    catalog: { version: q.catalogVersion ?? null, publicCount: total, matches: q.catalogVersion != null && total === q.catalogCount && Number(pub?.matching ?? 0) === total },
+    own: { sponsors: ownSponsors, ...bundle, contacts: ownContacts },
+    creator,
   };
-  relevant.sort(
-    (a, b) =>
-      fam(a) - fam(b) ||
-      (b.forecast?.expectedApproved ?? 0) - (a.forecast?.expectedApproved ?? 0) ||
-      (b.forecast?.netEarningsMinor ?? -1) - (a.forecast?.netEarningsMinor ?? -1),
-  );
-  // Take the strongest few from each family so one family cannot crowd out the others.
-  const perFamily = Math.max(2, Math.ceil(limit / 2));
-  const counts = new Map<string, number>();
-  const picked = relevant.filter((s) => {
-    const k = s.forecast?.family ?? "other";
-    const n = counts.get(k) ?? 0;
-    counts.set(k, n + 1);
-    return n < perFamily;
-  });
-  return c.json({
-    sponsors: picked.slice(0, limit),
-    basis: { niches, verticals: [...affinity] },
-    note: "Relevance comes from your niches and content. Sponsors are grouped by conversion type (sales, subscriptions, leads, installs) and ranked only within their group, by expected approved conversions.",
-  });
+  c.header("cache-control", "private, no-store");
+  return c.json(payload);
 });
 
 sponsorRoutes.get("/sponsors/recent", async (c) => {

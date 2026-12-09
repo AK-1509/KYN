@@ -4,6 +4,7 @@ import type { Assumptions } from "@kyn/shared";
 import type { DB } from "../db";
 import { schema, inIds } from "../db";
 import { newId } from "./crypto";
+import { forecastRows, offerDefaults } from "./catalog-view";
 import {
   getVisibleSponsor,
   loadBenchmarks,
@@ -15,15 +16,6 @@ import {
   type CreatorRow,
   type SponsorRow,
 } from "./workspace";
-
-/**
- * Terms of an offer the creator entered themselves (e.g. "Evaluate an offer"): its flat fee becomes
- * the default fee assumption. Explicit assumption overrides still win. Catalog programs have none.
- */
-function offerDefaults(programs: Array<{ id: string; offeredFeeMinor: number | null }>, programId?: string | null): Partial<Assumptions> {
-  const p = (programId ? programs.find((x) => x.id === programId) : null) ?? programs.find((x) => x.offeredFeeMinor != null);
-  return p?.offeredFeeMinor != null ? { guaranteedFeeMinor: p.offeredFeeMinor } : {};
-}
 
 export const MODEL_VERSION = `${ENGINE_VERSION}+beta-binomial`;
 
@@ -55,31 +47,9 @@ export async function forecastFor(
 
 /** Bulk forecasts for many sponsors with a single context load. */
 export async function forecastMany(db: DB, userId: string, creator: CreatorRow, sponsors: SponsorRow[], now?: Date): Promise<Map<string, Forecast>> {
-  const out = new Map<string, Forecast>();
-  if (!sponsors.length) return out;
+  if (!sponsors.length) return new Map();
   const [{ programs, products }, ctx] = await Promise.all([loadSponsorBundle(db, sponsors.map((s) => s.id)), forecastContext(db, userId, creator)]);
-  const base = mergeAssumptions(creator.campaignAssumptions);
-  for (const s of sponsors) {
-    const own = programs.filter((p) => p.sponsorId === s.id);
-    const offer = offerDefaults(own);
-    const assumptions = offer.guaranteedFeeMinor != null ? mergeAssumptions(creator.campaignAssumptions, offer) : base;
-    out.set(
-      s.id,
-      forecast({
-        creator: ctx.creatorCtx,
-        sponsor: sponsorContext(
-          s,
-          own,
-          products.filter((p) => p.sponsorId === s.id),
-        ),
-        benchmarks: ctx.benchmarks,
-        outcomes: ctx.outcomes,
-        assumptions,
-        now,
-      }),
-    );
-  }
-  return out;
+  return forecastRows({ ...ctx, campaignAssumptions: creator.campaignAssumptions }, sponsors, programs, products, now);
 }
 
 /** Persists an immutable forecast snapshot with full traceability (spec §25). */

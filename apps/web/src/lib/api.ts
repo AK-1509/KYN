@@ -5,7 +5,23 @@
  */
 export type Transport = (path: string, init: RequestInit) => Promise<Response>;
 
-const liveTransport: Transport = (path, init) => fetch(`/api${path}`, { ...init, credentials: "same-origin" });
+const network: Transport = (path, init) => fetch(`/api${path}`, { ...init, credentials: "same-origin" });
+
+/** Read-only requests the browser answers itself (lib/localDiscovery.ts), to keep the Worker within its CPU budget. */
+const LOCAL = /^(GET \/sponsors(\?|$)|POST \/discovery\/(search|recommend)$)/;
+let discovery: typeof import("./localDiscovery") | null = null;
+
+const liveTransport: Transport = async (path, init) => {
+  const method = init.method ?? "GET";
+  if (LOCAL.test(`${method} ${path}`)) {
+    discovery ??= await import("./localDiscovery");
+    const local = await discovery.answerLocally(path, init, network);
+    if (local) return local;
+  } else if (method !== "GET") {
+    discovery?.invalidateDiscovery();
+  }
+  return network(path, init);
+};
 
 let transport: Transport = liveTransport;
 let csrfToken = "";
@@ -13,6 +29,7 @@ let csrfToken = "";
 export function restoreLiveTransport() {
   transport = liveTransport;
   csrfToken = "";
+  discovery?.invalidateDiscovery();
 }
 export function setTransport(t: Transport) {
   transport = t;
