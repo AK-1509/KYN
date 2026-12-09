@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq} from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -18,7 +18,7 @@ import {
 import { checkMessage, COMPLIANCE_GUIDANCE, generateDraft, gmailComposeLink, mailtoLink, nextFollowUp } from "@kyn/outreach";
 import type { Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema } from "../db";
+import { schema, inIds } from "../db";
 import { ApiError, body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { forecastFor, getOwnedSnapshot, saveSnapshot } from "../services/forecasts";
@@ -48,14 +48,14 @@ outreachRoutes.get("/outreach/opportunities", async (c) => {
   if (creatorId) conds.push(eq(schema.outreachOpportunities.creatorId, creatorId));
   const opps = await db.select().from(schema.outreachOpportunities).where(and(...conds)).orderBy(desc(schema.outreachOpportunities.updatedAt)).all();
   const ids = opps.map((o) => o.id);
-  const sponsors = opps.length ? await db.select().from(schema.sponsors).where(inArray(schema.sponsors.id, [...new Set(opps.map((o) => o.sponsorId))])).all() : [];
-  const tasks = ids.length ? await db.select().from(schema.outreachTasks).where(and(inArray(schema.outreachTasks.opportunityId, ids), eq(schema.outreachTasks.status, "open"))).orderBy(asc(schema.outreachTasks.dueDate)).all() : [];
+  const sponsors = opps.length ? await db.select().from(schema.sponsors).where(inIds(schema.sponsors.id, [...new Set(opps.map((o) => o.sponsorId))])).all() : [];
+  const tasks = ids.length ? await db.select().from(schema.outreachTasks).where(and(inIds(schema.outreachTasks.opportunityId, ids), eq(schema.outreachTasks.status, "open"))).orderBy(asc(schema.outreachTasks.dueDate)).all() : [];
   const forecastIds = opps.map((o) => o.forecastId).filter((x): x is string => !!x);
   const snaps = forecastIds.length
     ? await db
         .select({ id: schema.forecastSnapshots.id, expectedApproved: schema.forecastSnapshots.expectedApproved, netEarningsMinor: schema.forecastSnapshots.netEarningsMinor, currency: schema.forecastSnapshots.currency, family: schema.forecastSnapshots.family, status: schema.forecastSnapshots.status })
         .from(schema.forecastSnapshots)
-        .where(inArray(schema.forecastSnapshots.id, forecastIds))
+        .where(inIds(schema.forecastSnapshots.id, forecastIds))
         .all()
     : [];
   return c.json({
@@ -65,6 +65,7 @@ outreachRoutes.get("/outreach/opportunities", async (c) => {
       return {
         ...o,
         brandName: s?.brandName ?? "Unknown",
+        isFictional: s?.isFictional ?? false,
         industry: s?.industry ?? null,
         productVerticals: s?.productVerticals ?? [],
         nextTask: next ?? null,
@@ -121,7 +122,13 @@ outreachRoutes.get("/outreach/tasks", async (c) => {
     .from(schema.outreachTasks)
     .innerJoin(schema.outreachOpportunities, eq(schema.outreachOpportunities.id, schema.outreachTasks.opportunityId))
     .innerJoin(schema.sponsors, eq(schema.sponsors.id, schema.outreachOpportunities.sponsorId))
-    .where(and(eq(schema.outreachTasks.userId, c.var.user!.id), eq(schema.outreachTasks.status, c.req.query("status") ?? "open")))
+    .where(
+      and(
+        eq(schema.outreachTasks.userId, c.var.user!.id),
+        eq(schema.outreachTasks.status, c.req.query("status") ?? "open"),
+        ...(c.req.query("creatorId") ? [eq(schema.outreachOpportunities.creatorId, c.req.query("creatorId")!)] : []),
+      ),
+    )
     .orderBy(asc(schema.outreachTasks.dueDate))
     .all();
   const t = today(c);
@@ -300,7 +307,7 @@ outreachRoutes.post("/outreach/:id/confirm-sent", async (c) => {
   let stage: PipelineStage = opp.stage as PipelineStage;
   if (["discovered", "shortlisted", "ready_to_contact", "follow_up_due"].includes(opp.stage)) stage = "contacted";
   await touch(c, opp.id, { stage, followUpsSent, lastContactedAt: sentAt });
-  // Close the matching open follow-up task, then schedule the next one per policy.
+  // Sending a message satisfies every open follow-up task for this opportunity; then schedule the next one per policy.
   await db.update(schema.outreachTasks).set({ status: "done", completedAt: sentAt }).where(and(eq(schema.outreachTasks.opportunityId, opp.id), eq(schema.outreachTasks.status, "open")));
   const inbound = await db.select({ id: schema.outreachMessages.id }).from(schema.outreachMessages).where(and(eq(schema.outreachMessages.opportunityId, opp.id), eq(schema.outreachMessages.direction, "inbound"))).get();
   const next = ["contacted", "follow_up_due"].includes(stage) ? nextFollowUp({ followUpsSent, lastContactedAt: sentAt, optedOut: opp.optedOut, replied: !!inbound }) : null;

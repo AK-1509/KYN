@@ -1,7 +1,7 @@
 /**
  * Loaders that turn persisted records into engine contexts, with server-side ownership checks.
  */
-import { and, asc, desc, eq, inArray, isNull, or } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, or } from "drizzle-orm";
 import {
   CONTACT_PRIORITY,
   familyOfEvent,
@@ -13,7 +13,7 @@ import {
 } from "@kyn/shared";
 import { loadRegistry, type BenchmarkRecord, type CreatorContext, type CreatorOutcome, type SponsorContext } from "@kyn/intelligence";
 import type { DB } from "../db";
-import { schema } from "../db";
+import { schema, inIds } from "../db";
 import { notFound } from "../middleware/errors";
 
 export type CreatorRow = typeof schema.creatorProfiles.$inferSelect;
@@ -130,8 +130,8 @@ export function sponsorContext(s: SponsorRow, programs: ProgramRow[], products: 
 export async function loadSponsorBundle(db: DB, sponsorIds: string[]) {
   if (sponsorIds.length === 0) return { programs: [] as ProgramRow[], products: [] as ProductRow[] };
   const [programs, products] = await Promise.all([
-    db.select().from(schema.sponsorPrograms).where(inArray(schema.sponsorPrograms.sponsorId, sponsorIds)).all(),
-    db.select().from(schema.sponsorProducts).where(inArray(schema.sponsorProducts.sponsorId, sponsorIds)).all(),
+    db.select().from(schema.sponsorPrograms).where(inIds(schema.sponsorPrograms.sponsorId, sponsorIds)).all(),
+    db.select().from(schema.sponsorProducts).where(inIds(schema.sponsorProducts.sponsorId, sponsorIds)).all(),
   ]);
   return { programs, products };
 }
@@ -141,7 +141,7 @@ export async function loadContacts(db: DB, userId: string, sponsorIds: string[])
   const rows = await db
     .select()
     .from(schema.sponsorContacts)
-    .where(and(inArray(schema.sponsorContacts.sponsorId, sponsorIds), or(isNull(schema.sponsorContacts.ownerUserId), eq(schema.sponsorContacts.ownerUserId, userId))))
+    .where(and(inIds(schema.sponsorContacts.sponsorId, sponsorIds), or(isNull(schema.sponsorContacts.ownerUserId), eq(schema.sponsorContacts.ownerUserId, userId))))
     .all();
   return rows.sort((a, b) => (CONTACT_PRIORITY[a.type as ContactType] ?? 9) - (CONTACT_PRIORITY[b.type as ContactType] ?? 9));
 }
@@ -169,11 +169,11 @@ export async function loadOutcomes(db: DB, userId: string, creatorId: string): P
   const obs = await db
     .select()
     .from(schema.campaignObservations)
-    .where(inArray(schema.campaignObservations.campaignId, camps.map((c) => c.id)))
+    .where(inIds(schema.campaignObservations.campaignId, camps.map((c) => c.id)))
     .orderBy(desc(schema.campaignObservations.observedAt), desc(schema.campaignObservations.createdAt))
     .all();
-  const sponsorRows = await db.select({ id: schema.sponsors.id, v: schema.sponsors.productVerticals }).from(schema.sponsors).where(inArray(schema.sponsors.id, [...new Set(camps.map((c) => c.sponsorId))])).all();
-  const programs = await db.select().from(schema.sponsorPrograms).where(inArray(schema.sponsorPrograms.sponsorId, [...new Set(camps.map((c) => c.sponsorId))])).all();
+  const sponsorRows = await db.select({ id: schema.sponsors.id, v: schema.sponsors.productVerticals }).from(schema.sponsors).where(inIds(schema.sponsors.id, [...new Set(camps.map((c) => c.sponsorId))])).all();
+  const programs = await db.select().from(schema.sponsorPrograms).where(inIds(schema.sponsorPrograms.sponsorId, [...new Set(camps.map((c) => c.sponsorId))])).all();
   const out: CreatorOutcome[] = [];
   for (const camp of camps) {
     const latest = obs.find((o) => o.campaignId === camp.id);

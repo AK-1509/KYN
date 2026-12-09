@@ -1,8 +1,8 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq} from "drizzle-orm";
 import { forecast, ENGINE_VERSION, type Forecast } from "@kyn/intelligence";
 import type { Assumptions } from "@kyn/shared";
 import type { DB } from "../db";
-import { schema } from "../db";
+import { schema, inIds } from "../db";
 import { newId } from "./crypto";
 import {
   getVisibleSponsor,
@@ -93,13 +93,29 @@ export async function saveSnapshot(
   /** Explicit id/timestamp, for deterministic seeding (the demo workspace). Defaults: random id, now. */
   meta: { id?: string; createdAt?: string } = {},
 ): Promise<string> {
-  const id = meta.id ?? newId("fc_");
   let programVersion: number | null = null;
   if (f.programId) {
     const p = await db.select({ v: schema.sponsorPrograms.version }).from(schema.sponsorPrograms).where(eq(schema.sponsorPrograms.id, f.programId)).get();
     programVersion = p?.v ?? null;
   }
-  await db.insert(schema.forecastSnapshots).values({
+  const { id, query } = snapshotInsert(db, userId, creator, f, kind, label, programVersion, meta);
+  await query;
+  return id;
+}
+
+/** Builds (without running) the insert for an immutable forecast snapshot, for batching. */
+export function snapshotInsert(
+  db: DB,
+  userId: string,
+  creator: CreatorRow,
+  f: Forecast,
+  kind: "hitlist" | "saved" | "campaign_original",
+  label: string | null | undefined,
+  programVersion: number | null,
+  meta: { id?: string; createdAt?: string } = {},
+) {
+  const id = meta.id ?? newId("fc_");
+  const query = db.insert(schema.forecastSnapshots).values({
     id,
     userId,
     creatorId: creator.id,
@@ -124,7 +140,7 @@ export async function saveSnapshot(
     result: f as unknown as Record<string, unknown>,
     ...(meta.createdAt ? { createdAt: meta.createdAt } : {}),
   });
-  return id;
+  return { id, query };
 }
 
 export async function getOwnedSnapshot(db: DB, userId: string, id: string) {
@@ -133,5 +149,5 @@ export async function getOwnedSnapshot(db: DB, userId: string, id: string) {
 
 export async function snapshotsByIds(db: DB, userId: string, ids: string[]) {
   if (!ids.length) return [];
-  return db.select().from(schema.forecastSnapshots).where(and(eq(schema.forecastSnapshots.userId, userId), inArray(schema.forecastSnapshots.id, ids))).all();
+  return db.select().from(schema.forecastSnapshots).where(and(eq(schema.forecastSnapshots.userId, userId), inIds(schema.forecastSnapshots.id, ids))).all();
 }

@@ -1,12 +1,13 @@
-import { and, asc, eq, gte, inArray, lte } from "drizzle-orm";
+import { and, asc, eq, gte, lte } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
 import { isoDate } from "@kyn/shared";
 import type { Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema } from "../db";
+import { schema, inIds } from "../db";
 import { ApiError, body } from "../middleware/errors";
 import { destroySession } from "../middleware/auth";
+import { disconnectYouTube } from "../integrations/youtube";
 import { getOwnedCreator } from "../services/workspace";
 
 export const accountRoutes = new Hono<AppEnv>();
@@ -44,6 +45,8 @@ accountRoutes.delete("/account", async (c) => {
   const b = await body(c, z.object({ confirm: z.literal("DELETE") }));
   void b;
   const uid = c.var.user!.id;
+  // Revoke Google access before the token rows cascade away.
+  await disconnectYouTube(c, uid);
   await destroySession(c);
   await c.var.db.delete(schema.sessions).where(eq(schema.sessions.userId, uid));
   await c.var.db.delete(schema.users).where(eq(schema.users.id, uid));
@@ -70,9 +73,9 @@ accountRoutes.get("/overview", async (c) => {
       .all(),
     db.select().from(schema.campaigns).where(eq(schema.campaigns.creatorId, creator.id)).all(),
   ]);
-  const snaps = hl.length ? await db.select().from(schema.forecastSnapshots).where(inArray(schema.forecastSnapshots.id, hl.map((h) => h.latestForecastId).filter((x): x is string => !!x))).all() : [];
+  const snaps = hl.length ? await db.select().from(schema.forecastSnapshots).where(inIds(schema.forecastSnapshots.id, hl.map((h) => h.latestForecastId).filter((x): x is string => !!x))).all() : [];
   const sponsorIds = [...new Set([...hl.map((h) => h.sponsorId), ...opps.map((o) => o.sponsorId), ...camps.map((x) => x.sponsorId)])];
-  const sponsors = sponsorIds.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName, isFictional: schema.sponsors.isFictional }).from(schema.sponsors).where(inArray(schema.sponsors.id, sponsorIds)).all() : [];
+  const sponsors = sponsorIds.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName, isFictional: schema.sponsors.isFictional }).from(schema.sponsors).where(inIds(schema.sponsors.id, sponsorIds)).all() : [];
   const name = (id: string) => sponsors.find((s) => s.id === id)?.brandName ?? "";
   const fictional = (id: string) => !!sponsors.find((s) => s.id === id)?.isFictional;
   const top = snaps
@@ -82,7 +85,7 @@ accountRoutes.get("/overview", async (c) => {
     .slice(0, 5);
   const active = opps.filter((o) => ["contacted", "follow_up_due", "in_discussion", "negotiating"].includes(o.stage));
   const secured = opps.filter((o) => ["secured", "campaign_active", "completed"].includes(o.stage));
-  const recentObs = camps.length ? await db.select().from(schema.campaignObservations).where(and(inArray(schema.campaignObservations.campaignId, camps.map((x) => x.id)), gte(schema.campaignObservations.observedAt, "2000-01-01"))).all() : [];
+  const recentObs = camps.length ? await db.select().from(schema.campaignObservations).where(and(inIds(schema.campaignObservations.campaignId, camps.map((x) => x.id)), gte(schema.campaignObservations.observedAt, "2000-01-01"))).all() : [];
   const actions: Array<{ kind: string; label: string; href: string }> = [];
   if (!snaps.length) actions.push({ kind: "discover", label: "Save sponsors from Discover to build your hitlist", href: "/app/discover" });
   if (snaps.some((s) => s.status === "needs_more_data")) actions.push({ kind: "data", label: "Some saved sponsors need more data. Add assumptions or campaign results.", href: "/app/hitlist" });

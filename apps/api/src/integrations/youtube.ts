@@ -8,9 +8,9 @@
  * disconnect, and does not pool them across creators or use them to train shared models.
  */
 import { and, eq } from "drizzle-orm";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import type { AppEnv } from "../context";
-import { schema } from "../db";
+import { schema, runBatch, type BatchItem } from "../db";
 import { ApiError, body } from "../middleware/errors";
 import { b64url, decryptSecret, encryptSecret, newId, randomToken } from "../services/crypto";
 import { getOwnedCreator } from "../services/workspace";
@@ -120,33 +120,39 @@ youtubeRoutes.post("/integrations/youtube/sync", async (c) => {
   const { classifyChannel } = await import("@kyn/intelligence");
   const items = vids.items ?? [];
   const prof = classifyChannel(items.map((v) => ({ title: v.snippet.title, description: v.snippet.description })));
+  const writes: BatchItem[] = [];
   for (let i = 0; i < items.length; i++) {
     const v = items[i]!;
     const cid = newId("ct_");
-    await c.var.db.insert(schema.contentRecords).values({ id: cid, userId: c.var.user!.id, creatorId: creator.id, externalId: v.id, title: v.snippet.title, description: v.snippet.description.slice(0, 5000), views: v.statistics.viewCount ? Number(v.statistics.viewCount) : null, likes: v.statistics.likeCount ? Number(v.statistics.likeCount) : null, comments: v.statistics.commentCount ? Number(v.statistics.commentCount) : null, publishedAt: v.snippet.publishedAt, thumbnailUrl: v.snippet.thumbnails?.medium?.url ?? null, source: "youtube" });
+    writes.push(c.var.db.insert(schema.contentRecords).values({ id: cid, userId: c.var.user!.id, creatorId: creator.id, externalId: v.id, title: v.snippet.title, description: v.snippet.description.slice(0, 5000), views: v.statistics.viewCount ? Number(v.statistics.viewCount) : null, likes: v.statistics.likeCount ? Number(v.statistics.likeCount) : null, comments: v.statistics.commentCount ? Number(v.statistics.commentCount) : null, publishedAt: v.snippet.publishedAt, thumbnailUrl: v.snippet.thumbnails?.medium?.url ?? null, source: "youtube" }));
     const k = prof.items[i]!;
-    await c.var.db.insert(schema.contentClassifications).values({ id: newId("cc_"), contentId: cid, userId: c.var.user!.id, primaryNiche: k.primaryNiche, secondaryNiche: k.secondaryNiche, topic: k.topic, format: k.format, commercialIntent: k.commercialIntent, productVerticals: k.productVerticals.map((p) => ({ label: p.label, score: p.score })), placements: k.placements, offerTypes: k.offerTypes, markets: k.markets, explanation: k.explanation, evidence: { topics: k.topics }, confidenceNote: k.confidenceNote, classifierVersion: "kyn-lexicon-tfidf-1.0" });
+    writes.push(c.var.db.insert(schema.contentClassifications).values({ id: newId("cc_"), contentId: cid, userId: c.var.user!.id, primaryNiche: k.primaryNiche, secondaryNiche: k.secondaryNiche, topic: k.topic, format: k.format, commercialIntent: k.commercialIntent, productVerticals: k.productVerticals.map((p) => ({ label: p.label, score: p.score })), placements: k.placements, offerTypes: k.offerTypes, markets: k.markets, explanation: k.explanation, evidence: { topics: k.topics }, confidenceNote: k.confidenceNote, classifierVersion: "kyn-lexicon-tfidf-1.0" }));
   }
+  await runBatch(c.var.db, writes);
   await c.var.db.update(schema.creatorProfiles).set({ subscribers: channel.statistics.subscriberCount ? Number(channel.statistics.subscriberCount) : creator.subscribers, avatarUrl: channel.snippet.thumbnails?.default?.url ?? creator.avatarUrl, version: creator.version + 1, updatedAt: new Date().toISOString() }).where(eq(schema.creatorProfiles.id, creator.id));
   await c.var.db.update(schema.socialConnections).set({ lastSyncedAt: new Date().toISOString(), externalChannelId: channel.id, creatorId: creator.id }).where(eq(schema.socialConnections.id, conn.id));
   return c.json({ videos: items.length, channel: channel.snippet.title });
 });
 
-youtubeRoutes.delete("/integrations/youtube", async (c) => {
-  const conn = await c.var.db.select().from(schema.socialConnections).where(and(eq(schema.socialConnections.userId, c.var.user!.id), eq(schema.socialConnections.provider, "youtube"))).get();
-  if (conn) {
-    if (conn.accessTokenEnc && c.var.config.tokenEncryptionKey) {
-      // Best-effort token revocation at Google.
-      try {
-        const t = await decryptSecret(conn.refreshTokenEnc ?? conn.accessTokenEnc, c.var.config.tokenEncryptionKey);
-        await (c.var.config.fetchImpl ?? fetch)(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: "POST" });
-      } catch {
-        /* ignore */
-      }
+/** Revokes Google access (best effort) and removes YouTube-sourced data. Used on disconnect and account deletion. */
+export async function disconnectYouTube(c: Context<AppEnv>, userId: string): Promise<boolean> {
+  const conn = await c.var.db.select().from(schema.socialConnections).where(and(eq(schema.socialConnections.userId, userId), eq(schema.socialConnections.provider, "youtube"))).get();
+  if (!conn) return false;
+  if (conn.accessTokenEnc && c.var.config.tokenEncryptionKey) {
+    try {
+      const t = await decryptSecret(conn.refreshTokenEnc ?? conn.accessTokenEnc, c.var.config.tokenEncryptionKey);
+      await (c.var.config.fetchImpl ?? fetch)(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t)}`, { method: "POST" });
+    } catch {
+      /* best effort: the connection is removed locally regardless */
     }
-    await c.var.db.delete(schema.socialConnections).where(eq(schema.socialConnections.id, conn.id));
-    // Remove YouTube-sourced data per API data-retention policy.
-    await c.var.db.delete(schema.contentRecords).where(and(eq(schema.contentRecords.userId, c.var.user!.id), eq(schema.contentRecords.source, "youtube")));
   }
-  return c.json({ ok: true, removed: !!conn });
+  await c.var.db.delete(schema.socialConnections).where(eq(schema.socialConnections.id, conn.id));
+  // Remove YouTube-sourced data per API data-retention policy.
+  await c.var.db.delete(schema.contentRecords).where(and(eq(schema.contentRecords.userId, userId), eq(schema.contentRecords.source, "youtube")));
+  return true;
+}
+
+youtubeRoutes.delete("/integrations/youtube", async (c) => {
+  const removed = await disconnectYouTube(c, c.var.user!.id);
+  return c.json({ ok: true, removed });
 });

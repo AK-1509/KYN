@@ -6,7 +6,8 @@ import { drizzle } from "drizzle-orm/sqlite-proxy";
 import type { Database, SqlValue } from "sql.js";
 import { schema, type DB } from "./db";
 
-export function drizzleSqlJs(sqlite: Database): DB {
+/** `onQuery` is called once per query or per batch (D1 counts a batch as one query). */
+export function drizzleSqlJs(sqlite: Database, opts: { onQuery?: (maxParams: number) => void } = {}): DB {
   const run = (sql: string, params: unknown[], method: "run" | "all" | "values" | "get") => {
     const stmt = sqlite.prepare(sql);
     try {
@@ -24,8 +25,14 @@ export function drizzleSqlJs(sqlite: Database): DB {
     }
   };
   return drizzle(
-    async (sql, params, method) => run(sql, params, method),
-    async (queries) => queries.map((q) => run(q.sql, q.params, q.method)),
+    async (sql, params, method) => {
+      opts.onQuery?.(params.length);
+      return run(sql, params, method);
+    },
+    async (queries) => {
+      opts.onQuery?.(Math.max(0, ...queries.map((q) => q.params.length)));
+      return queries.map((q) => run(q.sql, q.params, q.method));
+    },
     { schema },
   ) as unknown as DB;
 }

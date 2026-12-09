@@ -332,6 +332,7 @@ export const opportunityPatchSchema = z.object({
   agreedGuaranteedFeeMinor: minorSchema.min(0).nullable().optional(),
   agreedCommissionPct: z.number().min(0).max(100).nullable().optional(),
   agreedPayoutMinor: minorSchema.min(0).nullable().optional(),
+  agreedCurrency: currencySchema.nullable().optional(),
   optedOut: z.boolean().optional(),
   forecastId: z.string().max(64).nullable().optional(),
 });

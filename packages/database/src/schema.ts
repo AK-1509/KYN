@@ -359,6 +359,8 @@ export const outreachOpportunities = sqliteTable(
     proposedTerms: text("proposed_terms"),
     agreedTerms: text("agreed_terms"),
     agreedGuaranteedFeeMinor: integer("agreed_guaranteed_fee_minor"),
+    /** Currency of the agreed fee/payout (ISO 4217). Never converted. */
+    agreedCurrency: text("agreed_currency"),
     agreedCommissionPct: real("agreed_commission_pct"),
     agreedPayoutMinor: integer("agreed_payout_minor"),
     optedOut: integer("opted_out", { mode: "boolean" }).notNull().default(false),

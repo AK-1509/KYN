@@ -1,10 +1,10 @@
-import { and, desc, eq, inArray, like, or, sql } from "drizzle-orm";
+import { and, desc, eq, like, or, sql } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
 import { NICHE_VERTICAL_AFFINITY, extractRequestSchema, sponsorSubmitSchema, industryOfVertical, type ContentNiche } from "@kyn/shared";
 import type { Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema } from "../db";
+import { schema, inIds } from "../db";
 import { ApiError, body } from "../middleware/errors";
 import { durableRateLimit } from "../middleware/security";
 import { ExtractionError, extractFromUrl } from "../integrations/extract";
@@ -291,5 +291,5 @@ sponsorRoutes.delete("/sponsors/:id", async (c) => {
 
 export async function sponsorsByIds(c: { var: AppEnv["Variables"] }, ids: string[]) {
   if (!ids.length) return [];
-  return c.var.db.select().from(schema.sponsors).where(and(inArray(schema.sponsors.id, ids), visibleSponsorFilter(c.var.user!.id))).all();
+  return c.var.db.select().from(schema.sponsors).where(and(inIds(schema.sponsors.id, ids), visibleSponsorFilter(c.var.user!.id))).all();
 }

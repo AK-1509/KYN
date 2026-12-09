@@ -1,10 +1,10 @@
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq} from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
 import { campaignCreateSchema, observationSchema, sumMoney, verticalLabel, type Assumptions } from "@kyn/shared";
 import { leaveOneOutBacktest, type Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema } from "../db";
+import { schema, inIds } from "../db";
 import { ApiError, body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { forecastFor, getOwnedSnapshot, saveSnapshot } from "../services/forecasts";
@@ -68,14 +68,14 @@ campaignRoutes.get("/campaigns", async (c) => {
   const conds = [eq(schema.campaigns.userId, c.var.user!.id)];
   if (creatorId) conds.push(eq(schema.campaigns.creatorId, creatorId));
   const camps = await db.select().from(schema.campaigns).where(and(...conds)).orderBy(desc(schema.campaigns.createdAt)).all();
-  const obs = camps.length ? await db.select().from(schema.campaignObservations).where(inArray(schema.campaignObservations.campaignId, camps.map((x) => x.id))).orderBy(desc(schema.campaignObservations.observedAt), desc(schema.campaignObservations.createdAt)).all() : [];
-  const sponsors = camps.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName, v: schema.sponsors.productVerticals, isFictional: schema.sponsors.isFictional }).from(schema.sponsors).where(inArray(schema.sponsors.id, camps.map((x) => x.sponsorId))).all() : [];
+  const obs = camps.length ? await db.select().from(schema.campaignObservations).where(inIds(schema.campaignObservations.campaignId, camps.map((x) => x.id))).orderBy(desc(schema.campaignObservations.observedAt), desc(schema.campaignObservations.createdAt)).all() : [];
+  const sponsors = camps.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName, v: schema.sponsors.productVerticals, isFictional: schema.sponsors.isFictional }).from(schema.sponsors).where(inIds(schema.sponsors.id, camps.map((x) => x.sponsorId))).all() : [];
   const fids = camps.map((x) => x.originalForecastId).filter((x): x is string => !!x);
   const originals = fids.length
     ? await db
         .select({ id: schema.forecastSnapshots.id, expectedApproved: schema.forecastSnapshots.expectedApproved, netEarningsMinor: schema.forecastSnapshots.netEarningsMinor, currency: schema.forecastSnapshots.currency, createdAt: schema.forecastSnapshots.createdAt })
         .from(schema.forecastSnapshots)
-        .where(and(eq(schema.forecastSnapshots.userId, c.var.user!.id), inArray(schema.forecastSnapshots.id, fids)))
+        .where(and(eq(schema.forecastSnapshots.userId, c.var.user!.id), inIds(schema.forecastSnapshots.id, fids)))
         .all()
     : [];
   return c.json({
@@ -96,8 +96,8 @@ campaignRoutes.get("/campaigns/summary", async (c) => {
   const conds = [eq(schema.campaigns.userId, c.var.user!.id)];
   if (creatorId) conds.push(eq(schema.campaigns.creatorId, creatorId));
   const camps = await db.select().from(schema.campaigns).where(and(...conds)).all();
-  const obs = camps.length ? await db.select().from(schema.campaignObservations).where(inArray(schema.campaignObservations.campaignId, camps.map((x) => x.id))).orderBy(asc(schema.campaignObservations.observedAt)).all() : [];
-  const sponsors = camps.length ? await db.select().from(schema.sponsors).where(inArray(schema.sponsors.id, camps.map((x) => x.sponsorId))).all() : [];
+  const obs = camps.length ? await db.select().from(schema.campaignObservations).where(inIds(schema.campaignObservations.campaignId, camps.map((x) => x.id))).orderBy(asc(schema.campaignObservations.observedAt)).all() : [];
+  const sponsors = camps.length ? await db.select().from(schema.sponsors).where(inIds(schema.sponsors.id, camps.map((x) => x.sponsorId))).all() : [];
   const rows = camps.map((camp) => {
     const latest = [...obs].reverse().find((o) => o.campaignId === camp.id);
     const s = sponsors.find((x) => x.id === camp.sponsorId);
@@ -162,7 +162,7 @@ campaignRoutes.post("/campaigns", async (c) => {
   const fee = opp?.agreedGuaranteedFeeMinor ?? b.guaranteedFeeMinor;
   const pct = opp?.agreedCommissionPct ?? b.commissionPct ?? null;
   const payout = opp?.agreedPayoutMinor ?? b.payoutPerConversionMinor ?? null;
-  const assumptions: Partial<Assumptions> = { guaranteedFeeMinor: fee, campaignCostsMinor: b.campaignCostsMinor, currency: b.currency, windowDays: b.measurementWindowDays };
+  const assumptions: Partial<Assumptions> = { guaranteedFeeMinor: fee, campaignCostsMinor: b.campaignCostsMinor, currency: opp?.agreedCurrency ?? b.currency, windowDays: b.measurementWindowDays };
   if (pct != null) assumptions.commissionPct = pct;
   if (payout != null) assumptions.payoutPerConversionMinor = payout;
   // Immutable original forecast under the agreed terms; preserved forever for forecast-vs-actual.
@@ -327,7 +327,7 @@ campaignRoutes.get("/campaigns/validation/:creatorId", async (c) => {
   const db = c.var.db;
   const creator = await getOwnedCreator(db, c.var.user!.id, c.req.param("creatorId"));
   const camps = await db.select().from(schema.campaigns).where(eq(schema.campaigns.creatorId, creator.id)).all();
-  const obs = camps.length ? await db.select().from(schema.campaignObservations).where(and(inArray(schema.campaignObservations.campaignId, camps.map((x) => x.id)), eq(schema.campaignObservations.maturity, "mature"))).orderBy(desc(schema.campaignObservations.observedAt)).all() : [];
+  const obs = camps.length ? await db.select().from(schema.campaignObservations).where(and(inIds(schema.campaignObservations.campaignId, camps.map((x) => x.id)), eq(schema.campaignObservations.maturity, "mature"))).orderBy(desc(schema.campaignObservations.observedAt)).all() : [];
   const ctrRows = camps
     .map((camp) => obs.find((o) => o.campaignId === camp.id))
     .filter((o): o is Obs => !!o && o.hits != null && o.outboundClicks != null && o.hits > 0)

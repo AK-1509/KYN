@@ -68,9 +68,17 @@ export class Client {
   }
 }
 
+/** Counts database round trips, to check the Workers Free limit of 50 D1 queries per request. */
+export const queryCounter = { count: 0, maxParams: 0 };
+
 export async function makeApp(config: Partial<AppConfig> = {}) {
   const sqlite = await makeDb();
-  const db = drizzleSqlJs(sqlite);
+  const db = drizzleSqlJs(sqlite, {
+    onQuery: (n) => {
+      queryCounter.count++;
+      queryCounter.maxParams = Math.max(queryCounter.maxParams, n);
+    },
+  });
   const app = createApp(() => db, { mode: "production", ...config });
   return { app, sqlite, db };
 }

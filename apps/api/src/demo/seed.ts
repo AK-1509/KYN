@@ -15,11 +15,11 @@
  * ranking: the fictional per-program assumptions were back-solved so that, after the completed
  * Everyday Dose campaign updates the Beta-Binomial posteriors, the engine yields the demo numbers.
  */
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { classifyChannel } from "@kyn/intelligence";
 import type { Assumptions, CompensationModel, ConversionEvent } from "@kyn/shared";
 import type { DB } from "../db";
-import { schema } from "../db";
+import { schema, inIds } from "../db";
 import { forecastFor, forecastMany, saveSnapshot } from "../services/forecasts";
 import { CLASSIFIER_VERSION } from "../routes/creators";
 
@@ -215,11 +215,11 @@ async function removeReplacedCatalogRows(db: DB) {
     .map((s) => s.id);
   if (!remove.length) return;
   // Explicit child deletes so this works whether or not foreign-key cascades are enabled.
-  await db.delete(schema.sponsorPrograms).where(inArray(schema.sponsorPrograms.sponsorId, remove));
-  await db.delete(schema.sponsorProducts).where(inArray(schema.sponsorProducts.sponsorId, remove));
-  await db.delete(schema.sponsorContacts).where(inArray(schema.sponsorContacts.sponsorId, remove));
-  await db.delete(schema.sponsorSources).where(inArray(schema.sponsorSources.sponsorId, remove));
-  await db.delete(schema.sponsors).where(inArray(schema.sponsors.id, remove));
+  await db.delete(schema.sponsorPrograms).where(inIds(schema.sponsorPrograms.sponsorId, remove));
+  await db.delete(schema.sponsorProducts).where(inIds(schema.sponsorProducts.sponsorId, remove));
+  await db.delete(schema.sponsorContacts).where(inIds(schema.sponsorContacts.sponsorId, remove));
+  await db.delete(schema.sponsorSources).where(inIds(schema.sponsorSources.sponsorId, remove));
+  await db.delete(schema.sponsors).where(inIds(schema.sponsors.id, remove));
 }
 
 async function insertFictionalSponsors(db: DB, createdAt: string) {
@@ -355,7 +355,7 @@ async function creatorRow(db: DB) {
 }
 
 async function fictionalSponsorRows(db: DB) {
-  return db.select().from(schema.sponsors).where(inArray(schema.sponsors.id, DEMO_SPONSORS.map((s) => demoSponsorId(s.key)))).all();
+  return db.select().from(schema.sponsors).where(inIds(schema.sponsors.id, DEMO_SPONSORS.map((s) => demoSponsorId(s.key)))).all();
 }
 
 /** Hitlist forecasts through the same path as POST /hitlist/recalculate (forecastMany + saveSnapshot). */

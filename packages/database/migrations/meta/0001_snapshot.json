@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "833a4777-20b1-4714-a7bf-d8bd83bbd561",
+  "id": "3815b743-a549-41b1-aa6f-ddd6e2d2636c",
   "prevId": "85266cd3-0f7d-4693-aeca-38550481a9f9",
   "tables": {
     "audience_snapshots": {
@@ -2135,6 +2135,13 @@
         "agreed_guaranteed_fee_minor": {
           "name": "agreed_guaranteed_fee_minor",
           "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "agreed_currency": {
+          "name": "agreed_currency",
+          "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false

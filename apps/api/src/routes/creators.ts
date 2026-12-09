@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
 import {
@@ -13,7 +13,7 @@ import {
 } from "@kyn/shared";
 import { classifyChannel, TOPIC_TO_NICHE } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema } from "../db";
+import { schema, inIds, runBatch, type BatchItem } from "../db";
 import { badRequest, body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { getOwnedCreator, loadBenchmarks, loadLatestAudience } from "../services/workspace";
@@ -67,7 +67,8 @@ creatorRoutes.patch("/creators/:id", async (c) => {
   const b = await body(c, creatorPatchSchema.extend({ campaignAssumptions: assumptionsSchema.partial().optional() }));
   const { geography, ageDistribution, genderDistribution, campaignAssumptions, ...rest } = b;
   const updates: Record<string, unknown> = { ...rest, version: creator.version + 1, updatedAt: new Date().toISOString() };
-  if (campaignAssumptions) updates.campaignAssumptions = campaignAssumptions;
+  // Partial updates merge with the stored defaults; send null for a field to clear it.
+  if (campaignAssumptions) updates.campaignAssumptions = { ...((creator.campaignAssumptions as Record<string, unknown>) ?? {}), ...campaignAssumptions };
   await c.var.db.update(schema.creatorProfiles).set(updates).where(eq(schema.creatorProfiles.id, creator.id));
   if (geography || ageDistribution || genderDistribution) {
     const prev = await loadLatestAudience(c.var.db, creator.id);
@@ -89,10 +90,11 @@ async function insertVideos(c: Context<AppEnv>, creatorId: string, videos: z.inf
   const db = c.var.db;
   const userId = c.var.user!.id;
   const profile = classifyChannel(videos.map((v) => ({ title: v.title, description: v.description, transcript: v.transcript, durationSeconds: v.durationSeconds })));
+  const writes: BatchItem[] = [];
   for (let i = 0; i < videos.length; i++) {
     const v = videos[i]!;
     const cid = newId("ct_");
-    await db.insert(schema.contentRecords).values({
+    writes.push(db.insert(schema.contentRecords).values({
       id: cid,
       userId,
       creatorId,
@@ -109,9 +111,9 @@ async function insertVideos(c: Context<AppEnv>, creatorId: string, videos: z.inf
       isSponsored: v.isSponsored ?? false,
       source,
       importBatchId: batchId,
-    });
+    }));
     const k = profile.items[i]!;
-    await db.insert(schema.contentClassifications).values({
+    writes.push(db.insert(schema.contentClassifications).values({
       id: newId("cc_"),
       contentId: cid,
       userId,
@@ -128,8 +130,9 @@ async function insertVideos(c: Context<AppEnv>, creatorId: string, videos: z.inf
       evidence: { topics: k.topics, format: k.formatEvidence, intent: k.intentEvidence },
       confidenceNote: k.confidenceNote,
       classifierVersion: CLASSIFIER_VERSION,
-    });
+    }));
   }
+  await runBatch(db, writes);
 }
 
 /* ---------------------------- Audience ---------------------------- */
@@ -277,9 +280,10 @@ creatorRoutes.post("/content/:creatorId/reclassify", async (c) => {
   const creator = await getOwnedCreator(db, c.var.user!.id, c.req.param("creatorId"));
   const rows = await db.select().from(schema.contentRecords).where(eq(schema.contentRecords.creatorId, creator.id)).all();
   if (!rows.length) return c.json({ updated: 0 });
-  const existing = await db.select().from(schema.contentClassifications).where(inArray(schema.contentClassifications.contentId, rows.map((r) => r.id))).all();
+  const existing = await db.select().from(schema.contentClassifications).where(inIds(schema.contentClassifications.contentId, rows.map((r) => r.id))).all();
   const profile = classifyChannel(rows.map((r) => ({ title: r.title, description: r.description, transcript: r.transcript ?? undefined, durationSeconds: r.durationSeconds })));
   let updated = 0;
+  const writes: BatchItem[] = [];
   for (let i = 0; i < rows.length; i++) {
     const prev = existing.find((e) => e.contentId === rows[i]!.id);
     if (prev?.isCorrected) continue;
@@ -299,10 +303,11 @@ creatorRoutes.post("/content/:creatorId/reclassify", async (c) => {
       confidenceNote: k.confidenceNote,
       classifierVersion: CLASSIFIER_VERSION,
     };
-    if (prev) await db.update(schema.contentClassifications).set(values).where(eq(schema.contentClassifications.id, prev.id));
-    else await db.insert(schema.contentClassifications).values({ id: newId("cc_"), contentId: rows[i]!.id, userId: c.var.user!.id, ...values });
+    if (prev) writes.push(db.update(schema.contentClassifications).set(values).where(eq(schema.contentClassifications.id, prev.id)));
+    else writes.push(db.insert(schema.contentClassifications).values({ id: newId("cc_"), contentId: rows[i]!.id, userId: c.var.user!.id, ...values }));
     updated++;
   }
+  await runBatch(db, writes);
   return c.json({ updated });
 });
 

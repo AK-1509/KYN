@@ -4,10 +4,10 @@ import { z } from "zod";
 import { assumptionsSchema, forecastRequestSchema, toCsv, CONVERSION_FAMILY_LABELS, EVIDENCE_TEXT } from "@kyn/shared";
 import { explainRankingChanges, rankHitlist, type Forecast, type HitlistSort } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema } from "../db";
+import { schema, inIds, runBatch, type BatchItem } from "../db";
 import { body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
-import { forecastContext, forecastFor, forecastMany, getOwnedSnapshot, saveSnapshot, snapshotsByIds } from "../services/forecasts";
+import { forecastContext, forecastFor, forecastMany, getOwnedSnapshot, saveSnapshot, snapshotInsert, snapshotsByIds } from "../services/forecasts";
 import { getOwnedCreator, getVisibleSponsor, loadBenchmarks, loadContacts, loadSponsorBundle } from "../services/workspace";
 import { serializeSponsor, sponsorsByIds } from "./sponsors";
 
@@ -196,6 +196,9 @@ export async function recalculateHitlist(c: { var: AppEnv["Variables"] }, creato
   const fresh = await forecastMany(db, userId, creator, sponsors, c.var.config.now?.());
   const before = [];
   const after = [];
+  const programIds = [...new Set([...fresh.values()].map((f) => f.programId).filter((x): x is string => !!x))];
+  const versions = programIds.length ? await db.select({ id: schema.sponsorPrograms.id, v: schema.sponsorPrograms.version }).from(schema.sponsorPrograms).where(inIds(schema.sponsorPrograms.id, programIds)).all() : [];
+  const writes: BatchItem[] = [];
   for (const r of rows) {
     const s = sponsors.find((x) => x.id === r.sponsorId);
     const f = fresh.get(r.sponsorId);
@@ -203,9 +206,10 @@ export async function recalculateHitlist(c: { var: AppEnv["Variables"] }, creato
     const old = oldSnaps.find((x) => x.id === r.latestForecastId);
     if (old) before.push({ sponsorId: s.id, brandName: s.brandName, forecast: old.result as unknown as Forecast });
     after.push({ sponsorId: s.id, brandName: s.brandName, forecast: f });
-    const fid = await saveSnapshot(db, userId, creator, f, "hitlist");
-    await db.update(schema.creatorHitlists).set({ previousForecastId: r.latestForecastId, latestForecastId: fid }).where(eq(schema.creatorHitlists.id, r.id));
+    const snap = snapshotInsert(db, userId, creator, f, "hitlist", null, versions.find((p) => p.id === f.programId)?.v ?? null);
+    writes.push(snap.query, db.update(schema.creatorHitlists).set({ previousForecastId: r.latestForecastId, latestForecastId: snap.id }).where(eq(schema.creatorHitlists.id, r.id)));
   }
+  await runBatch(db, writes);
   return { changes: explainRankingChanges(before, after, sort), updated: after.length, sort };
 }
 
