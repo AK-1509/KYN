@@ -86,21 +86,25 @@ All of these are in `packages/intelligence/tests/engine.test.ts`.
 | Outreach package | Done | — | `packages/outreach/src/**` | outreach (5) | No automatic sending, by design |
 | In-browser demo | Done | API, engine | `apps/api/src/demo/seed.ts`, `apps/web/src/lib/demo.ts` | demo (7), e2e 27 | — |
 | Motion and visual polish | Done | Web | `docs/animation-plans/` | Visual QA and e2e | — |
-| Deployment | **Staging done; production held** | Everything above | `apps/api/wrangler.jsonc`, `.github/workflows/deploy.yml`, `docs/DEPLOYMENT.md`, `scripts/smoke-test.mjs` | Smoke test 11/11 and e2e 13/13 on staging | Forecast routes use 33–52 ms CPU at p50 against the 10 ms free limit |
+| Deployment | **Staging done; production held** | Everything above | `apps/api/wrangler.jsonc`, `.github/workflows/deploy.yml`, `docs/DEPLOYMENT.md`, `scripts/smoke-test.mjs` | Smoke test 11/11 and e2e 13/13 on staging | Catalog-wide forecasting moved to the browser; remaining routes 1–16 ms at p50, recalculation 34 ms (see Deployment) |
 
 ## Deployment
 
-Staging: https://kyn-staging.double-agent.workers.dev, deployed by the GitHub Actions Deploy workflow. The e2e suite was also run against it (`E2E_BASE_URL=https://kyn-staging.double-agent.workers.dev pnpm test:e2e`): 13 passed, 10 visual checks skipped as designed.
+Staging: https://kyn-staging.double-agent.workers.dev, deployed by the GitHub Actions Deploy workflow. The e2e suite was also run against it (`E2E_BASE_URL=https://kyn-staging.double-agent.workers.dev pnpm test:e2e`): 14 passed (after commit a8002cf), 10 visual checks skipped as designed.
 
-| Route (staging, 2026-12-09 16:15–16:23 UTC, Workers Analytics per minute) | Requests | CPU p50 | CPU max |
+CPU per request on staging after both fixes (commit a8002cf, 2026-12-09 16:46–16:56 UTC, Workers Analytics per-minute quantiles; the free plan allows 10 ms):
+
+| Route | Requests | CPU p50 | CPU max |
 | --- | --- | --- | --- |
-| `GET /health` | 20 | 1.3 ms | 18.3 ms (a cold isolate just after the deploy) |
-| Sign-up and sign-in (with `/me`), after browser-side key stretching | 9 | 16.9 ms | 49.5 ms |
-| `GET /sponsors?creatorId` (forecasts all 144 sponsors) | 10 | 33.5 ms | 94.7 ms |
-| `POST /discovery/recommend` | 4 | 33.1 ms | 80.9 ms |
-| `POST /discovery/search` | 6 | 51.8 ms | 97.3 ms |
-| `POST /hitlist` (one forecast and a snapshot each) | 24 | 13.8 ms | 45.3 ms |
-| `POST /hitlist/recalculate` (25 entries) | 3 | 21.1 ms | 29.6 ms |
-| `GET /overview` and `GET /hitlist` | 10 | 13.5 ms | 48.6 ms |
+| `GET /health` | 20 | 1.4 ms | 15.0 ms |
+| `GET /me` | 20 | 4.5 ms | 10.8 ms |
+| `GET /discovery/context` without a creator | 15 | 5.7 ms | 28.7 ms |
+| `GET /discovery/context` with a creator | 15 | 15.7 ms | 29.2 ms |
+| Sign-up and sign-in (with `/me`) | 9 | 9.9 ms | 33.8 ms |
+| `GET /hitlist` | 15 | 9.5 ms | 30.7 ms |
+| `GET /overview` | 15 | 9.4 ms | 30.4 ms |
+| `GET /sponsors/:id` and `POST /forecasts/estimate` (one forecast each) | 16 | 12.6 ms | 24.9 ms |
+| `POST /hitlist` (one forecast and a snapshot each) | 15 | 14.3 ms | 39.5 ms |
+| `POST /hitlist/recalculate` (15 entries) | 5 | 34.3 ms | 79.6 ms |
 
-No request failed, but the free plan allows 10 ms of CPU per request, and Cloudflare only tolerates occasional overruns. Before the change, server-side PBKDF2 alone cost 56 ms per sign-up. Locally, with a warm JIT in Node, `GET /sponsors?creatorId` costs about 14 ms. The time is spread across forecasting every sponsor, Drizzle row mapping and serialising a 192 KB response; there is no single hot spot.
+The routes that forecast the whole catalog no longer run on the Worker: the browser answers them (ARCHITECTURE.md, "Discovery runs in the browser"). Before, they measured 33.5 ms (`GET /sponsors?creatorId`), 33.1 ms (`/discovery/recommend`) and 51.8 ms (`/discovery/search`) at p50, and a sign-up 56 ms. No request failed in either run. What remains above 10 ms at p50 is single-sponsor forecasting, the hitlist recalculation (a deliberate, occasional action) and the per-user context. Locally, with a warm JIT, the context costs 5.5 ms, mostly Drizzle query building across about nine small queries. These figures come from a low-traffic probe, so most requests ran on isolates whose code was not yet optimised. Cloudflare tolerates occasional overruns on the free plan; a sustained overrun returns error 1102, and the Worker then answers 503 only for that request.

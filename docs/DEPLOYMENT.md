@@ -80,7 +80,7 @@ When staging passes, repeat with `pnpm deploy:production`, the production seed (
 
 ### After the first production deploy
 
-- Check **CPU time** per request (Workers Analytics, `workersInvocationsAdaptive`, CPU quantiles by minute). The free plan allows 10 ms. On staging, the forecast routes measured 33–52 ms at p50; see `docs/IMPLEMENTATION_STATUS.md` for the per-route table.
+- Check **CPU time** per request (Workers Analytics, `workersInvocationsAdaptive`, CPU quantiles by minute). The free plan allows 10 ms. See `docs/IMPLEMENTATION_STATUS.md` for the per-route table measured on staging and how it was collected.
 - The D1 query budget (50 per request on free) is enforced by `apps/api/tests/limits.test.ts`, and it should hold in production too. If you add a route, add it to that test.
 
 ## Rollback

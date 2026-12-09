@@ -73,7 +73,7 @@ The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md
 - MANSCAPED and Scentbird are `prospective`, because bot protection blocked verification. They need a manual check.
 - YouTube OAuth needs the operator's own Google OAuth client. Without it, CSV import covers the same analysis.
 - The YouTube connection is tied to the account's first creator profile. That's fine for the single-profile MVP.
-- Forecast routes exceed the free plan's 10 ms CPU per request on Workers: about 33–52 ms at p50 (§10).
+- Single-sponsor forecasts, the per-user discovery context and hitlist recalculation still exceed the free plan's 10 ms CPU at p50 on a low-traffic staging probe (12–34 ms; §10). The catalog-wide forecast routes, previously 33–52 ms, now run in the browser.
 - The main JS chunk is 467 kB (144 kB gzipped). Routes and charts are already split.
 
 ## 9. Costs
@@ -88,17 +88,21 @@ The 30 acceptance tests are mapped to evidence in `docs/IMPLEMENTATION_STATUS.md
 | Staging | **Deployed** (run 48346081328, commit 015c991). D1 `kyn-db-staging` migrated (0000–0002) and seeded with 2,828 rows. Smoke test 11/11. e2e 13/13 with `E2E_BASE_URL` set to staging |
 | Production | **Not deployed.** D1 `kyn-db` exists but is not migrated. Held because of CPU time, below |
 
-| Route (staging, 2026-12-09 16:15–16:23 UTC, Workers Analytics per minute) | Requests | CPU p50 | CPU max |
+CPU per request on staging after both fixes (commit a8002cf, 2026-12-09 16:46–16:56 UTC, Workers Analytics per-minute quantiles; the free plan allows 10 ms):
+
+| Route | Requests | CPU p50 | CPU max |
 | --- | --- | --- | --- |
-| `GET /health` | 20 | 1.3 ms | 18.3 ms (a cold isolate just after the deploy) |
-| Sign-up and sign-in (with `/me`), after browser-side key stretching | 9 | 16.9 ms | 49.5 ms |
-| `GET /sponsors?creatorId` (forecasts all 144 sponsors) | 10 | 33.5 ms | 94.7 ms |
-| `POST /discovery/recommend` | 4 | 33.1 ms | 80.9 ms |
-| `POST /discovery/search` | 6 | 51.8 ms | 97.3 ms |
-| `POST /hitlist` (one forecast and a snapshot each) | 24 | 13.8 ms | 45.3 ms |
-| `POST /hitlist/recalculate` (25 entries) | 3 | 21.1 ms | 29.6 ms |
-| `GET /overview` and `GET /hitlist` | 10 | 13.5 ms | 48.6 ms |
+| `GET /health` | 20 | 1.4 ms | 15.0 ms |
+| `GET /me` | 20 | 4.5 ms | 10.8 ms |
+| `GET /discovery/context` without a creator | 15 | 5.7 ms | 28.7 ms |
+| `GET /discovery/context` with a creator | 15 | 15.7 ms | 29.2 ms |
+| Sign-up and sign-in (with `/me`) | 9 | 9.9 ms | 33.8 ms |
+| `GET /hitlist` | 15 | 9.5 ms | 30.7 ms |
+| `GET /overview` | 15 | 9.4 ms | 30.4 ms |
+| `GET /sponsors/:id` and `POST /forecasts/estimate` (one forecast each) | 16 | 12.6 ms | 24.9 ms |
+| `POST /hitlist` (one forecast and a snapshot each) | 15 | 14.3 ms | 39.5 ms |
+| `POST /hitlist/recalculate` (15 entries) | 5 | 34.3 ms | 79.6 ms |
 
-No request failed, but the free plan allows 10 ms of CPU per request, and Cloudflare only tolerates occasional overruns. Before the change, server-side PBKDF2 alone cost 56 ms per sign-up. Locally, with a warm JIT in Node, `GET /sponsors?creatorId` costs about 14 ms. The time is spread across forecasting every sponsor, Drizzle row mapping and serialising a 192 KB response; there is no single hot spot.
+The routes that forecast the whole catalog no longer run on the Worker: the browser answers them (ARCHITECTURE.md, "Discovery runs in the browser"). Before, they measured 33.5 ms (`GET /sponsors?creatorId`), 33.1 ms (`/discovery/recommend`) and 51.8 ms (`/discovery/search`) at p50, and a sign-up 56 ms. No request failed in either run. What remains above 10 ms at p50 is single-sponsor forecasting, the hitlist recalculation (a deliberate, occasional action) and the per-user context. Locally, with a warm JIT, the context costs 5.5 ms, mostly Drizzle query building across about nine small queries. These figures come from a low-traffic probe, so most requests ran on isolates whose code was not yet optimised. Cloudflare tolerates occasional overruns on the free plan; a sustained overrun returns error 1102, and the Worker then answers 503 only for that request.
 
-Sign-up and sign-in were fixed by moving password stretching into the browser (PBKDF2-SHA-256 at 600,000 iterations; see `docs/SECURITY.md`). The forecast routes still need work before production is safe on the free plan.
+Two changes brought the Worker close to the free plan's budget: password stretching moved into the browser (PBKDF2-SHA-256 at 600,000 iterations; `docs/SECURITY.md`), and so did listing, search and recommendations, which forecast the whole catalog (`docs/ARCHITECTURE.md`). A test checks that the browser and the Worker return identical results.
