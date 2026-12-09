@@ -101,7 +101,7 @@ describe("browser-side discovery matches the Worker", () => {
 
   it("marks saved sponsors the same way", () => {
     const local = localList(pub, ctx, listSchema.parse({ creatorId }), NOW);
-    expect(local.sponsors.filter((s) => s.saved).length).toBe(1);
+    expect(local.sponsors.filter((s) => (s as { saved?: boolean }).saved).length).toBe(1);
   });
 
   it("serves the context within the free-plan query budget and never another user's rows", async () => {

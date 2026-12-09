@@ -4,10 +4,10 @@ import { z } from "zod";
 import { assumptionsSchema, forecastRequestSchema, toCsv, CONVERSION_FAMILY_LABELS, EVIDENCE_TEXT } from "@kyn/shared";
 import { explainRankingChanges, rankHitlist, type Forecast, type HitlistSort } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema, inIds, runBatch, type BatchItem } from "../db";
+import { schema, inIds, runBatch } from "../db";
 import { body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
-import { forecastContext, forecastFor, forecastMany, getOwnedSnapshot, saveSnapshot, snapshotInsert, snapshotsByIds } from "../services/forecasts";
+import { MODEL_VERSION, forecastContext, forecastFor, forecastMany, getOwnedSnapshot, insertSnapshots, rawSnapshotsByIds, relinkHitlist, saveSnapshot, snapshotRecord, snapshotsByIds, type SnapshotRecord } from "../services/forecasts";
 import { getOwnedCreator, getVisibleSponsor, loadBenchmarks, loadContacts, loadSponsorBundle } from "../services/workspace";
 import { serializeSponsor, sponsorsByIds } from "./sponsors";
 
@@ -184,33 +184,46 @@ forecastRoutes.delete("/hitlist/:id", async (c) => {
   return c.json({ ok: true });
 });
 
-/** Recalculate all hitlist forecasts; previous snapshots are preserved and changes explained. */
+/**
+ * Recalculate all hitlist forecasts; previous snapshots are preserved and changes explained.
+ * A forecast that comes out identical (same result, profile, program terms and model) keeps its
+ * snapshot instead of gaining a duplicate; everything else gets a new immutable snapshot.
+ */
 export async function recalculateHitlist(c: { var: AppEnv["Variables"] }, creatorId: string, sort: HitlistSort = "expected_sales") {
   const db = c.var.db;
   const userId = c.var.user!.id;
   const creator = await getOwnedCreator(db, userId, creatorId);
   const rows = await db.select().from(schema.creatorHitlists).where(and(eq(schema.creatorHitlists.userId, userId), eq(schema.creatorHitlists.creatorId, creator.id))).all();
-  if (!rows.length) return { changes: [], updated: 0 };
-  const sponsors = await sponsorsByIds(c, rows.map((r) => r.sponsorId));
-  const oldSnaps = await snapshotsByIds(db, userId, rows.map((r) => r.latestForecastId).filter((x): x is string => !!x));
+  if (!rows.length) return { changes: [], updated: 0, rewritten: 0 };
+  const [sponsors, oldSnaps] = await Promise.all([
+    sponsorsByIds(c, rows.map((r) => r.sponsorId)),
+    rawSnapshotsByIds(db, userId, rows.map((r) => r.latestForecastId).filter((x): x is string => !!x)),
+  ]);
   const fresh = await forecastMany(db, userId, creator, sponsors, c.var.config.now?.());
   const before = [];
   const after = [];
   const programIds = [...new Set([...fresh.values()].map((f) => f.programId).filter((x): x is string => !!x))];
   const versions = programIds.length ? await db.select({ id: schema.sponsorPrograms.id, v: schema.sponsorPrograms.version }).from(schema.sponsorPrograms).where(inIds(schema.sponsorPrograms.id, programIds)).all() : [];
-  const writes: BatchItem[] = [];
+  const records: SnapshotRecord[] = [];
+  const links: Array<{ hitlistId: string; forecastId: string }> = [];
   for (const r of rows) {
     const s = sponsors.find((x) => x.id === r.sponsorId);
     const f = fresh.get(r.sponsorId);
     if (!s || !f) continue;
+    const programVersion = versions.find((p) => p.id === f.programId)?.v ?? null;
+    const text = JSON.stringify(f);
     const old = oldSnaps.find((x) => x.id === r.latestForecastId);
-    if (old) before.push({ sponsorId: s.id, brandName: s.brandName, forecast: old.result as unknown as Forecast });
+    const unchanged = !!old && old.raw === text && old.profileVersion === creator.version && old.programVersion === programVersion && old.modelVersion === MODEL_VERSION;
+    // Only changed forecasts need their old version parsed, to explain the change.
+    if (old) before.push({ sponsorId: s.id, brandName: s.brandName, forecast: unchanged ? f : (JSON.parse(old.raw) as Forecast) });
     after.push({ sponsorId: s.id, brandName: s.brandName, forecast: f });
-    const snap = snapshotInsert(db, userId, creator, f, "hitlist", null, versions.find((p) => p.id === f.programId)?.v ?? null);
-    writes.push(snap.query, db.update(schema.creatorHitlists).set({ previousForecastId: r.latestForecastId, latestForecastId: snap.id }).where(eq(schema.creatorHitlists.id, r.id)));
+    if (unchanged) continue;
+    const rec = snapshotRecord(userId, creator, f, "hitlist", programVersion, text);
+    records.push(rec);
+    links.push({ hitlistId: r.id, forecastId: rec.id as string });
   }
-  await runBatch(db, writes);
-  return { changes: explainRankingChanges(before, after, sort), updated: after.length, sort };
+  await runBatch(db, records.length ? [...insertSnapshots(db, records), relinkHitlist(db, userId, links)] : []);
+  return { changes: explainRankingChanges(before, after, sort), updated: after.length, rewritten: records.length, sort };
 }
 
 forecastRoutes.post("/hitlist/recalculate", async (c) => {

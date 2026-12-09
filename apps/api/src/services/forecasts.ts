@@ -1,8 +1,8 @@
-import { and, eq} from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { forecast, ENGINE_VERSION, type Forecast } from "@kyn/intelligence";
 import type { Assumptions } from "@kyn/shared";
 import type { DB } from "../db";
-import { schema, inIds } from "../db";
+import { schema, inIds, type BatchItem } from "../db";
 import { newId } from "./crypto";
 import { forecastRows, offerDefaults } from "./catalog-view";
 import {
@@ -115,6 +115,77 @@ export function snapshotInsert(
 
 export async function getOwnedSnapshot(db: DB, userId: string, id: string) {
   return db.select().from(schema.forecastSnapshots).where(and(eq(schema.forecastSnapshots.id, id), eq(schema.forecastSnapshots.userId, userId))).get();
+}
+
+/*
+ * Batched snapshot writes for hitlist recalculation. Building one Drizzle insert per snapshot costs
+ * Worker CPU for every row; here each chunk is a single statement whose rows arrive as one JSON
+ * parameter and are expanded by SQLite (json_each), so the per-row work happens inside D1. JSON
+ * columns are serialised here exactly as Drizzle would store them.
+ */
+const SNAPSHOT_COLUMNS = [
+  "id", "user_id", "creator_id", "sponsor_id", "program_id", "kind", "label", "profile_version", "program_version", "catalog_version", "horizon_days",
+  "assumptions", "benchmark_ids", "model_version", "data_availability", "limitations", "family", "status", "expected_approved", "net_earnings_minor", "currency", "result",
+] as const;
+export type SnapshotRecord = Record<(typeof SNAPSHOT_COLUMNS)[number], string | number | null>;
+
+export function snapshotRecord(userId: string, creator: CreatorRow, f: Forecast, kind: "hitlist" | "saved" | "campaign_original", programVersion: number | null, resultJson = JSON.stringify(f)): SnapshotRecord {
+  return {
+    id: newId("fc_"),
+    user_id: userId,
+    creator_id: creator.id,
+    sponsor_id: f.sponsorId,
+    program_id: f.programId ?? null,
+    kind,
+    label: null,
+    profile_version: creator.version,
+    program_version: programVersion,
+    catalog_version: f.inputs.catalogVersion ?? null,
+    horizon_days: f.inputs.windowDays,
+    assumptions: JSON.stringify(f.assumptions),
+    benchmark_ids: JSON.stringify(f.benchmarkIds),
+    model_version: MODEL_VERSION,
+    data_availability: JSON.stringify({ status: f.status, earningsStatus: f.earningsStatus, missing: f.missing, weakestEvidence: f.weakestEvidence }),
+    limitations: JSON.stringify(f.limitations),
+    family: f.family,
+    status: f.status,
+    expected_approved: f.expectedApproved ?? null,
+    net_earnings_minor: f.netEarningsMinor == null ? null : Math.round(f.netEarningsMinor),
+    currency: f.currency,
+    result: resultJson,
+  };
+}
+
+const SNAPSHOT_COLUMN_LIST = sql.raw(SNAPSHOT_COLUMNS.join(", "));
+const SNAPSHOT_PICKS = sql.raw(SNAPSHOT_COLUMNS.map((col) => `json_extract(value, '$.${col}')`).join(", "));
+
+/** Inserts snapshots in statements of up to 50 rows (about 5 KB each, far below D1's 2 MB value limit). */
+export function insertSnapshots(db: DB, records: SnapshotRecord[], chunk = 50): BatchItem[] {
+  const out: BatchItem[] = [];
+  for (let i = 0; i < records.length; i += chunk) {
+    out.push(db.run(sql`INSERT INTO forecast_snapshots (${SNAPSHOT_COLUMN_LIST}) SELECT ${SNAPSHOT_PICKS} FROM json_each(${JSON.stringify(records.slice(i, i + chunk))})`));
+  }
+  return out;
+}
+
+/** Points each hitlist entry at its new snapshot, keeping the old one as `previous`, in one statement. */
+export function relinkHitlist(db: DB, userId: string, links: Array<{ hitlistId: string; forecastId: string }>): BatchItem {
+  const payload = JSON.stringify(links.map((l) => ({ h: l.hitlistId, f: l.forecastId })));
+  return db.run(sql`UPDATE creator_hitlists
+    SET previous_forecast_id = latest_forecast_id,
+        latest_forecast_id = (SELECT json_extract(j.value, '$.f') FROM json_each(${payload}) AS j WHERE json_extract(j.value, '$.h') = creator_hitlists.id)
+    WHERE user_id = ${userId} AND id IN (SELECT json_extract(value, '$.h') FROM json_each(${payload}))`);
+}
+
+/** The latest snapshots of a hitlist, with the forecast left as stored text (no JSON parsing in the Worker). */
+export async function rawSnapshotsByIds(db: DB, userId: string, ids: string[]) {
+  if (!ids.length) return [];
+  const t = schema.forecastSnapshots;
+  return db
+    .select({ id: t.id, raw: sql<string>`${t.result}`, profileVersion: t.profileVersion, programVersion: t.programVersion, modelVersion: t.modelVersion })
+    .from(t)
+    .where(and(eq(t.userId, userId), inIds(t.id, ids)))
+    .all();
 }
 
 export async function snapshotsByIds(db: DB, userId: string, ids: string[]) {
