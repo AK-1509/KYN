@@ -1,0 +1,70 @@
+# Security and privacy
+
+## Authentication
+
+- **Passwords**: PBKDF2-SHA-256 with 100,000 iterations (the maximum Workers supports), a random 16-byte salt, and the iteration count stored per user so it can be raised later. Comparison is constant-time.
+- **Sessions**: a random 32-byte token lives only in the `kyn_session` cookie. The database stores only its SHA-256 hash. The cookie is `HttpOnly`, `SameSite=Lax` and `Path=/`, lasts 30 days, and is `Secure` everywhere except plain-http local development. Logging out deletes the session row.
+- **Development auth**: `POST /auth/dev-login` exists only when `KYN_ENV=development` **and** `DEV_AUTH=1`. In `production` and `staging`, `createApp` throws if dev auth is requested, and the route is never registered, so it returns 404. Tests: "refuses development auth in production and staging" and "does not expose the dev-login route in production". The smoke test checks it again after each deploy.
+
+## CSRF
+
+For requests that change state (anything other than `GET`, `HEAD` or `OPTIONS`), an `Origin` header that doesn't match the app's host is rejected. Signed-in requests must also send `X-CSRF-Token` equal to the session's token, whether or not an `Origin` header is present. Together with the `SameSite=Lax` cookie, this blocks cross-site requests (tests: "enforces CSRF on state-changing requests" and e2e 26).
+
+## Authorisation and isolation
+
+- Every workspace query filters by the signed-in user's ID. A record that belongs to someone else returns **404**.
+- The shared sponsor catalog has `owner_user_id = NULL`. Sponsors a user submits carry that user's ID and are invisible to everyone else.
+- The demo workspace runs entirely in the browser (sql.js) and makes no server writes (e2e 27).
+- Forecast snapshots are immutable: a database trigger rejects `UPDATE` (migration `0001`).
+
+## Rate limiting
+
+These are durable fixed-window counters in D1 (`rate_limits`), keyed by bucket and IP:
+
+| Bucket | Limit |
+| --- | --- |
+| Sign-up | 10 per hour |
+| Log-in | 10 per 15 minutes |
+| URL extraction | 30 per hour |
+
+The e2e global setup clears local counters, and only when `E2E_BASE_URL` is unset (local runs). Remote limits are never reset.
+
+## Outbound requests (SSRF)
+
+`POST /sponsors/extract` fetches **https** URLs only. It refuses private, loopback, link-local, carrier-grade NAT and multicast IPv4 ranges; integer and hex IP encodings; private and mapped IPv6 addresses; single-label hosts; and `localhost`, `.local`, `.internal` and `.home.arpa`. It follows redirects manually and re-validates every hop (at most 3), reads at most 512 KB, and uses a timeout. The result is shown to the user for review before anything is saved.
+
+## Secrets at rest
+
+YouTube OAuth tokens are encrypted with AES-GCM, using a key derived from `TOKEN_ENCRYPTION_KEY` (a Worker secret), and a random IV for each value. OAuth uses PKCE, a single-use `state`, and the minimum read-only YouTube scopes. Disconnecting, or deleting the account, revokes the token at Google first.
+
+## Headers
+
+The API sets these, and `apps/web/public/_headers` sets the same ones for static assets (tested: "ships the same CSP for static assets as the API"):
+
+```
+Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline';
+  img-src 'self' data: https://i.ytimg.com https://yt3.ggpht.com https://www.google.com; font-src 'self';
+  connect-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'self';
+  form-action 'self' https://accounts.google.com; object-src 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cross-Origin-Opener-Policy: same-origin
+```
+
+`'wasm-unsafe-eval'` is needed for the in-browser demo database (sql.js WebAssembly). `style-src 'unsafe-inline'` is needed for inline style attributes from React and Motion. API responses also send `Cache-Control: no-store`.
+
+## Data handling commitments
+
+- **Email**: KYN never sends email. Drafts open in the user's own mail client (`mailto:` or Gmail compose). A message counts as sent only after the user explicitly confirms it (`POST /outreach/:id/confirm-sent`). Opening the mail client is not confirmation.
+- **Contacts**: only *published* partnership pathways (program pages, partnership forms, published partnership emails), each with its source. KYN does not guess personal email addresses.
+- **Opt-out**: an opted-out opportunity blocks drafts and follow-ups (`409 opted_out`).
+- **No cross-creator pooling**: a creator's outcomes personalise only that creator's forecasts. Nothing is pooled across accounts to train a model.
+- **Export and deletion**: `GET /account/export` returns everything the user owns. `DELETE /account` (with `{ confirm: "DELETE" }`) revokes integrations and cascades the delete through every owned row.
+- **CSV export**: values beginning with `=`, `+`, `-`, `@`, a tab or a carriage return are prefixed so spreadsheets don't execute them as formulas (tested).
+
+## Reporting
+
+Report security issues privately to the repository owner. Don't open a public issue.

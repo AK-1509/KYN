@@ -1,0 +1,97 @@
+# API contract
+
+Base path: `/api`. Requests and responses are JSON unless stated otherwise. Request schemas are Zod definitions in `packages/shared/src/domain.ts` and in each route file under `apps/api/src/routes/`; the route files are authoritative.
+
+## Conventions
+
+- **Auth.** A `kyn_session` cookie (HttpOnly, SameSite=Lax, Secure outside local http). Workspace routes return `401` without it.
+- **CSRF.** For `POST`, `PATCH` and `DELETE`, `Origin` must match the app origin. Signed-in requests must also send `X-CSRF-Token` (the value comes from `GET /me`). Failures return `403`.
+- **Ownership.** Every workspace route is scoped to the signed-in user. Another user's record returns `404`, never `403`, so IDs don't reveal that a record exists.
+- **Errors.** `{ "error": { "code": string, "message": string, "details"?: unknown } }`. Generic codes: `validation_error` (400, with `details[].path` and `details[].message`), `unauthenticated` (401), `csrf` and `forbidden` (403), `not_found` (404), `conflict` (409, unique constraint), `immutable` (409, when something tries to change a forecast snapshot), `rate_limited` (429) and `internal_error` (500). Route-specific codes include `invalid_credentials`, `email_taken`, `confirm_required`, `already_sent`, `not_draft`, `opted_out`, `invalid_observation`, `extraction_failed` (422), `demo` (an action unavailable in the demo), and the YouTube codes `not_connected`, `reconnect`, `youtube_error` and `integration_unavailable`.
+- **Money** is integer minor units plus `currency`. **Rates** are probabilities in [0, 1].
+- **Caching.** API responses send `Cache-Control: no-store`.
+
+## Public
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /health` | `{ ok, mode }` |
+| `GET /me` | `{ user, mode, devAuth, youtubeEnabled }`. `user` (or `null`) includes `csrfToken`, `isDemo` and creator names. `devAuth` is always `false` outside development |
+| `POST /auth/signup` | Create an account. Rate limit: 10 per hour per IP |
+| `POST /auth/login` | Sign in. Rate limit: 10 per 15 minutes per IP |
+| `POST /auth/logout` | End the session |
+| `POST /auth/dev-login` | **Development mode only.** Returns 404 in staging and production |
+
+## Creators, content and audience
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /creators` · `POST /creators` · `PATCH /creators/:id` | Creator profiles. PATCH merges `campaignAssumptions` |
+| `POST /content` | Bulk-insert video records (CSV-parsed or manual) |
+| `GET /content/:creatorId` · `DELETE /content/:id` | List or remove records |
+| `POST /content/classify` | Classify arbitrary titles and descriptions; explainable output |
+| `POST /content/:creatorId/reclassify` | Re-run classification over the creator's corpus |
+| `POST /content/correct` | Store a user correction to a classification |
+| `GET /audience/:creatorId` | Audience distributions and the classified content mix |
+| `POST /audience/import` | Import audience distributions |
+| `GET /audience/csv-aliases` | Column aliases the CSV importer accepts |
+
+## Sponsors and discovery
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /sponsors` | Catalog search with filters (industry, vertical, status, compensation model, market, `q`, …) |
+| `GET /sponsors/recent` | Recently verified sponsors |
+| `GET /sponsors/:id` · `/sponsors/:id/programs` · `/sponsors/:id/contacts` | Detail, programs, and published contact pathways with their sources |
+| `POST /discovery/search` | Search with a per-sponsor forecast for a creator |
+| `POST /discovery/recommend` | Recommendations grouped by conversion family |
+| `POST /sponsors/extract` | Extract sponsor details from a public URL (https only; SSRF-guarded; 30 per hour per IP) |
+| `POST /sponsors/submit` · `DELETE /sponsors/:id` | Add a private sponsor (visible only to you), or delete one you added |
+
+## Forecasts and hitlist
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /forecasts/context` | Defaults and benchmark context for the valuation UI |
+| `POST /forecasts/estimate` | Forecast one creator × sponsor × program with optional overrides. Not saved |
+| `POST /forecasts/compare` | Forecast several sponsors side by side |
+| `POST /forecasts/save` | Save an immutable snapshot |
+| `GET /forecasts` · `GET /forecasts/:id` | Saved snapshots |
+| `GET /benchmarks` | The benchmark registry, with sources and evidence classes |
+| `GET /hitlist` · `POST /hitlist` · `DELETE /hitlist/:id` | The hitlist, ranked within each conversion family |
+| `POST /hitlist/recalculate` | Re-forecast every entry (batched) and explain ranking changes. Body: `{ creatorId, sort }` |
+| `GET /hitlist/export` | CSV export, with spreadsheet formula injection neutralised |
+
+## Outreach
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /outreach/opportunities` · `POST /outreach/opportunities` · `PATCH /outreach/opportunities/:id` | Pipeline: stage, contact, terms, `agreedCurrency` |
+| `GET /outreach/:id` | Opportunity detail: thread, tasks, notes, contacts, forecast |
+| `POST /outreach/:id/generate-draft` | Render a template draft. It is never sent |
+| `POST /outreach/:id/messages` · `PATCH /outreach/:id/messages/:messageId` | Save or edit drafts; log inbound replies |
+| `POST /outreach/:id/confirm-sent` | **The only way** a message becomes `sent`. Schedules follow-ups |
+| `POST /outreach/:id/follow-up` | Generate a follow-up draft |
+| `GET /outreach/tasks` · `PATCH /outreach/tasks/:id` | Follow-up tasks (`?creatorId=`) |
+| `POST /outreach/:id/notes` · `POST /outreach/:id/forecast` · `POST /outreach/:id/close` | Notes, attach a forecast, close with a reason (or an opt-out) |
+
+## Campaigns
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /campaigns` · `GET /campaigns/summary` · `GET /campaigns/:id` | Campaigns with their original forecast |
+| `POST /campaigns` | Convert a secured opportunity. Snapshots the original forecast using the agreed terms |
+| `PATCH /campaigns/:id` | Update the campaign |
+| `POST /campaigns/:id/observations` | Record results. Final results recalibrate forecasts and refresh the hitlist |
+| `POST /campaigns/import` | Import results from CSV. `rowsAre: "daily" \| "running_total"` |
+| `GET /campaigns/validation/:creatorId` | Leave-one-out back-test of the creator's own mature campaigns |
+
+## Account and integrations
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /overview` | Dashboard summary and next actions |
+| `GET /account/export` | Full JSON export of everything the user owns |
+| `DELETE /account` | Body `{ confirm: "DELETE" }`. Revokes YouTube access, then deletes the user (cascading) |
+| `GET /integrations/youtube/connect` · `GET /integrations/youtube/callback` | OAuth (read-only YouTube scopes). Only when configured |
+| `POST /integrations/youtube/sync` · `DELETE /integrations/youtube` | Import videos; disconnect (revoke, then delete the imported videos) |
