@@ -17,7 +17,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which actions/checkout cannot fetch.
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 -q .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" fetch --depth 1 -q origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='Checked out %H'
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:

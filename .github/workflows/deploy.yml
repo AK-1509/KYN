@@ -1,7 +1,7 @@
 name: Deploy
 
-# Manual only. Requires repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and the D1
-# database ids filled in apps/api/wrangler.jsonc. Uses only Cloudflare's free Workers + D1 tiers.
+# Manual only. Requires repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; the D1
+# database ids are in apps/api/wrangler.jsonc. Uses only Cloudflare's free Workers + D1 tiers.
 on:
   workflow_dispatch:
     inputs:
@@ -27,7 +27,17 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which actions/checkout cannot fetch.
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 -q .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" fetch --depth 1 -q origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='Checked out %H'
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -35,10 +45,17 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: pnpm deploy:${{ inputs.environment }}
+      - name: Build, migrate and deploy
+        id: deploy
+        run: |
+          set -o pipefail
+          pnpm deploy:${{ inputs.environment }} 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' deploy.log | tail -1)
+          test -n "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: Seed sponsor catalog
         run: pnpm --filter @kyn/api exec wrangler d1 execute ${{ inputs.environment == 'production' && 'kyn-db' || 'kyn-db-staging' }} --remote --env ${{ inputs.environment }} --file=../../packages/database/seed/sponsors.sql
       - name: Smoke test
         run: pnpm smoke
         env:
-          SMOKE_BASE_URL: ${{ vars.SMOKE_BASE_URL }}
+          SMOKE_BASE_URL: ${{ steps.deploy.outputs.url }}

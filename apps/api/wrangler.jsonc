@@ -25,7 +25,7 @@
       "vars": { "KYN_ENV": "staging" },
       "triggers": { "crons": ["17 4 * * *"] },
       "d1_databases": [
-        { "binding": "DB", "database_name": "kyn-db-staging", "database_id": "REPLACE_WITH_STAGING_D1_ID", "migrations_dir": "../../packages/database/migrations" }
+        { "binding": "DB", "database_name": "kyn-db-staging", "database_id": "1bb10c27-9caf-474e-b02b-bfeaa8c43a92", "migrations_dir": "../../packages/database/migrations" }
       ]
     },
     "production": {
@@ -33,7 +33,7 @@
       "vars": { "KYN_ENV": "production" },
       "triggers": { "crons": ["17 4 * * *"] },
       "d1_databases": [
-        { "binding": "DB", "database_name": "kyn-db", "database_id": "REPLACE_WITH_PRODUCTION_D1_ID", "migrations_dir": "../../packages/database/migrations" }
+        { "binding": "DB", "database_name": "kyn-db", "database_id": "e2ae337a-a61e-4a34-b3a4-19d684f7957e", "migrations_dir": "../../packages/database/migrations" }
       ]
     }
   }
