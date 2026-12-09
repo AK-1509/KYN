@@ -78,8 +78,10 @@ export async function saveSnapshot(
   f: Forecast,
   kind: "hitlist" | "saved" | "campaign_original",
   label?: string | null,
+  /** Explicit id/timestamp, for deterministic seeding (the demo workspace). Defaults: random id, now. */
+  meta: { id?: string; createdAt?: string } = {},
 ): Promise<string> {
-  const id = newId("fc_");
+  const id = meta.id ?? newId("fc_");
   let programVersion: number | null = null;
   if (f.programId) {
     const p = await db.select({ v: schema.sponsorPrograms.version }).from(schema.sponsorPrograms).where(eq(schema.sponsorPrograms.id, f.programId)).get();
@@ -108,6 +110,7 @@ export async function saveSnapshot(
     netEarningsMinor: f.netEarningsMinor == null ? null : Math.round(f.netEarningsMinor),
     currency: f.currency,
     result: f as unknown as Record<string, unknown>,
+    ...(meta.createdAt ? { createdAt: meta.createdAt } : {}),
   });
   return id;
 }

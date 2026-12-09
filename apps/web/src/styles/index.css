@@ -1,0 +1,247 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "tailwindcss";
+
+@custom-variant hover-fine (@media (hover: hover) and (pointer: fine));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* KYN palette */
+  --color-canvas: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-sunken: #f1f3f9;
+  --color-coral: #f29b9b;
+  --color-coral-soft: #f5d3d3;
+  --color-coral-ink: #9c4545;
+  --color-lavender: #b8b5ef;
+  --color-lavender-soft: #ebeafb;
+  --color-primary: #6254b5;
+  --color-primary-hover: #54479f;
+  --color-primary-press: #4a3e8e;
+  --color-primary-soft: #efedfb;
+  --color-mint: #b5e4d2;
+  --color-mint-soft: #e4f5ee;
+  --color-sky: #c1dcf5;
+  --color-sky-soft: #e8f1fb;
+  --color-ink: #293449;
+  --color-ink-2: #64748b;
+  --color-ink-3: #8592a6;
+  --color-line: #dde2ec;
+  --color-line-soft: #e9ecf3;
+  --color-positive: #237a60;
+  --color-positive-soft: #e3f3ec;
+  --color-negative: #b84747;
+  --color-negative-soft: #f9e6e6;
+  --color-caution: #8a5a12;
+  --color-caution-soft: #fbf0dc;
+
+  /* Type scale: 26 / 18 / 15 / 14 / 13 / 12 */
+  --text-display: 26px;
+  --text-display--line-height: 32px;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: 18px;
+  --text-title--line-height: 26px;
+  --text-title--letter-spacing: -0.01em;
+  --text-lead: 15px;
+  --text-lead--line-height: 22px;
+  --text-body: 14px;
+  --text-body--line-height: 21px;
+  --text-small: 13px;
+  --text-small--line-height: 19px;
+  --text-micro: 12px;
+  --text-micro--line-height: 16px;
+  --text-kpi: 32px;
+  --text-kpi--line-height: 38px;
+  --text-kpi--letter-spacing: -0.02em;
+
+  --radius-card: 12px;
+  --radius-input: 8px;
+
+  --shadow-card: 0 1px 2px rgb(41 52 73 / 0.04), 0 2px 8px -2px rgb(41 52 73 / 0.05);
+  --shadow-raised: 0 2px 4px rgb(41 52 73 / 0.04), 0 12px 32px -8px rgb(41 52 73 / 0.14);
+  --shadow-focus: 0 0 0 3px rgb(98 84 181 / 0.28);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-fade-up: fade-up 220ms var(--ease-out) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    scrollbar-color: #c9cfdc transparent;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-body;
+  }
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  input,
+  textarea {
+    caret-color: var(--color-primary);
+  }
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c9cfdc;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .press {
+    transition: transform 160ms var(--ease-out);
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #eef1f6 25%, #e4e8f0 37%, #eef1f6 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* Overlay motion: origin-aware popovers, centered dialogs, drawer-curve sheets. Exit faster than enter. */
+@layer components {
+  .kyn-pop {
+    transform-origin: var(--radix-popover-content-transform-origin, var(--radix-select-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin, top)));
+  }
+  .kyn-pop[data-state="open"],
+  .kyn-pop:not([data-state]) {
+    animation: kyn-pop-in 180ms var(--ease-out);
+  }
+  .kyn-pop[data-state="closed"] {
+    animation: kyn-pop-out 120ms var(--ease-out) forwards;
+  }
+  .kyn-tip {
+    transform-origin: var(--radix-tooltip-content-transform-origin);
+  }
+  .kyn-tip[data-state="delayed-open"] {
+    animation: kyn-pop-in 140ms var(--ease-out);
+  }
+  .kyn-tip[data-state="instant-open"] {
+    animation: none;
+  }
+  .kyn-overlay[data-state="open"] {
+    animation: kyn-fade-in 200ms var(--ease-out);
+  }
+  .kyn-overlay[data-state="closed"] {
+    animation: kyn-fade-out 150ms var(--ease-out) forwards;
+  }
+  .kyn-dialog[data-state="open"] {
+    animation: kyn-dialog-in 220ms var(--ease-out);
+  }
+  .kyn-dialog[data-state="closed"] {
+    animation: kyn-dialog-out 140ms var(--ease-out) forwards;
+  }
+  .kyn-sheet[data-state="open"] {
+    animation: kyn-sheet-in 320ms var(--ease-drawer);
+  }
+  .kyn-drawer-left[data-state="open"] {
+    animation: kyn-drawer-left-in 300ms var(--ease-drawer);
+  }
+  .kyn-drawer-left[data-state="closed"] {
+    animation: kyn-drawer-left-out 180ms var(--ease-out) forwards;
+  }
+  .kyn-sheet[data-state="closed"] {
+    animation: kyn-sheet-out 200ms var(--ease-out) forwards;
+  }
+}
+
+@keyframes kyn-pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+}
+@keyframes kyn-pop-out {
+  to { opacity: 0; transform: scale(0.97); }
+}
+@keyframes kyn-fade-in {
+  from { opacity: 0; }
+}
+@keyframes kyn-fade-out {
+  to { opacity: 0; }
+}
+@keyframes kyn-dialog-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+}
+@keyframes kyn-dialog-out {
+  to { opacity: 0; transform: translate(-50%, -49%) scale(0.98); }
+}
+@keyframes kyn-drawer-left-in {
+  from { transform: translateX(-100%); }
+}
+@keyframes kyn-drawer-left-out {
+  to { transform: translateX(-100%); }
+}
+@keyframes kyn-sheet-in {
+  from { transform: translateX(100%); }
+}
+@keyframes kyn-sheet-out {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kyn-sheet[data-state="open"],
+  .kyn-dialog[data-state="open"],
+  .kyn-pop[data-state="open"] {
+    animation: kyn-fade-in 150ms ease;
+  }
+}

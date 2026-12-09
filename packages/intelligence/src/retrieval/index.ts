@@ -142,9 +142,42 @@ function benchmarkRange(b: BenchmarkRecord): StageResult["range"] {
   return null;
 }
 
+/** Fictional per-program assumption for a stage, if the sponsor carries one. */
+function fictionalAssumption(stage: FunnelStage, sponsor: SponsorContext): RateResolution | null {
+  const fb = sponsor.fallbackAssumptions;
+  const fbValue =
+    stage === "exposure_to_click"
+      ? fb?.ctr
+      : stage === "approval_rate"
+        ? fb?.approvalRate
+        : stage === "trial_to_paid" || stage === "install_to_qualified" || stage === "lead_to_sale"
+          ? fb?.secondaryCvr
+          : fb?.cvr;
+  if (fbValue == null) return null;
+  return {
+    rate: fbValue,
+    evidence: "user_assumption",
+    source: { kind: "assumption", label: fb?.label ?? "Workspace assumption" },
+    bayes: null,
+    range: null,
+    assumptions: [`${STAGE_LABELS[stage] ?? stage} of ${(fbValue * 100).toFixed(2)}% is ${fb?.label ?? "a workspace assumption"}.`],
+    limitations: [],
+    benchmarkIds: [],
+  };
+}
+
 /** External (non-creator) tiers 3–7. */
 function resolveExternal(input: ResolveInput): RateResolution {
   const { stage, sponsor, benchmarks } = input;
+  // A fictional sponsor's program carries its own complete set of fictional assumptions. Real
+  // third-party benchmarks are never blended into a fictional sponsor (that would attach real
+  // evidence labels to invented terms), so its assumption takes precedence over benchmark tiers and
+  // its forecasts stay reproducible as the benchmark registry evolves. Creator campaign results
+  // still update it as the Beta-Binomial prior (tiers 1–2 in resolveRate).
+  if (sponsor.isFictional || sponsor.program?.isFictional) {
+    const fictional = fictionalAssumption(stage, sponsor);
+    if (fictional) return fictional;
+  }
   const stageBms = benchmarks.filter((b) => b.funnelStage === stage && b.rate != null);
   const brand = sponsor.brandName.toLowerCase();
   const isMerchant = (b: BenchmarkRecord) => b.merchant != null && (b.merchant.toLowerCase() === brand || b.merchant.toLowerCase() === sponsor.id);
@@ -190,27 +223,8 @@ function resolveExternal(input: ResolveInput): RateResolution {
     }
   }
 
-  const fb = sponsor.fallbackAssumptions;
-  const fbValue =
-    stage === "exposure_to_click"
-      ? fb?.ctr
-      : stage === "approval_rate"
-        ? fb?.approvalRate
-        : stage === "trial_to_paid" || stage === "install_to_qualified" || stage === "lead_to_sale"
-          ? fb?.secondaryCvr
-          : fb?.cvr;
-  if (fbValue != null) {
-    return {
-      rate: fbValue,
-      evidence: "user_assumption",
-      source: { kind: "assumption", label: fb?.label ?? "Workspace assumption" },
-      bayes: null,
-      range: null,
-      assumptions: [`${STAGE_LABELS[stage] ?? stage} of ${(fbValue * 100).toFixed(2)}% is ${fb?.label ?? "a workspace assumption"}.`],
-      limitations: [],
-      benchmarkIds: [],
-    };
-  }
+  const fallback = fictionalAssumption(stage, sponsor);
+  if (fallback) return fallback;
 
   if (input.defaultAssumption) {
     return {

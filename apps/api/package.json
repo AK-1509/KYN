@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./app": "./src/app.ts",
+    "./sqljs": "./src/sqljs.ts",
+    "./demo": "./src/demo/seed.ts",
+    "./context": "./src/context.ts"
+  },
   "scripts": {
     "dev": "wrangler dev --local --port 8787",
     "build": "wrangler deploy --dry-run --outdir dist",

@@ -230,6 +230,20 @@ describe("Bayesian personalisation from campaign outcomes", () => {
     const audio = forecast({ creator: creator(), sponsor: sponsor({ id: "s3", vertical: "audio" }), benchmarks, outcomes: [outcome({})], now: NOW });
     expect(audio.stages.find((s) => s.key === "conversions")!.evidence).toBe("unavailable");
   });
+  it("fictional programs use their own fictional assumptions ahead of real benchmarks, still updated by creator outcomes", () => {
+    const s = sponsor({
+      isFictional: true,
+      program: { ...sponsor().program!, isFictional: true },
+      fallbackAssumptions: { ctr: 0.02, cvr: 0.06, approvalRate: 0.9, label: "Fictional demo assumption" },
+    });
+    const f = forecast({ creator: creator(), sponsor: s, benchmarks, now: NOW });
+    const conv = f.stages.find((x) => x.key === "conversions")!;
+    expect(conv.rate).toBe(0.06);
+    expect(conv.source.label).toBe("Fictional demo assumption");
+    expect(f.benchmarkIds).not.toContain("b1");
+    const upd = forecast({ creator: creator(), sponsor: s, benchmarks, outcomes: [outcome({})], now: NOW });
+    expect(upd.stages.find((x) => x.key === "conversions")!.rate).toBeCloseTo((200 * 0.06 + 50) / (200 + 1000), 12);
+  });
   it("leave-one-out backtest reports prior vs posterior error", () => {
     const r = leaveOneOutBacktest([{ id: "a", k: 20, n: 1000 }, { id: "b", k: 25, n: 1000 }, { id: "c", k: 22, n: 1000 }], 0.05, 200)!;
     expect(r.maePosterior).toBeLessThan(r.maePrior);

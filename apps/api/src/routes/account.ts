@@ -72,10 +72,11 @@ accountRoutes.get("/overview", async (c) => {
   ]);
   const snaps = hl.length ? await db.select().from(schema.forecastSnapshots).where(inArray(schema.forecastSnapshots.id, hl.map((h) => h.latestForecastId).filter((x): x is string => !!x))).all() : [];
   const sponsorIds = [...new Set([...hl.map((h) => h.sponsorId), ...opps.map((o) => o.sponsorId), ...camps.map((x) => x.sponsorId)])];
-  const sponsors = sponsorIds.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName }).from(schema.sponsors).where(inArray(schema.sponsors.id, sponsorIds)).all() : [];
+  const sponsors = sponsorIds.length ? await db.select({ id: schema.sponsors.id, brandName: schema.sponsors.brandName, isFictional: schema.sponsors.isFictional }).from(schema.sponsors).where(inArray(schema.sponsors.id, sponsorIds)).all() : [];
   const name = (id: string) => sponsors.find((s) => s.id === id)?.brandName ?? "";
+  const fictional = (id: string) => !!sponsors.find((s) => s.id === id)?.isFictional;
   const top = snaps
-    .map((s) => ({ sponsorId: s.sponsorId, brandName: name(s.sponsorId), forecast: s.result as unknown as Forecast }))
+    .map((s) => ({ sponsorId: s.sponsorId, brandName: name(s.sponsorId), isFictional: fictional(s.sponsorId), forecast: s.result as unknown as Forecast }))
     .filter((x) => x.forecast.status !== "needs_more_data" && x.forecast.family === "sales")
     .sort((a, b) => (b.forecast.expectedApproved ?? 0) - (a.forecast.expectedApproved ?? 0))
     .slice(0, 5);
@@ -85,7 +86,7 @@ accountRoutes.get("/overview", async (c) => {
   const actions: Array<{ kind: string; label: string; href: string }> = [];
   if (!snaps.length) actions.push({ kind: "discover", label: "Save sponsors from Discover to build your hitlist", href: "/app/discover" });
   if (snaps.some((s) => s.status === "needs_more_data")) actions.push({ kind: "data", label: "Some saved sponsors need more data. Add assumptions or campaign results.", href: "/app/hitlist" });
-  if (creator.scenarioCtr == null) actions.push({ kind: "ctr", label: "Set a scenario click-through rate so KYN can rank sponsors", href: "/app/hitlist" });
+  if (creator.scenarioCtr == null && !camps.some((x) => x.status === "completed")) actions.push({ kind: "ctr", label: "Set a scenario click-through rate so KYN can rank sponsors", href: "/app/settings" });
   const overdue = tasks.filter((t) => t.t.dueDate < today);
   if (overdue.length) actions.push({ kind: "followup", label: `${overdue.length} follow-up${overdue.length > 1 ? "s are" : " is"} overdue`, href: "/app/outreach" });
   const unrecorded = camps.filter((x) => x.status === "active" && !recentObs.some((o) => o.campaignId === x.id));
@@ -96,10 +97,10 @@ accountRoutes.get("/overview", async (c) => {
     creator,
     topSponsors: top,
     hitlist: { saved: hl.length, withForecast: snaps.filter((s) => s.status !== "needs_more_data").length, needsMoreData: snaps.filter((s) => s.status === "needs_more_data").length, scenario: snaps.filter((s) => s.status === "scenario").length },
-    activeOutreach: active.map((o) => ({ id: o.id, brandName: name(o.sponsorId), stage: o.stage, updatedAt: o.updatedAt })),
+    activeOutreach: active.map((o) => ({ id: o.id, brandName: name(o.sponsorId), isFictional: fictional(o.sponsorId), stage: o.stage, updatedAt: o.updatedAt })),
     followUps: tasks.map((t) => ({ ...t.t, brandName: t.s, overdue: t.t.dueDate < today })),
-    secured: secured.map((o) => ({ id: o.id, brandName: name(o.sponsorId), stage: o.stage, agreedGuaranteedFeeMinor: o.agreedGuaranteedFeeMinor })),
-    recentCampaigns: camps.filter((x) => x.status !== "active" || recentObs.some((o) => o.campaignId === x.id)).slice(0, 5).map((x) => ({ id: x.id, name: x.name, brandName: name(x.sponsorId), status: x.status })),
+    secured: secured.map((o) => ({ id: o.id, brandName: name(o.sponsorId), isFictional: fictional(o.sponsorId), stage: o.stage, agreedGuaranteedFeeMinor: o.agreedGuaranteedFeeMinor })),
+    recentCampaigns: camps.filter((x) => x.status !== "active" || recentObs.some((o) => o.campaignId === x.id)).slice(0, 5).map((x) => ({ id: x.id, name: x.name, brandName: name(x.sponsorId), isFictional: fictional(x.sponsorId), status: x.status })),
     nextActions: actions,
     pipelineCount: opps.filter((o) => o.stage !== "declined_closed").length,
     today,

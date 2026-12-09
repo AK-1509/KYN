@@ -210,3 +210,14 @@ describe("forecast immutability", () => {
     expect(() => sqlite.run("UPDATE forecast_snapshots SET result = '{}' WHERE id = ?", [saved.data.id])).toThrow(/immutable/);
   });
 });
+
+describe("static asset headers", () => {
+  it("ships the same CSP for static assets as the API", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    const { CSP } = await import("../src/middleware/security");
+    const headers = readFileSync(resolve(import.meta.dirname, "../../web/public/_headers"), "utf8");
+    expect(headers).toContain(`Content-Security-Policy: ${CSP}`);
+    expect(headers).toContain("X-Frame-Options: DENY");
+  });
+});
