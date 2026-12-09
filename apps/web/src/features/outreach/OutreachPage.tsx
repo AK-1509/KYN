@@ -19,7 +19,8 @@ export default function OutreachPage() {
   const tasks = useOutreachTasks();
   const fictional = useFictionalSponsorIds();
   const move = useMoveStage(creator?.id);
-  const [view, setView] = useState("board");
+  // The board needs width; phones start on the list (either can be chosen).
+  const [view, setView] = useState(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "list" : "board"));
   const [newOpen, setNewOpen] = useState(false);
   const [filter, setFilter] = useState("");
 

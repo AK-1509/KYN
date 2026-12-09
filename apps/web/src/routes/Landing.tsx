@@ -57,8 +57,10 @@ function ProductVisual() {
     { b: "Sponsor C", s: "112", w: 61 },
   ];
   return (
-    <div ref={ref} className="relative mx-auto h-[440px] w-full max-w-[640px] [perspective:1400px] sm:h-[500px]" role="img" aria-label="Illustration: audience intelligence feeds sponsor discovery, which feeds projected conversions and commercial outcomes. Figures are illustrative.">
-      <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX: rotate, rotateZ: -32 }}>
+    <div ref={ref} className="relative mx-auto h-[360px] w-full max-w-[640px] sm:h-[470px] md:h-[500px]" role="img" aria-label="Illustration: audience intelligence feeds sponsor discovery, which feeds projected conversions and commercial outcomes. Figures are illustrative.">
+      {/* A fixed design canvas, scaled as a whole on small screens so the planes keep their proportions. */}
+      <div className="absolute top-[46%] left-1/2 h-[480px] w-[600px] -translate-x-1/2 -translate-y-1/2 scale-[0.62] [perspective:1400px] min-[420px]:scale-[0.7] sm:scale-[0.92] md:scale-100">
+        <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX: rotate, rotateZ: -32 }}>
         {/* base grid */}
         <div className="absolute inset-[-8%] rounded-[28px] bg-[linear-gradient(#dfe3f1_1px,transparent_1px),linear-gradient(90deg,#dfe3f1_1px,transparent_1px)] bg-[size:28px_28px] opacity-60 [mask-image:radial-gradient(closest-side,black,transparent)]" />
         <Plane depth={0} delay={0.05} label="Audience" className="top-[2%] left-[4%] w-[46%]">
@@ -116,7 +118,8 @@ function ProductVisual() {
             <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-medium text-primary">Scenario</span>
           </div>
         </Plane>
-      </motion.div>
+        </motion.div>
+      </div>
       <p className="absolute right-0 bottom-0 left-0 text-center text-micro text-ink-3">Illustrative figures from the fictional demo workspace.</p>
     </div>
   );
@@ -159,7 +162,7 @@ export default function Landing() {
   const reduce = useReducedMotion();
 
   return (
-    <div className="min-h-dvh bg-canvas">
+    <div className="min-h-dvh overflow-x-clip bg-canvas">
       <header className="sticky top-0 z-30 border-b border-transparent bg-canvas/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
           <Link to="/" aria-label="KYN home">

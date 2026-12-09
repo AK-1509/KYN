@@ -78,6 +78,11 @@
 }
 
 @layer base {
+  /* Scroll containers contain their absolutely positioned children (e.g. sr-only labels in
+     wide tables), so those can't widen the page. :where() keeps specificity at zero. */
+  :where(.overflow-x-auto, .overflow-auto, .overflow-x-scroll) {
+    position: relative;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;

@@ -74,13 +74,13 @@ export default function Methodology() {
 
           <H2 id="evidence">Evidence labels</H2>
           <p>Each step uses the strongest evidence available, in this order: your results with the same merchant, your results with comparable products, merchant data, comparable benchmarks, broad proxies, your assumptions.</p>
-          <dl className="mt-5 flex flex-col gap-4">
+          <dl className="mt-5 grid gap-x-5 gap-y-2 sm:grid-cols-[max-content_1fr] sm:gap-y-4">
             {EVIDENCE_LABELS.map((e) => (
-              <div key={e} className="grid gap-2 sm:grid-cols-[190px_1fr]">
+              <div key={e} className="contents">
                 <dt>
                   <EvidenceBadge evidence={e} />
                 </dt>
-                <dd className="text-small">{EVIDENCE_DETAIL[e]}</dd>
+                <dd className="mb-3 text-small sm:mb-0">{EVIDENCE_DETAIL[e]}</dd>
               </div>
             ))}
           </dl>

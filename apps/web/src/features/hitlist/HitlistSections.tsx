@@ -125,7 +125,7 @@ export function FamilySection({ title, description, items, h }: { title: string;
       </div>
 
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[1240px] border-separate border-spacing-0 text-small">
+        <table className="w-full min-w-[960px] 2xl:min-w-[1240px] border-separate border-spacing-0 text-small">
           <thead>
             <tr>
               <th scope="col" className={cn(TH, "w-11 pl-4")}>
@@ -137,7 +137,7 @@ export function FamilySection({ title, description, items, h }: { title: string;
               <th scope="col" className={cn(TH, "min-w-[220px] pl-2")}>
                 Sponsor
               </th>
-              <th scope="col" className={cn(TH, "w-[140px]")}>
+              <th scope="col" className={cn(TH, "hidden w-[140px] 2xl:table-cell")}>
                 Program
               </th>
               <th scope="col" className={cn(TH, "w-[110px] text-right")}>
@@ -149,7 +149,7 @@ export function FamilySection({ title, description, items, h }: { title: string;
               <th scope="col" className={cn(TH, "w-[120px] text-right")}>
                 <Term help="The lower scenario. Where a funnel step has no supported range, it's a hypothetical −50%, not a calibrated interval.">Conservative</Term>
               </th>
-              <th scope="col" className={cn(TH, "w-[90px] text-right")}>
+              <th scope="col" className={cn(TH, "hidden w-[90px] text-right 2xl:table-cell")}>
                 <Term help="Expected net earnings per 1,000 video views.">EPM</Term>
               </th>
               <th scope="col" className={cn(TH, "w-[160px] pl-4")}>
@@ -161,7 +161,7 @@ export function FamilySection({ title, description, items, h }: { title: string;
               <th scope="col" className={cn(TH, "w-[140px]")}>
                 Outreach
               </th>
-              <th scope="col" className={cn(TH, "w-[90px]")}>
+              <th scope="col" className={cn(TH, "hidden w-[90px] 2xl:table-cell")}>
                 Forecasted
               </th>
               <th scope="col" className={cn(TH, "w-12")}>
@@ -189,7 +189,7 @@ export function FamilySection({ title, description, items, h }: { title: string;
                     <td className={cn(TD, "max-w-0 pl-2")}>
                       <BrandButton item={it} h={h} sub={conversionEventLabel(it.forecast.conversionEvent)} />
                     </td>
-                    <td className={TD}>
+                    <td className={cn(TD, "hidden 2xl:table-cell")}>
                       <ProgramStatusBadge status={it.programStatus} />
                     </td>
                     <td className={cn(TD, "tnum text-right font-semibold text-ink")}>
@@ -201,7 +201,7 @@ export function FamilySection({ title, description, items, h }: { title: string;
                     <td className={cn(TD, "tnum text-right")}>
                       <Conservative item={it} />
                     </td>
-                    <td className={cn(TD, "tnum text-right")}>{epm(it)}</td>
+                    <td className={cn(TD, "tnum hidden text-right 2xl:table-cell")}>{epm(it)}</td>
                     <td className={cn(TD, "pl-4")}>
                       <EvidenceBadge evidence={it.forecast.weakestEvidence} short />
                     </td>
@@ -211,7 +211,7 @@ export function FamilySection({ title, description, items, h }: { title: string;
                     <td className={TD}>
                       <OutreachCell item={it} />
                     </td>
-                    <td className={cn(TD, "tnum text-micro text-ink-2")}>{dateShort(it.forecastCreatedAt)}</td>
+                    <td className={cn(TD, "tnum hidden text-micro text-ink-2 2xl:table-cell")}>{dateShort(it.forecastCreatedAt)}</td>
                     <td className={cn(TD, "pr-3 text-right")}>
                       <ActionsMenu item={it} h={h} />
                     </td>

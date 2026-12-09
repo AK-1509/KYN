@@ -18,3 +18,4 @@ __pycache__/
 *.csv.gz
 *.zip
 .DS_Store
+visual-qa/

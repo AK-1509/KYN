@@ -146,7 +146,7 @@ export function SponsorTable({ groups, sort, dir, onSort, selected, onToggle, ca
                 <th scope="rowgroup" colSpan={colCount} className="border-b border-line-soft bg-surface px-4 pt-5 pb-2 text-left">
                   <span className="text-small font-semibold text-ink">{g.title}</span>
                   <span className="tnum ml-2 text-micro font-normal text-ink-2">
-                    {g.rows.length} · {g.description}
+                    {g.total ?? g.rows.length} · {g.description}
                   </span>
                 </th>
               </tr>
@@ -210,7 +210,7 @@ export function SponsorCards({ groups, selected, onToggle, canSelectMore, onAdd,
         <section key={g.key} aria-label={g.title ?? "Sponsors"}>
           {g.title ? (
             <h3 className="mb-2 px-1 text-small font-semibold text-ink">
-              {g.title} <span className="tnum font-normal text-ink-2">· {g.rows.length}</span>
+              {g.title} <span className="tnum font-normal text-ink-2">· {g.total ?? g.rows.length}</span>
             </h3>
           ) : null}
           <ul className="flex flex-col gap-2">

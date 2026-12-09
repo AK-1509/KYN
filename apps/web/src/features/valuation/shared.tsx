@@ -87,7 +87,7 @@ export function NumberInput({
         inputMode="decimal"
         value={text}
         aria-invalid={invalid || undefined}
-        className={cn("tnum text-right", prefix ? "pl-6" : "", suffix ? "pr-7" : "")}
+        className={cn("tnum text-right", prefix ? "pl-6" : "", suffix ? (suffix.length > 2 ? "pr-12" : suffix.length > 1 ? "pr-9" : "pr-7") : "")}
         onFocus={(e) => {
           setFocused(true);
           rest.onFocus?.(e);

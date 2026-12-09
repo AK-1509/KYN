@@ -116,8 +116,8 @@ export default function Overview() {
                   <thead>
                     <tr className="border-y border-line-soft bg-[#fafbfd] text-left text-micro text-ink-2">
                       <th className="py-2 pl-5 font-medium">Sponsor</th>
-                      <th className="py-2 text-right font-medium">Expected sales</th>
-                      <th className="py-2 text-right font-medium">Expected earnings</th>
+                      <th className="py-2 pl-4 text-right font-medium whitespace-nowrap">Expected sales</th>
+                      <th className="py-2 pl-6 text-right font-medium whitespace-nowrap">Expected earnings</th>
                       <th className="py-2 pl-6 font-medium">Weakest evidence</th>
                       <th className="py-2 pr-5 font-medium">Status</th>
                     </tr>
@@ -132,10 +132,10 @@ export default function Overview() {
                             {s.isFictional ? <FictionalBadge /> : null}
                           </Link>
                         </td>
-                        <td className="tnum text-right font-semibold">
+                        <td className="tnum pl-4 text-right font-semibold">
                           <ExpectedValue forecast={s.forecast} />
                         </td>
-                        <td className="tnum text-right">
+                        <td className="tnum pl-6 text-right">
                           <ExpectedValue forecast={s.forecast} field="earnings" />
                         </td>
                         <td className="pl-6">

@@ -31,11 +31,14 @@ export function earningsUnavailableReason(f: Forecast): string {
 
 export function KpiRow({ forecast: f }: { forecast: Forecast }) {
   const cur = f.currency;
+  // Break-even of zero: there are no costs, or the guaranteed fee already covers them.
+  const nothingToRecover = f.breakEvenConversions === 0;
+  const recoverNote = f.campaignCostsMinor > 0 ? "The fee already covers your costs" : "No costs to recover";
   const m = (v: number) => money(v, cur);
   const mc = (v: number) => money(v, cur, { cents: true });
   const netUnavailable = f.earningsStatus === "unavailable" || f.netEarningsMinor == null;
   return (
-    <Card className="grid grid-cols-2 gap-px overflow-hidden bg-line-soft md:grid-cols-3 xl:grid-cols-6">
+    <Card className="grid grid-cols-2 gap-px overflow-hidden bg-line-soft md:grid-cols-3 min-[1760px]:grid-cols-6">
       <KpiCell label="Expected conversions" help={`Expected ${f.payableEventLabel} within ${f.inputs.windowDays} days, after every funnel step.`} sub={f.payableEventLabel}>
         {f.expectedApproved == null ? <span className="text-ink-3">Unavailable</span> : <Tween value={f.expectedApproved} format={countFmt} />}
       </KpiCell>
@@ -52,11 +55,15 @@ export function KpiRow({ forecast: f }: { forecast: Forecast }) {
       <KpiCell label="EPM" help="Net earnings per 1,000 content hits." sub="per 1,000 hits">
         {f.epmMinor == null ? <span className="text-ink-3">—</span> : <Tween key={cur} value={f.epmMinor} format={mc} />}
       </KpiCell>
-      <KpiCell label="Break-even" help="Approved conversions needed for performance pay plus the fee to cover your costs." sub={f.breakEvenConversions == null ? "Needs a payout per conversion" : f.payableEventLabel}>
-        {f.breakEvenConversions == null ? <span className="text-ink-3">—</span> : <Tween value={f.breakEvenConversions} format={(v) => num(Math.round(v))} />}
+      <KpiCell
+        label="Break-even"
+        help="Approved conversions needed for performance pay plus the fee to cover your costs."
+        sub={f.breakEvenConversions == null ? "Needs a payout per conversion" : nothingToRecover ? recoverNote : f.payableEventLabel}
+      >
+        {f.breakEvenConversions == null ? <span className="text-ink-3">—</span> : nothingToRecover ? <span className="text-ink-2">Any result</span> : <Tween value={f.breakEvenConversions} format={(v) => num(Math.round(v))} />}
       </KpiCell>
-      <KpiCell label="Required rates" help="CTR needed to break even at the current conversion rate, and conversion rate needed at the current CTR." sub="CTR · conversion rate">
-        {f.requiredCtr == null && f.requiredCvr == null ? (
+      <KpiCell label="Required rates" help="CTR needed to break even at the current conversion rate, and conversion rate needed at the current CTR." sub={nothingToRecover ? "Add costs to see the rates you need" : "CTR · conversion rate"}>
+        {nothingToRecover || (f.requiredCtr == null && f.requiredCvr == null) ? (
           <span className="text-ink-3">—</span>
         ) : (
           <span className="tnum text-[20px]">

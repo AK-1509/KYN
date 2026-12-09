@@ -26,6 +26,8 @@ export interface ResultGroup {
   title: string | null;
   description?: string;
   rows: SponsorSummary[];
+  /** Rows in the full group when `rows` is a page of it. */
+  total?: number;
 }
 
 /** Compare with nulls always last, whatever the direction. */

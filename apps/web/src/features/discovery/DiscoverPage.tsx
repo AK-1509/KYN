@@ -126,7 +126,27 @@ export default function DiscoverPage() {
     const all = q.data?.sponsors ?? [];
     return family ? all.filter((s) => s.forecast?.family === family) : all;
   }, [q.data, family]);
-  const groups = useMemo(() => sortSponsors(rows, sort, dir), [rows, sort, dir]);
+  const allGroups = useMemo(() => sortSponsors(rows, sort, dir), [rows, sort, dir]);
+  // Show results a page at a time (the full catalog is long on a phone); a new query starts over.
+  const PAGE = 40;
+  const [limit, setLimit] = useState(PAGE);
+  const resetKey = `${qs(apiParams)}|${family}|${sort}|${dir}`;
+  const [seenKey, setSeenKey] = useState(resetKey);
+  if (seenKey !== resetKey) {
+    setSeenKey(resetKey);
+    setLimit(PAGE);
+  }
+  const groups = useMemo(() => {
+    let left = limit;
+    return allGroups
+      .map((g) => {
+        const rowsShown = g.rows.slice(0, Math.max(0, left));
+        left -= rowsShown.length;
+        return { ...g, rows: rowsShown, total: g.rows.length };
+      })
+      .filter((g) => g.rows.length > 0);
+  }, [allGroups, limit]);
+  const hiddenCount = Math.max(0, rows.length - limit);
 
   const activeCount = FILTER_KEYS.filter((k) => !!get(k)).length;
   const clearAll = () => {
@@ -346,6 +366,16 @@ export default function DiscoverPage() {
             <div className="p-3 md:hidden">
               <SponsorCards {...resultsProps} />
             </div>
+            {hiddenCount > 0 ? (
+              <div className="flex flex-col items-center gap-1 border-t border-line-soft px-4 py-4">
+                <Button variant="secondary" onClick={() => setLimit((l) => l + PAGE)}>
+                  Show {Math.min(PAGE, hiddenCount)} more
+                </Button>
+                <span className="text-micro text-ink-2">
+                  Showing {limit} of {rows.length}
+                </span>
+              </div>
+            ) : null}
           </div>
         )}
       </Card>
