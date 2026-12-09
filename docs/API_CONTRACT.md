@@ -33,7 +33,7 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | `POST /content/:creatorId/reclassify` | Re-run classification over the creator's corpus |
 | `POST /content/correct` | Store a user correction to a classification |
 | `GET /audience/:creatorId` | Audience distributions and the classified content mix |
-| `POST /audience/import` | Import audience distributions |
+| `POST /audience/import` | Import audience distributions (`kind: "audience"`) or up to 1,000 videos (`kind: "videos"`, optional `replace`). A video import is atomic: the import record, the replacement, the videos, their classifications and the profile's median are written together or not at all |
 | `GET /audience/csv-aliases` | Column aliases the CSV importer accepts |
 
 ## Sponsors and discovery
