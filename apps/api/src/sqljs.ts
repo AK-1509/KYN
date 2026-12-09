@@ -31,7 +31,16 @@ export function drizzleSqlJs(sqlite: Database, opts: { onQuery?: (maxParams: num
     },
     async (queries) => {
       opts.onQuery?.(Math.max(0, ...queries.map((q) => q.params.length)));
-      return queries.map((q) => run(q.sql, q.params, q.method));
+      // A D1 batch is one transaction: all statements apply or none do. Match that here.
+      sqlite.run("BEGIN");
+      try {
+        const results = queries.map((q) => run(q.sql, q.params, q.method));
+        sqlite.run("COMMIT");
+        return results;
+      } catch (e) {
+        sqlite.run("ROLLBACK");
+        throw e;
+      }
     },
     { schema },
   ) as unknown as DB;

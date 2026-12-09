@@ -1,4 +1,4 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql, type SQL } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
 import {
@@ -13,12 +13,12 @@ import {
 } from "@kyn/shared";
 import { classifyChannel, TOPIC_TO_NICHE } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema, inIds, runBatch, type BatchItem } from "../db";
+import { schema, inIds, runBatch, runRawBatch, type BatchItem } from "../db";
+import { CLASSIFIER_VERSION, contentInserts } from "../services/content";
 import { badRequest, body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { getOwnedCreator, loadBenchmarks, loadLatestAudience } from "../services/workspace";
 
-export const CLASSIFIER_VERSION = "kyn-lexicon-tfidf-1.0";
 export const creatorRoutes = new Hono<AppEnv>();
 
 const MAX_CREATORS = 5;
@@ -57,7 +57,7 @@ creatorRoutes.post("/creators", async (c) => {
   if (Object.keys(b.geography).length || Object.keys(b.ageDistribution).length || Object.keys(b.genderDistribution).length) {
     await db.insert(schema.audienceSnapshots).values({ id: newId("as_"), userId, creatorId: id, source: "manual", geography: b.geography, ageDistribution: b.ageDistribution, genderDistribution: b.genderDistribution });
   }
-  if (b.videos?.length) await insertVideos(c, id, b.videos, "manual", null);
+  if (b.videos?.length) await runRawBatch(db, videoInserts(c, id, b.videos, "manual", null));
   const creator = await db.select().from(schema.creatorProfiles).where(eq(schema.creatorProfiles.id, id)).get();
   return c.json({ creator }, 201);
 });
@@ -86,53 +86,10 @@ creatorRoutes.patch("/creators/:id", async (c) => {
   return c.json({ creator: updated });
 });
 
-async function insertVideos(c: Context<AppEnv>, creatorId: string, videos: z.infer<typeof videoInputSchema>[], source: string, batchId: string | null) {
-  const db = c.var.db;
-  const userId = c.var.user!.id;
+/** Classifies the videos as one channel and returns the statements that store them. */
+function videoInserts(c: Context<AppEnv>, creatorId: string, videos: z.infer<typeof videoInputSchema>[], source: string, batchId: string | null): SQL[] {
   const profile = classifyChannel(videos.map((v) => ({ title: v.title, description: v.description, transcript: v.transcript, durationSeconds: v.durationSeconds })));
-  const writes: BatchItem[] = [];
-  for (let i = 0; i < videos.length; i++) {
-    const v = videos[i]!;
-    const cid = newId("ct_");
-    writes.push(db.insert(schema.contentRecords).values({
-      id: cid,
-      userId,
-      creatorId,
-      externalId: v.externalId ?? null,
-      title: v.title,
-      description: v.description ?? "",
-      transcript: v.transcript ?? null,
-      views: v.views ?? null,
-      likes: v.likes ?? null,
-      comments: v.comments ?? null,
-      publishedAt: v.publishedAt ?? null,
-      durationSeconds: v.durationSeconds ?? null,
-      thumbnailUrl: v.thumbnailUrl ?? null,
-      isSponsored: v.isSponsored ?? false,
-      source,
-      importBatchId: batchId,
-    }));
-    const k = profile.items[i]!;
-    writes.push(db.insert(schema.contentClassifications).values({
-      id: newId("cc_"),
-      contentId: cid,
-      userId,
-      primaryNiche: k.primaryNiche,
-      secondaryNiche: k.secondaryNiche,
-      topic: k.topic,
-      format: k.format,
-      commercialIntent: k.commercialIntent,
-      productVerticals: k.productVerticals.map((p) => ({ label: p.label, score: p.score })),
-      placements: k.placements,
-      offerTypes: k.offerTypes,
-      markets: k.markets,
-      explanation: k.explanation,
-      evidence: { topics: k.topics, format: k.formatEvidence, intent: k.intentEvidence },
-      confidenceNote: k.confidenceNote,
-      classifierVersion: CLASSIFIER_VERSION,
-    }));
-  }
-  await runBatch(db, writes);
+  return contentInserts(c.var.user!.id, creatorId, videos, profile, source, batchId);
 }
 
 /* ---------------------------- Audience ---------------------------- */
@@ -157,16 +114,20 @@ creatorRoutes.post("/audience/import", async (c) => {
   const creator = await getOwnedCreator(db, userId, b.creatorId);
   const batchId = newId("ib_");
   if (b.kind === "videos") {
-    await db.insert(schema.importBatches).values({ id: batchId, userId, creatorId: creator.id, kind: "videos", filename: b.filename ?? null, rowCount: b.rows.length + b.rejected.length, accepted: b.rows.length, rejected: b.rejected.length, errors: b.rejected.slice(0, 50) });
-    if (b.replace) await db.delete(schema.contentRecords).where(eq(schema.contentRecords.creatorId, creator.id));
-    await insertVideos(c, creator.id, b.rows, "csv_import", batchId);
+    // One atomic batch: the import record, the optional replacement, the content and the profile's median.
+    const statements: SQL[] = [
+      db.insert(schema.importBatches).values({ id: batchId, userId, creatorId: creator.id, kind: "videos", filename: b.filename ?? null, rowCount: b.rows.length + b.rejected.length, accepted: b.rows.length, rejected: b.rejected.length, errors: b.rejected.slice(0, 50) }).getSQL(),
+    ];
+    if (b.replace) statements.push(db.delete(schema.contentRecords).where(eq(schema.contentRecords.creatorId, creator.id)).getSQL());
+    statements.push(...videoInserts(c, creator.id, b.rows, "csv_import", batchId));
     // keep the profile's median in sync with imported data
     const views = b.rows.map((r) => r.views).filter((v): v is number => v != null).sort((x, y) => x - y);
     if (views.length >= 5) {
       const mid = Math.floor(views.length / 2);
       const median = views.length % 2 ? views[mid]! : Math.round((views[mid - 1]! + views[mid]!) / 2);
-      await db.update(schema.creatorProfiles).set({ medianViews: median, version: creator.version + 1, updatedAt: new Date().toISOString() }).where(eq(schema.creatorProfiles.id, creator.id));
+      statements.push(db.update(schema.creatorProfiles).set({ medianViews: median, version: creator.version + 1, updatedAt: new Date().toISOString() }).where(eq(schema.creatorProfiles.id, creator.id)).getSQL());
     }
+    await runRawBatch(db, statements);
     return c.json({ batchId, accepted: b.rows.length, rejected: b.rejected.length });
   }
   const prev = await loadLatestAudience(db, creator.id);
@@ -242,7 +203,7 @@ const videoCreateSchema = z.object({ creatorId: z.string(), videos: z.array(vide
 creatorRoutes.post("/content", async (c) => {
   const b = await body(c, videoCreateSchema);
   const creator = await getOwnedCreator(c.var.db, c.var.user!.id, b.creatorId);
-  await insertVideos(c, creator.id, b.videos, "manual", null);
+  await runRawBatch(c.var.db, videoInserts(c, creator.id, b.videos, "manual", null));
   return c.json({ ok: true }, 201);
 });
 

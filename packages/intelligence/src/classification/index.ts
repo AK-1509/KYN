@@ -77,22 +77,97 @@ export function keywords(doc: string[], idfMap: Map<string, number>, k = 6): Arr
     .slice(0, k);
 }
 
-function phraseCount(hay: string, phrase: string): number {
-  const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, "g");
+const PHRASE_RE = new Map<string, RegExp>();
+const PHRASE_RUNS = new Map<string, string[]>();
+const RUN = /[a-z0-9]+/g;
+
+type Fields = Record<"title" | "description" | "transcript", string>;
+const FIELD_TOKENS = new WeakMap<Fields, Record<keyof Fields, Set<string>>>();
+
+/** The maximal [a-z0-9] runs of each field, computed once per item. */
+function fieldTokens(fields: Fields): Record<keyof Fields, Set<string>> {
+  let t = FIELD_TOKENS.get(fields);
+  if (!t) {
+    t = { title: new Set(fields.title.match(RUN)), description: new Set(fields.description.match(RUN)), transcript: new Set(fields.transcript.match(RUN)) };
+    FIELD_TOKENS.set(fields, t);
+  }
+  return t;
+}
+
+/**
+ * Whole-word occurrences of `phrase` in `hay`. `tokens` (the [a-z0-9] runs of `hay`) is an exact
+ * pre-check: the match needs a non-[a-z0-9] character (or the edge) on both sides, so every
+ * [a-z0-9] run of the phrase must be a complete run of the text. Texts that pass are counted with
+ * the original regex, so no count changes.
+ */
+function phraseCount(hay: string, phrase: string, tokens?: Set<string>): number {
+  if (tokens) {
+    let runs = PHRASE_RUNS.get(phrase);
+    if (!runs) PHRASE_RUNS.set(phrase, (runs = phrase.match(RUN) ?? []));
+    for (const r of runs) if (!tokens.has(r)) return 0;
+  }
+  // A whole-word match needs the substring, so this test never changes a count either.
+  if (!hay.includes(phrase)) return 0;
+  let re = PHRASE_RE.get(phrase);
+  if (!re) {
+    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    re = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, "g");
+    PHRASE_RE.set(phrase, re);
+  }
+  // String#match with a global regex resets lastIndex first, so sharing the compiled regex is safe.
   return (hay.match(re) ?? []).length;
 }
 
-function scoreLexicon(fields: Record<"title" | "description" | "transcript", string>, lex: Lexicon, idfMap?: Map<string, number>): Scored[] {
+interface CompiledLexicon {
+  entries: Array<[label: string, terms: Array<[term: string, weight: number]>]>;
+  /** First [a-z0-9] run of each term → [label index, term index]. */
+  byRun: Map<string, Array<[number, number]>>;
+  /** Terms with no [a-z0-9] run: always checked. */
+  unindexed: Array<[number, number]>;
+}
+const COMPILED = new WeakMap<Lexicon, CompiledLexicon>();
+
+function compile(lex: Lexicon): CompiledLexicon {
+  let c = COMPILED.get(lex);
+  if (c) return c;
+  c = { entries: Object.entries(lex), byRun: new Map(), unindexed: [] };
+  c.entries.forEach(([, terms], li) =>
+    terms.forEach(([term], ti) => {
+      const first = term.match(RUN)?.[0];
+      if (!first) return void c!.unindexed.push([li, ti]);
+      const list = c!.byRun.get(first);
+      if (list) list.push([li, ti]);
+      else c!.byRun.set(first, [[li, ti]]);
+    }),
+  );
+  COMPILED.set(lex, c);
+  return c;
+}
+
+function scoreLexicon(fields: Fields, lex: Lexicon, idfMap?: Map<string, number>): Scored[] {
   const out: Scored[] = [];
-  for (const [label, terms] of Object.entries(lex)) {
+  const tokens = fieldTokens(fields);
+  const { entries, byRun, unindexed } = compile(lex);
+  // Only terms whose first run appears in some field can match (see phraseCount). Collect them,
+  // then score in the lexicon's own order, so sums, evidence and ties are exactly as before.
+  const cand = new Map<number, Set<number>>();
+  const mark = ([li, ti]: [number, number]) => {
+    const set = cand.get(li);
+    if (set) set.add(ti);
+    else cand.set(li, new Set([ti]));
+  };
+  unindexed.forEach(mark);
+  for (const f of ["title", "description", "transcript"] as const) for (const tok of tokens[f]) byRun.get(tok)?.forEach(mark);
+  for (const li of [...cand.keys()].sort((a, b) => a - b)) {
+    const [label, terms] = entries[li]!;
     let score = 0;
     const evidence: Evidence[] = [];
-    for (const [term, w] of terms) {
+    for (const ti of [...cand.get(li)!].sort((a, b) => a - b)) {
+      const [term, w] = terms[ti]!;
       for (const f of ["title", "description", "transcript"] as const) {
         const text = fields[f];
         if (!text) continue;
-        const c = phraseCount(text, term);
+        const c = phraseCount(text, term, tokens[f]);
         if (c === 0) continue;
         // Single-token terms are down-weighted when ubiquitous across this creator's corpus.
         const tokenIdf = !term.includes(" ") && idfMap ? Math.min(1.5, idfMap.get(term) ?? 1) : 1;

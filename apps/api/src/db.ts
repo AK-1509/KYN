@@ -52,5 +52,6 @@ export async function runRawBatch(db: DB, statements: SQL[]): Promise<void> {
     }));
     return;
   }
-  await runBatch(db, statements.map((s) => db.run(s)));
+  // One batch, unchunked, so it stays one transaction as on D1.
+  await runBatch(db, statements.map((s) => db.run(s)), Number.MAX_SAFE_INTEGER);
 }

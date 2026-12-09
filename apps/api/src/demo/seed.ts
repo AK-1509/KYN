@@ -21,7 +21,7 @@ import type { Assumptions, CompensationModel, ConversionEvent } from "@kyn/share
 import type { DB } from "../db";
 import { schema, inIds } from "../db";
 import { forecastFor, forecastMany, saveSnapshot } from "../services/forecasts";
-import { CLASSIFIER_VERSION } from "../routes/creators";
+import { CLASSIFIER_VERSION } from "../services/content";
 
 export const DEMO_USER_ID = "demo-user";
 export const DEMO_CREATOR_ID = "demo-creator-ak";
