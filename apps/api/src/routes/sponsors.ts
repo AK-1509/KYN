@@ -156,11 +156,22 @@ sponsorRoutes.post("/discovery/recommend", async (c) => {
   for (const row of classified) for (const v of (row.v as Array<{ label: string }>) ?? []) affinity.add(v.label);
   const all = await listSponsors(c, { creatorId, limit: 300 });
   const relevant = all.filter((s) => (s.productVerticals as string[]).some((v) => affinity.has(v)) && s.forecast && s.forecast.status !== "needs_more_data" && s.programStatus !== "unavailable");
-  relevant.sort((a, b) => (b.forecast?.expectedApproved ?? 0) - (a.forecast?.expectedApproved ?? 0) || (b.forecast?.netEarningsMinor ?? -1) - (a.forecast?.netEarningsMinor ?? -1));
+  // Conversion families are never ranked against each other: group by family, then rank within it.
+  const familyOrder = ["sales", "subscriptions", "leads", "installs"];
+  const fam = (s: (typeof relevant)[number]) => {
+    const i = familyOrder.indexOf(s.forecast?.family ?? "");
+    return i === -1 ? familyOrder.length : i;
+  };
+  relevant.sort(
+    (a, b) =>
+      fam(a) - fam(b) ||
+      (b.forecast?.expectedApproved ?? 0) - (a.forecast?.expectedApproved ?? 0) ||
+      (b.forecast?.netEarningsMinor ?? -1) - (a.forecast?.netEarningsMinor ?? -1),
+  );
   return c.json({
     sponsors: relevant.slice(0, limit),
     basis: { niches, verticals: [...affinity] },
-    note: "Relevance comes from your niches and content. Ordering uses each sponsor's forecast, and within a conversion type it follows expected approved conversions.",
+    note: "Relevance comes from your niches and content. Sponsors are grouped by conversion type (sales, subscriptions, leads, installs) and ranked only within their group, by expected approved conversions.",
   });
 });
 

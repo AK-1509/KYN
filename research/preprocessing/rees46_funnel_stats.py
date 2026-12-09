@@ -200,12 +200,15 @@ def ratio(k: int, n: int) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--store", choices=sorted(STORE_DIRS), required=True)
-    ap.add_argument("--memory-limit", default="8GB")
+    ap.add_argument("--memory-limit", default="4GB")
+    ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
     t0 = time.time()
     con = duckdb.connect()
     con.execute("SET enable_progress_bar=false")
     con.execute(f"SET memory_limit='{args.memory_limit}'")
+    con.execute(f"SET threads={args.threads}")
+    con.execute("SET preserve_insertion_order=false")
     con.execute(f"SET temp_directory='{CACHE / 'duckdb_tmp'}'")
     files = sorted((RAW / STORE_DIRS[args.store]).glob("*.csv.gz"))
     if not files:
@@ -214,8 +217,16 @@ def main() -> None:
     for f in files:
         pq = to_parquet(con, f, args.store)
         pqs.append(pq)
+        month = f.name.replace(".csv.gz", "")
+        # per-month counts are cached so an interrupted run (e.g. OOM) resumes where it stopped
+        mc_cache = CACHE / f"{args.store}_{month}.counts.json"
+        if mc_cache.exists() and mc_cache.stat().st_mtime >= pq.stat().st_mtime:
+            print(f"cached {f.name}", flush=True)
+            months[month] = json.loads(mc_cache.read_text())
+            continue
         print(f"aggregating {f.name}", flush=True)
-        months[f.name.replace(".csv.gz", "")] = month_counts(con, pq)
+        months[month] = month_counts(con, pq)
+        mc_cache.write_text(json.dumps(months[month], default=str))
 
     pooled: dict = {"groups": {}, "price_bands": {}}
     for g, (vertical, pred) in GROUPS.items():

@@ -1,0 +1,2110 @@
+{
+  "dataset": "REES46 multicategory",
+  "source_url": "https://data.rees46.com/ (mirror of Kaggle datasets by mkechinov)",
+  "license": "Data files (c) Original Authors; free use with attribution (commercial use not addressed)",
+  "generated_at": "2026-12-09T01:51:55Z",
+  "script": "research/preprocessing/rees46_funnel_stats.py",
+  "months": {
+    "2019-Dec": {
+      "groups": {
+        "all_store": {
+          "sp_viewed": 43010089,
+          "sp_viewed_purchased": 1079776,
+          "sp_carted": 2302148,
+          "sp_carted_purchased": 1068003,
+          "sp_purchased": 1082305,
+          "sp_purchased_without_view": 2529,
+          "sess_viewed": 15577871,
+          "sess_viewed_purchased": 968209,
+          "up7_viewed": 27258373,
+          "up7_viewed_purchased": 621531,
+          "up7_carted": 1316909,
+          "up7_carted_purchased": 631855
+        },
+        "audio": {
+          "sp_viewed": 1212024,
+          "sp_viewed_purchased": 23708,
+          "sp_carted": 49228,
+          "sp_carted_purchased": 23422,
+          "sp_purchased": 23746,
+          "sp_purchased_without_view": 38,
+          "sess_viewed": 578250,
+          "sess_viewed_purchased": 22712,
+          "up7_viewed": 766724,
+          "up7_viewed_purchased": 14240,
+          "up7_carted": 29525,
+          "up7_carted_purchased": 14441
+        },
+        "computing_accessories": {
+          "sp_viewed": 84937,
+          "sp_viewed_purchased": 794,
+          "sp_carted": 2547,
+          "sp_carted_purchased": 785,
+          "sp_purchased": 795,
+          "sp_purchased_without_view": 1,
+          "sess_viewed": 51255,
+          "sess_viewed_purchased": 770,
+          "up7_viewed": 55835,
+          "up7_viewed_purchased": 496,
+          "up7_carted": 1503,
+          "up7_carted_purchased": 507
+        },
+        "cameras_creator_gear": {
+          "sp_viewed": 556233,
+          "sp_viewed_purchased": 9476,
+          "sp_carted": 23888,
+          "sp_carted_purchased": 9371,
+          "sp_purchased": 9490,
+          "sp_purchased_without_view": 14,
+          "sess_viewed": 267391,
+          "sess_viewed_purchased": 9291,
+          "up7_viewed": 378331,
+          "up7_viewed_purchased": 6129,
+          "up7_carted": 14614,
+          "up7_carted_purchased": 6173
+        },
+        "fitness_equipment": {
+          "sp_viewed": 373524,
+          "sp_viewed_purchased": 3876,
+          "sp_carted": 11228,
+          "sp_carted_purchased": 3829,
+          "sp_purchased": 3884,
+          "sp_purchased_without_view": 8,
+          "sess_viewed": 228972,
+          "sess_viewed_purchased": 3766,
+          "up7_viewed": 212970,
+          "up7_viewed_purchased": 2330,
+          "up7_carted": 6169,
+          "up7_carted_purchased": 2363
+        },
+        "apparel": {
+          "sp_viewed": 6109797,
+          "sp_viewed_purchased": 104173,
+          "sp_carted": 248567,
+          "sp_carted_purchased": 102711,
+          "sp_purchased": 104401,
+          "sp_purchased_without_view": 228,
+          "sess_viewed": 2890986,
+          "sess_viewed_purchased": 99280,
+          "up7_viewed": 4032715,
+          "up7_viewed_purchased": 61059,
+          "up7_carted": 142238,
+          "up7_carted_purchased": 62153
+        },
+        "grooming": {
+          "sp_viewed": 70855,
+          "sp_viewed_purchased": 1754,
+          "sp_carted": 4159,
+          "sp_carted_purchased": 1723,
+          "sp_purchased": 1757,
+          "sp_purchased_without_view": 3,
+          "sess_viewed": 32331,
+          "sess_viewed_purchased": 1735,
+          "up7_viewed": 46229,
+          "up7_viewed_purchased": 1131,
+          "up7_carted": 2451,
+          "up7_carted_purchased": 1122
+        },
+        "home_goods": {
+          "sp_viewed": 2088157,
+          "sp_viewed_purchased": 34978,
+          "sp_carted": 87451,
+          "sp_carted_purchased": 34490,
+          "sp_purchased": 35024,
+          "sp_purchased_without_view": 46,
+          "sess_viewed": 1056324,
+          "sess_viewed_purchased": 33903,
+          "up7_viewed": 1394854,
+          "up7_viewed_purchased": 21703,
+          "up7_carted": 52224,
+          "up7_carted_purchased": 21844
+        },
+        "ctx_smartphone": {
+          "sp_viewed": 558166,
+          "sp_viewed_purchased": 8308,
+          "sp_carted": 17574,
+          "sp_carted_purchased": 8242,
+          "sp_purchased": 8320,
+          "sp_purchased_without_view": 12,
+          "sess_viewed": 442269,
+          "sess_viewed_purchased": 8209,
+          "up7_viewed": 340401,
+          "up7_viewed_purchased": 4373,
+          "up7_carted": 9083,
+          "up7_carted_purchased": 4380
+        },
+        "ctx_category_code_missing": {
+          "sp_viewed": 4685579,
+          "sp_viewed_purchased": 83523,
+          "sp_carted": 226215,
+          "sp_carted_purchased": 82560,
+          "sp_purchased": 83649,
+          "sp_purchased_without_view": 126,
+          "sess_viewed": 2166966,
+          "sess_viewed_purchased": 80814,
+          "up7_viewed": 3191305,
+          "up7_viewed_purchased": 54665,
+          "up7_carted": 143832,
+          "up7_carted_purchased": 55424
+        }
+      },
+      "price_bands": {
+        "lt25": {
+          "sp_viewed": 4047154,
+          "sp_viewed_purchased": 64876,
+          "up7_viewed": 2679142,
+          "up7_viewed_purchased": 41867
+        },
+        "25_100": {
+          "sp_viewed": 12089556,
+          "sp_viewed_purchased": 247873,
+          "up7_viewed": 7955345,
+          "up7_viewed_purchased": 152311
+        },
+        "100_300": {
+          "sp_viewed": 14825487,
+          "sp_viewed_purchased": 459050,
+          "up7_viewed": 9120782,
+          "up7_viewed_purchased": 261465
+        },
+        "ge300": {
+          "sp_viewed": 12047892,
+          "sp_viewed_purchased": 307977,
+          "up7_viewed": 7503104,
+          "up7_viewed_purchased": 165888
+        }
+      },
+      "base": {
+        "rows": 67430759,
+        "users": 4577232,
+        "sessions": 15581360,
+        "t0": "2019-12-01 00:00:00 UTC",
+        "t1": "2019-12-31 23:59:59 UTC",
+        "views": 62984129,
+        "carts": 3284602,
+        "purchases": 1162028,
+        "removes": 0,
+        "cat_missing": 7078121,
+        "brand_missing": 8106916,
+        "session_missing": 21
+      }
+    },
+    "2019-Nov": {
+      "groups": {
+        "all_store": {
+          "sp_viewed": 41949260,
+          "sp_viewed_purchased": 847828,
+          "sp_carted": 2053770,
+          "sp_carted_purchased": 713706,
+          "sp_purchased": 857884,
+          "sp_purchased_without_view": 10056,
+          "sess_viewed": 13766768,
+          "sess_viewed_purchased": 767367,
+          "up7_viewed": 28561592,
+          "up7_viewed_purchased": 567674,
+          "up7_carted": 1350297,
+          "up7_carted_purchased": 479326
+        },
+        "audio": {
+          "sp_viewed": 1317521,
+          "sp_viewed_purchased": 40944,
+          "sp_carted": 97703,
+          "sp_carted_purchased": 34772,
+          "sp_purchased": 41507,
+          "sp_purchased_without_view": 563,
+          "sess_viewed": 725918,
+          "sess_viewed_purchased": 39773,
+          "up7_viewed": 813180,
+          "up7_viewed_purchased": 24788,
+          "up7_carted": 58084,
+          "up7_carted_purchased": 22025
+        },
+        "computing_accessories": {
+          "sp_viewed": 134969,
+          "sp_viewed_purchased": 1950,
+          "sp_carted": 5826,
+          "sp_carted_purchased": 1634,
+          "sp_purchased": 1972,
+          "sp_purchased_without_view": 22,
+          "sess_viewed": 60215,
+          "sess_viewed_purchased": 1870,
+          "up7_viewed": 86369,
+          "up7_viewed_purchased": 1301,
+          "up7_carted": 3650,
+          "up7_carted_purchased": 1060
+        },
+        "cameras_creator_gear": {
+          "sp_viewed": 84868,
+          "sp_viewed_purchased": 1060,
+          "sp_carted": 2970,
+          "sp_carted_purchased": 848,
+          "sp_purchased": 1071,
+          "sp_purchased_without_view": 11,
+          "sess_viewed": 48407,
+          "sess_viewed_purchased": 1038,
+          "up7_viewed": 56887,
+          "up7_viewed_purchased": 712,
+          "up7_carted": 1928,
+          "up7_carted_purchased": 595
+        },
+        "fitness_equipment": {
+          "sp_viewed": 56448,
+          "sp_viewed_purchased": 649,
+          "sp_carted": 1947,
+          "sp_carted_purchased": 537,
+          "sp_purchased": 651,
+          "sp_purchased_without_view": 2,
+          "sess_viewed": 24674,
+          "sess_viewed_purchased": 641,
+          "up7_viewed": 38339,
+          "up7_viewed_purchased": 478,
+          "up7_carted": 1326,
+          "up7_carted_purchased": 402
+        },
+        "apparel": {
+          "sp_viewed": 2396286,
+          "sp_viewed_purchased": 13470,
+          "sp_carted": 39831,
+          "sp_carted_purchased": 10821,
+          "sp_purchased": 13591,
+          "sp_purchased_without_view": 121,
+          "sess_viewed": 696055,
+          "sess_viewed_purchased": 12604,
+          "up7_viewed": 1855929,
+          "up7_viewed_purchased": 10023,
+          "up7_carted": 29413,
+          "up7_carted_purchased": 7864
+        },
+        "grooming": {
+          "sp_viewed": 50850,
+          "sp_viewed_purchased": 1129,
+          "sp_carted": 2535,
+          "sp_carted_purchased": 884,
+          "sp_purchased": 1137,
+          "sp_purchased_without_view": 8,
+          "sess_viewed": 21552,
+          "sess_viewed_purchased": 1118,
+          "up7_viewed": 35026,
+          "up7_viewed_purchased": 810,
+          "up7_carted": 1721,
+          "up7_carted_purchased": 613
+        },
+        "home_goods": {
+          "sp_viewed": 1432781,
+          "sp_viewed_purchased": 10805,
+          "sp_carted": 30052,
+          "sp_carted_purchased": 8357,
+          "sp_purchased": 10955,
+          "sp_purchased_without_view": 150,
+          "sess_viewed": 522654,
+          "sess_viewed_purchased": 10233,
+          "up7_viewed": 1061221,
+          "up7_viewed_purchased": 8100,
+          "up7_carted": 22140,
+          "up7_carted_purchased": 6361
+        },
+        "ctx_smartphone": {
+          "sp_viewed": 9566761,
+          "sp_viewed_purchased": 347213,
+          "sp_carted": 754090,
+          "sp_carted_purchased": 308043,
+          "sp_purchased": 351784,
+          "sp_purchased_without_view": 4571,
+          "sess_viewed": 4204307,
+          "sess_viewed_purchased": 320825,
+          "up7_viewed": 5923112,
+          "up7_viewed_purchased": 214393,
+          "up7_carted": 467346,
+          "up7_carted_purchased": 194206
+        },
+        "ctx_category_code_missing": {
+          "sp_viewed": 14364368,
+          "sp_viewed_purchased": 220369,
+          "sp_carted": 583731,
+          "sp_carted_purchased": 173085,
+          "sp_purchased": 222443,
+          "sp_purchased_without_view": 2074,
+          "sess_viewed": 5088954,
+          "sess_viewed_purchased": 207353,
+          "up7_viewed": 10156178,
+          "up7_viewed_purchased": 156103,
+          "up7_carted": 392617,
+          "up7_carted_purchased": 120281
+        }
+      },
+      "price_bands": {
+        "lt25": {
+          "sp_viewed": 3076653,
+          "sp_viewed_purchased": 43004,
+          "up7_viewed": 2195396,
+          "up7_viewed_purchased": 29084
+        },
+        "25_100": {
+          "sp_viewed": 11727976,
+          "sp_viewed_purchased": 208770,
+          "up7_viewed": 8266244,
+          "up7_viewed_purchased": 147478
+        },
+        "100_300": {
+          "sp_viewed": 14566748,
+          "sp_viewed_purchased": 347869,
+          "up7_viewed": 9720437,
+          "up7_viewed_purchased": 230170
+        },
+        "ge300": {
+          "sp_viewed": 12577883,
+          "sp_viewed_purchased": 248185,
+          "up7_viewed": 8379515,
+          "up7_viewed_purchased": 160942
+        }
+      },
+      "base": {
+        "rows": 67401460,
+        "users": 3696117,
+        "sessions": 13776050,
+        "t0": "2019-11-01 00:00:00 UTC",
+        "t1": "2019-11-30 23:59:59 UTC",
+        "views": 63554512,
+        "carts": 2930018,
+        "purchases": 916930,
+        "removes": 0,
+        "cat_missing": 21871423,
+        "brand_missing": 9209177,
+        "session_missing": 10
+      }
+    },
+    "2019-Oct": {
+      "groups": {
+        "all_store": {
+          "sp_viewed": 27783702,
+          "sp_viewed_purchased": 689117,
+          "sp_carted": 628207,
+          "sp_carted_purchased": 304940,
+          "sp_purchased": 690372,
+          "sp_purchased_without_view": 1255,
+          "sess_viewed": 9242653,
+          "sess_viewed_purchased": 628621,
+          "up7_viewed": 18475038,
+          "up7_viewed_purchased": 434414,
+          "up7_carted": 406565,
+          "up7_carted_purchased": 207309
+        },
+        "audio": {
+          "sp_viewed": 943982,
+          "sp_viewed_purchased": 31936,
+          "sp_carted": 34840,
+          "sp_carted_purchased": 15260,
+          "sp_purchased": 32006,
+          "sp_purchased_without_view": 70,
+          "sess_viewed": 480225,
+          "sess_viewed_purchased": 31090,
+          "up7_viewed": 616197,
+          "up7_viewed_purchased": 18997,
+          "up7_carted": 21282,
+          "up7_carted_purchased": 10187
+        },
+        "computing_accessories": {
+          "sp_viewed": 85264,
+          "sp_viewed_purchased": 1577,
+          "sp_carted": 962,
+          "sp_carted_purchased": 316,
+          "sp_purchased": 1581,
+          "sp_purchased_without_view": 4,
+          "sess_viewed": 33223,
+          "sess_viewed_purchased": 1471,
+          "up7_viewed": 55710,
+          "up7_viewed_purchased": 1054,
+          "up7_carted": 656,
+          "up7_carted_purchased": 244
+        },
+        "cameras_creator_gear": {
+          "sp_viewed": 54968,
+          "sp_viewed_purchased": 910,
+          "sp_carted": 585,
+          "sp_carted_purchased": 196,
+          "sp_purchased": 913,
+          "sp_purchased_without_view": 3,
+          "sess_viewed": 30241,
+          "sess_viewed_purchased": 892,
+          "up7_viewed": 36227,
+          "up7_viewed_purchased": 556,
+          "up7_carted": 391,
+          "up7_carted_purchased": 145
+        },
+        "fitness_equipment": {
+          "sp_viewed": 22505,
+          "sp_viewed_purchased": 353,
+          "sp_carted": 262,
+          "sp_carted_purchased": 99,
+          "sp_purchased": 353,
+          "sp_purchased_without_view": 0,
+          "sess_viewed": 11425,
+          "sess_viewed_purchased": 349,
+          "up7_viewed": 14736,
+          "up7_viewed_purchased": 218,
+          "up7_carted": 154,
+          "up7_carted_purchased": 68
+        },
+        "apparel": {
+          "sp_viewed": 1284200,
+          "sp_viewed_purchased": 7664,
+          "sp_carted": 22,
+          "sp_carted_purchased": 9,
+          "sp_purchased": 7670,
+          "sp_purchased_without_view": 6,
+          "sess_viewed": 381505,
+          "sess_viewed_purchased": 7228,
+          "up7_viewed": 971409,
+          "up7_viewed_purchased": 5338,
+          "up7_carted": 5,
+          "up7_carted_purchased": 4
+        },
+        "grooming": {
+          "sp_viewed": 40011,
+          "sp_viewed_purchased": 1010,
+          "sp_carted": 862,
+          "sp_carted_purchased": 349,
+          "sp_purchased": 1010,
+          "sp_purchased_without_view": 0,
+          "sess_viewed": 16980,
+          "sess_viewed_purchased": 992,
+          "up7_viewed": 28110,
+          "up7_viewed_purchased": 743,
+          "up7_carted": 602,
+          "up7_carted_purchased": 283
+        },
+        "home_goods": {
+          "sp_viewed": 888582,
+          "sp_viewed_purchased": 7878,
+          "sp_carted": 1692,
+          "sp_carted_purchased": 636,
+          "sp_purchased": 7884,
+          "sp_purchased_without_view": 6,
+          "sess_viewed": 333101,
+          "sess_viewed_purchased": 7589,
+          "up7_viewed": 494469,
+          "up7_viewed_purchased": 4323,
+          "up7_carted": 1118,
+          "up7_carted_purchased": 453
+        },
+        "ctx_smartphone": {
+          "sp_viewed": 7058659,
+          "sp_viewed_purchased": 308223,
+          "sp_carted": 367700,
+          "sp_carted_purchased": 196399,
+          "sp_purchased": 308912,
+          "sp_purchased_without_view": 689,
+          "sess_viewed": 3098236,
+          "sess_viewed_purchased": 284710,
+          "up7_viewed": 4359431,
+          "up7_viewed_purchased": 182427,
+          "up7_carted": 231756,
+          "up7_carted_purchased": 128394
+        },
+        "ctx_category_code_missing": {
+          "sp_viewed": 9414031,
+          "sp_viewed_purchased": 163942,
+          "sp_carted": 73919,
+          "sp_carted_purchased": 28003,
+          "sp_purchased": 164161,
+          "sp_purchased_without_view": 219,
+          "sess_viewed": 3383219,
+          "sess_viewed_purchased": 154388,
+          "up7_viewed": 6509394,
+          "up7_viewed_purchased": 110163,
+          "up7_carted": 49954,
+          "up7_carted_purchased": 21242
+        }
+      },
+      "price_bands": {
+        "lt25": {
+          "sp_viewed": 2183902,
+          "sp_viewed_purchased": 38654,
+          "up7_viewed": 1547184,
+          "up7_viewed_purchased": 26669
+        },
+        "25_100": {
+          "sp_viewed": 7711664,
+          "sp_viewed_purchased": 159877,
+          "up7_viewed": 5342333,
+          "up7_viewed_purchased": 108698
+        },
+        "100_300": {
+          "sp_viewed": 9682494,
+          "sp_viewed_purchased": 284531,
+          "up7_viewed": 6281476,
+          "up7_viewed_purchased": 178288
+        },
+        "ge300": {
+          "sp_viewed": 8205642,
+          "sp_viewed_purchased": 206055,
+          "up7_viewed": 5304045,
+          "up7_viewed_purchased": 120759
+        }
+      },
+      "base": {
+        "rows": 42418544,
+        "users": 3022290,
+        "sessions": 9244421,
+        "t0": "2019-10-01 00:00:00 UTC",
+        "t1": "2019-10-31 23:59:59 UTC",
+        "views": 40777328,
+        "carts": 898443,
+        "purchases": 742773,
+        "removes": 0,
+        "cat_missing": 13512262,
+        "brand_missing": 6112126,
+        "session_missing": 2
+      }
+    },
+    "2020-Apr": {
+      "groups": {
+        "all_store": {
+          "sp_viewed": 41301881,
+          "sp_viewed_purchased": 867621,
+          "sp_carted": 2099454,
+          "sp_carted_purchased": 866262,
+          "sp_purchased": 869947,
+          "sp_purchased_without_view": 2326,
+          "sess_viewed": 11635834,
+          "sess_viewed_purchased": 784375,
+          "up7_viewed": 25689672,
+          "up7_viewed_purchased": 517683,
+          "up7_carted": 1227355,
+          "up7_carted_purchased": 522056
+        },
+        "audio": {
+          "sp_viewed": 2280602,
+          "sp_viewed_purchased": 38702,
+          "sp_carted": 92073,
+          "sp_carted_purchased": 38610,
+          "sp_purchased": 38762,
+          "sp_purchased_without_view": 60,
+          "sess_viewed": 787198,
+          "sess_viewed_purchased": 36767,
+          "up7_viewed": 1530425,
+          "up7_viewed_purchased": 26724,
+          "up7_carted": 62489,
+          "up7_carted_purchased": 26962
+        },
+        "computing_accessories": {
+          "sp_viewed": 130968,
+          "sp_viewed_purchased": 878,
+          "sp_carted": 2516,
+          "sp_carted_purchased": 876,
+          "sp_purchased": 879,
+          "sp_purchased_without_view": 1,
+          "sess_viewed": 51181,
+          "sess_viewed_purchased": 849,
+          "up7_viewed": 86175,
+          "up7_viewed_purchased": 531,
+          "up7_carted": 1493,
+          "up7_carted_purchased": 531
+        },
+        "cameras_creator_gear": {
+          "sp_viewed": 608224,
+          "sp_viewed_purchased": 11282,
+          "sp_carted": 28324,
+          "sp_carted_purchased": 11256,
+          "sp_purchased": 11296,
+          "sp_purchased_without_view": 14,
+          "sess_viewed": 226602,
+          "sess_viewed_purchased": 10968,
+          "up7_viewed": 380067,
+          "up7_viewed_purchased": 6954,
+          "up7_carted": 17001,
+          "up7_carted_purchased": 6966
+        },
+        "fitness_equipment": {
+          "sp_viewed": 558624,
+          "sp_viewed_purchased": 6407,
+          "sp_carted": 16963,
+          "sp_carted_purchased": 6390,
+          "sp_purchased": 6414,
+          "sp_purchased_without_view": 7,
+          "sess_viewed": 248726,
+          "sess_viewed_purchased": 6205,
+          "up7_viewed": 356221,
+          "up7_viewed_purchased": 3536,
+          "up7_carted": 9828,
+          "up7_carted_purchased": 3592
+        },
+        "apparel": {
+          "sp_viewed": 5330520,
+          "sp_viewed_purchased": 74822,
+          "sp_carted": 198107,
+          "sp_carted_purchased": 74633,
+          "sp_purchased": 74991,
+          "sp_purchased_without_view": 169,
+          "sess_viewed": 2097698,
+          "sess_viewed_purchased": 70422,
+          "up7_viewed": 3451377,
+          "up7_viewed_purchased": 45262,
+          "up7_carted": 118078,
+          "up7_carted_purchased": 45650
+        },
+        "grooming": {
+          "sp_viewed": 382473,
+          "sp_viewed_purchased": 11002,
+          "sp_carted": 26933,
+          "sp_carted_purchased": 10983,
+          "sp_purchased": 11007,
+          "sp_purchased_without_view": 5,
+          "sess_viewed": 124211,
+          "sess_viewed_purchased": 10833,
+          "up7_viewed": 231029,
+          "up7_viewed_purchased": 7484,
+          "up7_carted": 17033,
+          "up7_carted_purchased": 7441
+        },
+        "home_goods": {
+          "sp_viewed": 2355486,
+          "sp_viewed_purchased": 41739,
+          "sp_carted": 108237,
+          "sp_carted_purchased": 41647,
+          "sp_purchased": 41828,
+          "sp_purchased_without_view": 89,
+          "sess_viewed": 946119,
+          "sess_viewed_purchased": 39601,
+          "up7_viewed": 1517251,
+          "up7_viewed_purchased": 25640,
+          "up7_carted": 65068,
+          "up7_carted_purchased": 25670
+        },
+        "ctx_smartphone": {
+          "sp_viewed": 93960,
+          "sp_viewed_purchased": 298,
+          "sp_carted": 883,
+          "sp_carted_purchased": 298,
+          "sp_purchased": 299,
+          "sp_purchased_without_view": 1,
+          "sess_viewed": 78070,
+          "sess_viewed_purchased": 296,
+          "up7_viewed": 62394,
+          "up7_viewed_purchased": 171,
+          "up7_carted": 547,
+          "up7_carted_purchased": 172
+        },
+        "ctx_category_code_missing": {
+          "sp_viewed": 4282627,
+          "sp_viewed_purchased": 69847,
+          "sp_carted": 207631,
+          "sp_carted_purchased": 69722,
+          "sp_purchased": 70051,
+          "sp_purchased_without_view": 204,
+          "sess_viewed": 1767432,
+          "sess_viewed_purchased": 66601,
+          "up7_viewed": 2630490,
+          "up7_viewed_purchased": 39892,
+          "up7_carted": 118896,
+          "up7_carted_purchased": 40381
+        }
+      },
+      "price_bands": {
+        "lt25": {
+          "sp_viewed": 5384369,
+          "sp_viewed_purchased": 111999,
+          "up7_viewed": 3402087,
+          "up7_viewed_purchased": 67345
+        },
+        "25_100": {
+          "sp_viewed": 11273312,
+          "sp_viewed_purchased": 196555,
+          "up7_viewed": 6941200,
+          "up7_viewed_purchased": 118425
+        },
+        "100_300": {
+          "sp_viewed": 12636037,
+          "sp_viewed_purchased": 336960,
+          "up7_viewed": 7751018,
+          "up7_viewed_purchased": 201627
+        },
+        "ge300": {
+          "sp_viewed": 12008163,
+          "sp_viewed_purchased": 222107,
+          "up7_viewed": 7595367,
+          "up7_viewed_purchased": 130286
+        }
+      },
+      "base": {
+        "rows": 66455128,
+        "users": 4509623,
+        "sessions": 11652261,
+        "t0": "2020-04-01 00:00:00 UTC",
+        "t1": "2020-04-30 23:59:59 UTC",
+        "views": 62333483,
+        "carts": 3154904,
+        "purchases": 966741,
+        "removes": 0,
+        "cat_missing": 6744172,
+        "brand_missing": 8974981,
+        "session_missing": 106
+      }
+    },
+    "2020-Feb": {
+      "groups": {
+        "all_store": {
+          "sp_viewed": 34909009,
+          "sp_viewed_purchased": 786766,
+          "sp_carted": 1893048,
+          "sp_carted_purchased": 785870,
+          "sp_purchased": 847388,
+          "sp_purchased_without_view": 60622,
+          "sess_viewed": 13217465,
+          "sess_viewed_purchased": 701409,
+          "up7_viewed": 23558924,
+          "up7_viewed_purchased": 518363,
+          "up7_carted": 1268520,
+          "up7_carted_purchased": 528982
+        },
+        "audio": {
+          "sp_viewed": 1291849,
+          "sp_viewed_purchased": 22365,
+          "sp_carted": 53730,
+          "sp_carted_purchased": 22333,
+          "sp_purchased": 24054,
+          "sp_purchased_without_view": 1689,
+          "sess_viewed": 526292,
+          "sess_viewed_purchased": 21159,
+          "up7_viewed": 872430,
+          "up7_viewed_purchased": 15263,
+          "up7_carted": 37208,
+          "up7_carted_purchased": 15571
+        },
+        "computing_accessories": {
+          "sp_viewed": 90733,
+          "sp_viewed_purchased": 568,
+          "sp_carted": 1944,
+          "sp_carted_purchased": 566,
+          "sp_purchased": 625,
+          "sp_purchased_without_view": 57,
+          "sess_viewed": 44369,
+          "sess_viewed_purchased": 547,
+          "up7_viewed": 62266,
+          "up7_viewed_purchased": 385,
+          "up7_carted": 1265,
+          "up7_carted_purchased": 395
+        },
+        "cameras_creator_gear": {
+          "sp_viewed": 481906,
+          "sp_viewed_purchased": 7395,
+          "sp_carted": 20795,
+          "sp_carted_purchased": 7391,
+          "sp_purchased": 8013,
+          "sp_purchased_without_view": 618,
+          "sess_viewed": 219154,
+          "sess_viewed_purchased": 7203,
+          "up7_viewed": 338221,
+          "up7_viewed_purchased": 5388,
+          "up7_carted": 14684,
+          "up7_carted_purchased": 5446
+        },
+        "fitness_equipment": {
+          "sp_viewed": 535049,
+          "sp_viewed_purchased": 4510,
+          "sp_carted": 15054,
+          "sp_carted_purchased": 4497,
+          "sp_purchased": 4804,
+          "sp_purchased_without_view": 294,
+          "sess_viewed": 304328,
+          "sess_viewed_purchased": 4379,
+          "up7_viewed": 345679,
+          "up7_viewed_purchased": 3117,
+          "up7_carted": 10322,
+          "up7_carted_purchased": 3166
+        },
+        "apparel": {
+          "sp_viewed": 4829094,
+          "sp_viewed_purchased": 63664,
+          "sp_carted": 188632,
+          "sp_carted_purchased": 63568,
+          "sp_purchased": 68553,
+          "sp_purchased_without_view": 4889,
+          "sess_viewed": 2300521,
+          "sess_viewed_purchased": 60669,
+          "up7_viewed": 3355694,
+          "up7_viewed_purchased": 44282,
+          "up7_carted": 131170,
+          "up7_carted_purchased": 45159
+        },
+        "grooming": {
+          "sp_viewed": 57588,
+          "sp_viewed_purchased": 1238,
+          "sp_carted": 3411,
+          "sp_carted_purchased": 1235,
+          "sp_purchased": 1310,
+          "sp_purchased_without_view": 72,
+          "sess_viewed": 25272,
+          "sess_viewed_purchased": 1217,
+          "up7_viewed": 40726,
+          "up7_viewed_purchased": 913,
+          "up7_carted": 2393,
+          "up7_carted_purchased": 931
+        },
+        "home_goods": {
+          "sp_viewed": 1855537,
+          "sp_viewed_purchased": 25853,
+          "sp_carted": 76063,
+          "sp_carted_purchased": 25763,
+          "sp_purchased": 27788,
+          "sp_purchased_without_view": 1935,
+          "sess_viewed": 892245,
+          "sess_viewed_purchased": 24975,
+          "up7_viewed": 1317915,
+          "up7_viewed_purchased": 19131,
+          "up7_carted": 54741,
+          "up7_carted_purchased": 19396
+        },
+        "ctx_smartphone": {
+          "sp_viewed": 97277,
+          "sp_viewed_purchased": 237,
+          "sp_carted": 4331,
+          "sp_carted_purchased": 244,
+          "sp_purchased": 320,
+          "sp_purchased_without_view": 83,
+          "sess_viewed": 83753,
+          "sess_viewed_purchased": 235,
+          "up7_viewed": 72405,
+          "up7_viewed_purchased": 173,
+          "up7_carted": 3322,
+          "up7_carted_purchased": 186
+        },
+        "ctx_category_code_missing": {
+          "sp_viewed": 3181149,
+          "sp_viewed_purchased": 43847,
+          "sp_carted": 153709,
+          "sp_carted_purchased": 43794,
+          "sp_purchased": 47626,
+          "sp_purchased_without_view": 3779,
+          "sess_viewed": 1356530,
+          "sess_viewed_purchased": 42209,
+          "up7_viewed": 2212686,
+          "up7_viewed_purchased": 30875,
+          "up7_carted": 107588,
+          "up7_carted_purchased": 31514
+        }
+      },
+      "price_bands": {
+        "lt25": {
+          "sp_viewed": 3728651,
+          "sp_viewed_purchased": 52910,
+          "up7_viewed": 2658087,
+          "up7_viewed_purchased": 38402
+        },
+        "25_100": {
+          "sp_viewed": 9083631,
+          "sp_viewed_purchased": 146965,
+          "up7_viewed": 6278861,
+          "up7_viewed_purchased": 104522
+        },
+        "100_300": {
+          "sp_viewed": 11785622,
+          "sp_viewed_purchased": 335475,
+          "up7_viewed": 7722459,
+          "up7_viewed_purchased": 217014
+        },
+        "ge300": {
+          "sp_viewed": 10311105,
+          "sp_viewed_purchased": 251416,
+          "up7_viewed": 6899517,
+          "up7_viewed_purchased": 158425
+        }
+      },
+      "base": {
+        "rows": 54614649,
+        "users": 4233206,
+        "sessions": 13544595,
+        "t0": "2020-02-01 00:00:00 UTC",
+        "t1": "2020-02-29 23:59:59 UTC",
+        "views": 50908974,
+        "carts": 2656528,
+        "purchases": 1049147,
+        "removes": 0,
+        "cat_missing": 4877648,
+        "brand_missing": 8513452,
+        "session_missing": 13
+      }
+    },
+    "2020-Jan": {
+      "groups": {
+        "all_store": {
+          "sp_viewed": 36076547,
+          "sp_viewed_purchased": 770250,
+          "sp_carted": 1778117,
+          "sp_carted_purchased": 762146,
+          "sp_purchased": 775858,
+          "sp_purchased_without_view": 5608,
+          "sess_viewed": 13757026,
+          "sess_viewed_purchased": 686657,
+          "up7_viewed": 23477285,
+          "up7_viewed_purchased": 463082,
+          "up7_carted": 1039266,
+          "up7_carted_purchased": 469312
+        },
+        "audio": {
+          "sp_viewed": 1187569,
+          "sp_viewed_purchased": 20463,
+          "sp_carted": 45687,
+          "sp_carted_purchased": 20259,
+          "sp_purchased": 20578,
+          "sp_purchased_without_view": 115,
+          "sess_viewed": 524371,
+          "sess_viewed_purchased": 19489,
+          "up7_viewed": 754823,
+          "up7_viewed_purchased": 12876,
+          "up7_carted": 27346,
+          "up7_carted_purchased": 12977
+        },
+        "computing_accessories": {
+          "sp_viewed": 83975,
+          "sp_viewed_purchased": 580,
+          "sp_carted": 2050,
+          "sp_carted_purchased": 571,
+          "sp_purchased": 586,
+          "sp_purchased_without_view": 6,
+          "sess_viewed": 46384,
+          "sess_viewed_purchased": 551,
+          "up7_viewed": 56063,
+          "up7_viewed_purchased": 378,
+          "up7_carted": 1267,
+          "up7_carted_purchased": 386
+        },
+        "cameras_creator_gear": {
+          "sp_viewed": 453800,
+          "sp_viewed_purchased": 7289,
+          "sp_carted": 19290,
+          "sp_carted_purchased": 7221,
+          "sp_purchased": 7341,
+          "sp_purchased_without_view": 52,
+          "sess_viewed": 212674,
+          "sess_viewed_purchased": 7060,
+          "up7_viewed": 313115,
+          "up7_viewed_purchased": 4995,
+          "up7_carted": 11997,
+          "up7_carted_purchased": 4991
+        },
+        "fitness_equipment": {
+          "sp_viewed": 526249,
+          "sp_viewed_purchased": 3472,
+          "sp_carted": 14360,
+          "sp_carted_purchased": 3428,
+          "sp_purchased": 3505,
+          "sp_purchased_without_view": 33,
+          "sess_viewed": 334609,
+          "sess_viewed_purchased": 3375,
+          "up7_viewed": 327635,
+          "up7_viewed_purchased": 2083,
+          "up7_carted": 9194,
+          "up7_carted_purchased": 2137
+        },
+        "apparel": {
+          "sp_viewed": 5026337,
+          "sp_viewed_purchased": 61793,
+          "sp_carted": 173757,
+          "sp_carted_purchased": 61104,
+          "sp_purchased": 62271,
+          "sp_purchased_without_view": 478,
+          "sess_viewed": 2436340,
+          "sess_viewed_purchased": 59025,
+          "up7_viewed": 3357356,
+          "up7_viewed_purchased": 38328,
+          "up7_carted": 101334,
+          "up7_carted_purchased": 38774
+        },
+        "grooming": {
+          "sp_viewed": 56829,
+          "sp_viewed_purchased": 1118,
+          "sp_carted": 2892,
+          "sp_carted_purchased": 1108,
+          "sp_purchased": 1128,
+          "sp_purchased_without_view": 10,
+          "sess_viewed": 25707,
+          "sess_viewed_purchased": 1090,
+          "up7_viewed": 39307,
+          "up7_viewed_purchased": 755,
+          "up7_carted": 1756,
+          "up7_carted_purchased": 757
+        },
+        "home_goods": {
+          "sp_viewed": 1776568,
+          "sp_viewed_purchased": 23652,
+          "sp_carted": 66428,
+          "sp_carted_purchased": 23319,
+          "sp_purchased": 23831,
+          "sp_purchased_without_view": 179,
+          "sess_viewed": 874675,
+          "sess_viewed_purchased": 22936,
+          "up7_viewed": 1186055,
+          "up7_viewed_purchased": 15397,
+          "up7_carted": 39966,
+          "up7_carted_purchased": 15463
+        },
+        "ctx_smartphone": {
+          "sp_viewed": 304714,
+          "sp_viewed_purchased": 3132,
+          "sp_carted": 8457,
+          "sp_carted_purchased": 3096,
+          "sp_purchased": 3162,
+          "sp_purchased_without_view": 30,
+          "sess_viewed": 258230,
+          "sess_viewed_purchased": 3091,
+          "up7_viewed": 233117,
+          "up7_viewed_purchased": 2407,
+          "up7_carted": 5356,
+          "up7_carted_purchased": 2395
+        },
+        "ctx_category_code_missing": {
+          "sp_viewed": 3361867,
+          "sp_viewed_purchased": 46514,
+          "sp_carted": 142826,
+          "sp_carted_purchased": 45955,
+          "sp_purchased": 46912,
+          "sp_purchased_without_view": 398,
+          "sess_viewed": 1519190,
+          "sess_viewed_purchased": 44831,
+          "up7_viewed": 2264049,
+          "up7_viewed_purchased": 30031,
+          "up7_carted": 84962,
+          "up7_carted_purchased": 30265
+        }
+      },
+      "price_bands": {
+        "lt25": {
+          "sp_viewed": 3607365,
+          "sp_viewed_purchased": 51018,
+          "up7_viewed": 2421153,
+          "up7_viewed_purchased": 33376
+        },
+        "25_100": {
+          "sp_viewed": 9177023,
+          "sp_viewed_purchased": 147629,
+          "up7_viewed": 6160321,
+          "up7_viewed_purchased": 95919
+        },
+        "100_300": {
+          "sp_viewed": 12317977,
+          "sp_viewed_purchased": 324981,
+          "up7_viewed": 7836257,
+          "up7_viewed_purchased": 193702
+        },
+        "ge300": {
+          "sp_viewed": 10974182,
+          "sp_viewed_purchased": 246622,
+          "up7_viewed": 7059554,
+          "up7_viewed_purchased": 140085
+        }
+      },
+      "base": {
+        "rows": 55829445,
+        "users": 4385985,
+        "sessions": 13847854,
+        "t0": "2020-01-01 00:00:00 UTC",
+        "t1": "2020-01-31 23:59:59 UTC",
+        "views": 52480480,
+        "carts": 2513990,
+        "purchases": 834975,
+        "removes": 0,
+        "cat_missing": 5034766,
+        "brand_missing": 6520447,
+        "session_missing": 19
+      }
+    },
+    "2020-Mar": {
+      "groups": {
+        "all_store": {
+          "sp_viewed": 35118588,
+          "sp_viewed_purchased": 939667,
+          "sp_carted": 1903623,
+          "sp_carted_purchased": 937112,
+          "sp_purchased": 951313,
+          "sp_purchased_without_view": 11646,
+          "sess_viewed": 12612459,
+          "sess_viewed_purchased": 839819,
+          "up7_viewed": 23985597,
+          "up7_viewed_purchased": 624602,
+          "up7_carted": 1237809,
+          "up7_carted_purchased": 635460
+        },
+        "audio": {
+          "sp_viewed": 1917994,
+          "sp_viewed_purchased": 39338,
+          "sp_carted": 79571,
+          "sp_carted_purchased": 39205,
+          "sp_purchased": 39616,
+          "sp_purchased_without_view": 278,
+          "sess_viewed": 719308,
+          "sess_viewed_purchased": 37268,
+          "up7_viewed": 1058452,
+          "up7_viewed_purchased": 22012,
+          "up7_carted": 42291,
+          "up7_carted_purchased": 22054
+        },
+        "computing_accessories": {
+          "sp_viewed": 98636,
+          "sp_viewed_purchased": 858,
+          "sp_carted": 2333,
+          "sp_carted_purchased": 858,
+          "sp_purchased": 863,
+          "sp_purchased_without_view": 5,
+          "sess_viewed": 46665,
+          "sess_viewed_purchased": 807,
+          "up7_viewed": 69299,
+          "up7_viewed_purchased": 573,
+          "up7_carted": 1575,
+          "up7_carted_purchased": 588
+        },
+        "cameras_creator_gear": {
+          "sp_viewed": 461777,
+          "sp_viewed_purchased": 8636,
+          "sp_carted": 20056,
+          "sp_carted_purchased": 8609,
+          "sp_purchased": 8730,
+          "sp_purchased_without_view": 94,
+          "sess_viewed": 201678,
+          "sess_viewed_purchased": 8419,
+          "up7_viewed": 342675,
+          "up7_viewed_purchased": 6219,
+          "up7_carted": 13791,
+          "up7_carted_purchased": 6290
+        },
+        "fitness_equipment": {
+          "sp_viewed": 500282,
+          "sp_viewed_purchased": 5715,
+          "sp_carted": 14593,
+          "sp_carted_purchased": 5685,
+          "sp_purchased": 5774,
+          "sp_purchased_without_view": 59,
+          "sess_viewed": 253244,
+          "sess_viewed_purchased": 5535,
+          "up7_viewed": 347478,
+          "up7_viewed_purchased": 3908,
+          "up7_carted": 9959,
+          "up7_carted_purchased": 3969
+        },
+        "apparel": {
+          "sp_viewed": 4459061,
+          "sp_viewed_purchased": 77162,
+          "sp_carted": 181278,
+          "sp_carted_purchased": 76915,
+          "sp_purchased": 78035,
+          "sp_purchased_without_view": 873,
+          "sess_viewed": 2079066,
+          "sess_viewed_purchased": 73484,
+          "up7_viewed": 3128923,
+          "up7_viewed_purchased": 53117,
+          "up7_carted": 120286,
+          "up7_carted_purchased": 54101
+        },
+        "grooming": {
+          "sp_viewed": 63231,
+          "sp_viewed_purchased": 1636,
+          "sp_carted": 3868,
+          "sp_carted_purchased": 1635,
+          "sp_purchased": 1652,
+          "sp_purchased_without_view": 16,
+          "sess_viewed": 24390,
+          "sess_viewed_purchased": 1615,
+          "up7_viewed": 38478,
+          "up7_viewed_purchased": 995,
+          "up7_carted": 2121,
+          "up7_carted_purchased": 1007
+        },
+        "home_goods": {
+          "sp_viewed": 1830446,
+          "sp_viewed_purchased": 32529,
+          "sp_carted": 78354,
+          "sp_carted_purchased": 32401,
+          "sp_purchased": 32883,
+          "sp_purchased_without_view": 354,
+          "sess_viewed": 851771,
+          "sess_viewed_purchased": 31175,
+          "up7_viewed": 1297883,
+          "up7_viewed_purchased": 23120,
+          "up7_carted": 52533,
+          "up7_carted_purchased": 23390
+        },
+        "ctx_smartphone": {
+          "sp_viewed": 101588,
+          "sp_viewed_purchased": 275,
+          "sp_carted": 1117,
+          "sp_carted_purchased": 274,
+          "sp_purchased": 281,
+          "sp_purchased_without_view": 6,
+          "sess_viewed": 88263,
+          "sess_viewed_purchased": 272,
+          "up7_viewed": 72579,
+          "up7_viewed_purchased": 186,
+          "up7_carted": 804,
+          "up7_carted_purchased": 191
+        },
+        "ctx_category_code_missing": {
+          "sp_viewed": 3654205,
+          "sp_viewed_purchased": 77502,
+          "sp_carted": 213081,
+          "sp_carted_purchased": 77233,
+          "sp_purchased": 78254,
+          "sp_purchased_without_view": 752,
+          "sess_viewed": 1557507,
+          "sess_viewed_purchased": 74695,
+          "up7_viewed": 2550263,
+          "up7_viewed_purchased": 54789,
+          "up7_carted": 141425,
+          "up7_carted_purchased": 56001
+        }
+      },
+      "price_bands": {
+        "lt25": {
+          "sp_viewed": 3612450,
+          "sp_viewed_purchased": 63000,
+          "up7_viewed": 2633418,
+          "up7_viewed_purchased": 45278
+        },
+        "25_100": {
+          "sp_viewed": 9087754,
+          "sp_viewed_purchased": 192818,
+          "up7_viewed": 6451965,
+          "up7_viewed_purchased": 138433
+        },
+        "100_300": {
+          "sp_viewed": 11671374,
+          "sp_viewed_purchased": 389716,
+          "up7_viewed": 7883362,
+          "up7_viewed_purchased": 255991
+        },
+        "ge300": {
+          "sp_viewed": 10747010,
+          "sp_viewed_purchased": 294133,
+          "up7_viewed": 7016852,
+          "up7_viewed_purchased": 184900
+        }
+      },
+      "base": {
+        "rows": 56175329,
+        "users": 4114060,
+        "sessions": 12658462,
+        "t0": "2020-03-01 00:00:00 UTC",
+        "t1": "2020-03-31 23:59:57 UTC",
+        "views": 52333494,
+        "carts": 2816940,
+        "purchases": 1024895,
+        "removes": 0,
+        "cat_missing": 5923976,
+        "brand_missing": 8101616,
+        "session_missing": 50
+      }
+    }
+  },
+  "pooled": {
+    "groups": {
+      "all_store": {
+        "kyn_product_vertical": null,
+        "category_predicate": "TRUE",
+        "view_to_purchase_session_product": {
+          "numerator": 5981025,
+          "denominator": 260149076,
+          "rate": 0.022990760113251373,
+          "wilson95": [
+            0.022972554933069034,
+            0.023008979380828392
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 5376457,
+          "denominator": 89810076,
+          "rate": 0.059864741679986996,
+          "wilson95": [
+            0.059815696126338205,
+            0.0599138248855675
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 5438039,
+          "denominator": 12658367,
+          "rate": 0.42960035840326005,
+          "wilson95": [
+            0.4293276822855054,
+            0.4298730772496299
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 3747349,
+          "denominator": 171006481,
+          "rate": 0.02191349110329918,
+          "wilson95": [
+            0.02189155933437436,
+            0.02193544435152249
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 3474300,
+          "denominator": 7846721,
+          "rate": 0.4427709357832399,
+          "wilson95": [
+            0.44242341938292307,
+            0.44311850821791543
+          ]
+        },
+        "share_purchases_without_cart_event": 0.10485941965742929,
+        "share_purchases_without_view_event": 0.015479993883195034,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.0251051793917469,
+          "2019-Nov": 0.020210797520623724,
+          "2019-Oct": 0.024802922231169915,
+          "2020-Apr": 0.02100681564599927,
+          "2020-Feb": 0.02253762058957331,
+          "2020-Jan": 0.021350435783114165,
+          "2020-Mar": 0.026756969841725983
+        }
+      },
+      "audio": {
+        "kyn_product_vertical": "audio",
+        "category_predicate": "category_code LIKE 'electronics.audio.%' AND category_code NOT LIKE 'electronics.audio.music_tools%' AND category_code <> 'electronics.audio.microphone'",
+        "view_to_purchase_session_product": {
+          "numerator": 217456,
+          "denominator": 10151541,
+          "rate": 0.021420984262389326,
+          "wilson95": [
+            0.021332101692671853,
+            0.021510229031484158
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 208258,
+          "denominator": 4341562,
+          "rate": 0.04796845006474628,
+          "wilson95": [
+            0.04776783465373946,
+            0.04816986539940993
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 193861,
+          "denominator": 452832,
+          "rate": 0.42810799590134974,
+          "wilson95": [
+            0.42666744836141846,
+            0.4295497631776728
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 134900,
+          "denominator": 6412231,
+          "rate": 0.021037919563409366,
+          "wilson95": [
+            0.020927128216811534,
+            0.02114928478578786
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 124217,
+          "denominator": 278225,
+          "rate": 0.44646239554317546,
+          "wilson95": [
+            0.44461593837222346,
+            0.4483103310835521
+          ]
+        },
+        "share_purchases_without_cart_event": 0.11988977114346544,
+        "share_purchases_without_view_event": 0.01277074849388702,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.019560668765635003,
+          "2019-Nov": 0.03107654451048598,
+          "2019-Oct": 0.033831153560131444,
+          "2020-Apr": 0.01697008070676076,
+          "2020-Feb": 0.017312394869679042,
+          "2020-Jan": 0.017230998788280934,
+          "2020-Mar": 0.02050997031273299
+        }
+      },
+      "computing_accessories": {
+        "kyn_product_vertical": "computing_accessories",
+        "category_predicate": "category_code IN ('computers.peripherals.mouse','computers.peripherals.keyboard')",
+        "view_to_purchase_session_product": {
+          "numerator": 7205,
+          "denominator": 709482,
+          "rate": 0.010155296399344874,
+          "wilson95": [
+            0.00992463821328991,
+            0.010391259041605004
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 6865,
+          "denominator": 333292,
+          "rate": 0.020597554096707993,
+          "wilson95": [
+            0.020120854138787374,
+            0.021085304926283476
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 5606,
+          "denominator": 18178,
+          "rate": 0.30839476290020906,
+          "wilson95": [
+            0.30172219818629215,
+            0.31514829231084535
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 4718,
+          "denominator": 471717,
+          "rate": 0.010001759529548437,
+          "wilson95": [
+            0.009721759304160357,
+            0.010289740356712995
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 3711,
+          "denominator": 11409,
+          "rate": 0.3252695240599527,
+          "wilson95": [
+            0.31673329046032617,
+            0.3339233830451681
+          ]
+        },
+        "share_purchases_without_cart_event": 0.23215997808519384,
+        "share_purchases_without_view_event": 0.01314888371455965,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.009348105066107821,
+          "2019-Nov": 0.014447762078699553,
+          "2019-Oct": 0.018495496340776883,
+          "2020-Apr": 0.0067039276769897994,
+          "2020-Feb": 0.006260125863798177,
+          "2020-Jan": 0.0069068175052098835,
+          "2020-Mar": 0.00869864958027495
+        }
+      },
+      "cameras_creator_gear": {
+        "kyn_product_vertical": "cameras_creator_gear",
+        "category_predicate": "category_code LIKE 'electronics.camera.%' OR category_code IN ('electronics.audio.microphone','computers.peripherals.camera')",
+        "view_to_purchase_session_product": {
+          "numerator": 46048,
+          "denominator": 2701776,
+          "rate": 0.017043603910908974,
+          "wilson95": [
+            0.0168899517414588,
+            0.01719862943958596
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 44871,
+          "denominator": 1206147,
+          "rate": 0.037201933097706995,
+          "wilson95": [
+            0.03686565206723937,
+            0.0375411620509107
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 44892,
+          "denominator": 115908,
+          "rate": 0.3873071746557615,
+          "wilson95": [
+            0.384506549552618,
+            0.3901152693124782
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 30953,
+          "denominator": 1845523,
+          "rate": 0.016771939444807787,
+          "wilson95": [
+            0.016587671876131384,
+            0.016958218689156642
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 30606,
+          "denominator": 74406,
+          "rate": 0.41133779533908554,
+          "wilson95": [
+            0.4078067520063466,
+            0.414877993165554
+          ]
+        },
+        "share_purchases_without_cart_event": 0.041874759892431834,
+        "share_purchases_without_view_event": 0.01720237332991847,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.01703602626956689,
+          "2019-Nov": 0.012489984446434463,
+          "2019-Oct": 0.016555086595837577,
+          "2020-Apr": 0.018549087178407954,
+          "2020-Feb": 0.015345316306499608,
+          "2020-Jan": 0.016062141912736888,
+          "2020-Mar": 0.01870166768808321
+        }
+      },
+      "fitness_equipment": {
+        "kyn_product_vertical": "fitness_equipment",
+        "category_predicate": "category_code = 'sport.trainer'",
+        "view_to_purchase_session_product": {
+          "numerator": 24982,
+          "denominator": 2572681,
+          "rate": 0.009710492672818745,
+          "wilson95": [
+            0.009591395016253218,
+            0.009831054501716596
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 24250,
+          "denominator": 1405978,
+          "rate": 0.017247780548486535,
+          "wilson95": [
+            0.01703389321620399,
+            0.0174643058562339
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 24465,
+          "denominator": 74407,
+          "rate": 0.3287997097047321,
+          "wilson95": [
+            0.3254331633852131,
+            0.3321839324505015
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 15670,
+          "denominator": 1643058,
+          "rate": 0.00953709485605499,
+          "wilson95": [
+            0.009389627038145507,
+            0.009686856066745403
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 15697,
+          "denominator": 46952,
+          "rate": 0.33432015675583576,
+          "wilson95": [
+            0.3300667423399375,
+            0.3386006797182112
+          ]
+        },
+        "share_purchases_without_cart_event": 0.03624187512310417,
+        "share_purchases_without_view_event": 0.01587551703762064,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.010376843255051884,
+          "2019-Nov": 0.011497307256235828,
+          "2019-Oct": 0.015685403243723618,
+          "2020-Apr": 0.011469253021710488,
+          "2020-Feb": 0.008429134527865673,
+          "2020-Jan": 0.006597637240165777,
+          "2020-Mar": 0.011423557113787824
+        }
+      },
+      "apparel": {
+        "kyn_product_vertical": "apparel",
+        "category_predicate": "category_code LIKE 'apparel.%'",
+        "view_to_purchase_session_product": {
+          "numerator": 402748,
+          "denominator": 29435295,
+          "rate": 0.013682485601044595,
+          "wilson95": [
+            0.013640582327555238,
+            0.013724515808440408
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 382712,
+          "denominator": 12882171,
+          "rate": 0.02970865702683189,
+          "wilson95": [
+            0.029616082997120742,
+            0.029801511537886988
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 389761,
+          "denominator": 1030194,
+          "rate": 0.3783374781837207,
+          "wilson95": [
+            0.3774014381612882,
+            0.3792744255300791
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 257409,
+          "denominator": 20153403,
+          "rate": 0.012772483138455575,
+          "wilson95": [
+            0.012723550633397874,
+            0.012821601385257743
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 253705,
+          "denominator": 642524,
+          "rate": 0.3948568458143198,
+          "wilson95": [
+            0.39366224555274665,
+            0.3960527033073383
+          ]
+        },
+        "share_purchases_without_cart_event": 0.04823057688175192,
+        "share_purchases_without_view_event": 0.016517220496591066,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.017050157312918906,
+          "2019-Nov": 0.005621198805150971,
+          "2019-Oct": 0.005967917769817786,
+          "2020-Apr": 0.014036529269189498,
+          "2020-Feb": 0.013183425296753386,
+          "2020-Jan": 0.012293843409226242,
+          "2020-Mar": 0.01730454012627322
+        }
+      },
+      "grooming": {
+        "kyn_product_vertical": "grooming",
+        "category_predicate": "category_code = 'appliances.personal.hair_cutter'",
+        "view_to_purchase_session_product": {
+          "numerator": 18887,
+          "denominator": 721837,
+          "rate": 0.026165186877369823,
+          "wilson95": [
+            0.025799459048417905,
+            0.026535957970284074
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 18600,
+          "denominator": 270443,
+          "rate": 0.06877604522949383,
+          "wilson95": [
+            0.06782836062559203,
+            0.06973598014537524
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 17917,
+          "denominator": 44660,
+          "rate": 0.4011867442901926,
+          "wilson95": [
+            0.39664965779509276,
+            0.40574082829586644
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 12831,
+          "denominator": 458905,
+          "rate": 0.027960035301424043,
+          "wilson95": [
+            0.027486995110731525,
+            0.02844097824730844
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 12154,
+          "denominator": 28077,
+          "rate": 0.43288100580546357,
+          "wilson95": [
+            0.42709503420387884,
+            0.43868534116275903
+          ]
+        },
+        "share_purchases_without_cart_event": 0.05704962896689647,
+        "share_purchases_without_view_event": 0.00599968422714594,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.024754780890551126,
+          "2019-Nov": 0.022202556538839725,
+          "2019-Oct": 0.025243058159006272,
+          "2020-Apr": 0.02876542919369472,
+          "2020-Feb": 0.021497534208515662,
+          "2020-Jan": 0.01967305425047071,
+          "2020-Mar": 0.025873384890322784
+        }
+      },
+      "home_goods": {
+        "kyn_product_vertical": "home_goods",
+        "category_predicate": "category_code LIKE 'furniture.%'",
+        "view_to_purchase_session_product": {
+          "numerator": 177434,
+          "denominator": 12227557,
+          "rate": 0.014510993487906047,
+          "wilson95": [
+            0.014444118395784432,
+            0.014578173626321033
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 170412,
+          "denominator": 5476889,
+          "rate": 0.031114744154939054,
+          "wilson95": [
+            0.030969660651103167,
+            0.031260485405231735
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 166613,
+          "denominator": 448277,
+          "rate": 0.371674210365466,
+          "wilson95": [
+            0.3702606672310582,
+            0.3730899528276108
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 117414,
+          "denominator": 8269648,
+          "rate": 0.0141981859445529,
+          "wilson95": [
+            0.014117777757449964,
+            0.014279045465697202
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 112577,
+          "denominator": 287790,
+          "rate": 0.39117759477396713,
+          "wilson95": [
+            0.3893960947624823,
+            0.39296199989831276
+          ]
+        },
+        "share_purchases_without_cart_event": 0.07536363787716505,
+        "share_purchases_without_view_event": 0.015311360596693545,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.016750656200659242,
+          "2019-Nov": 0.007541278115776242,
+          "2019-Oct": 0.008865810921220551,
+          "2020-Apr": 0.01771991003130564,
+          "2020-Feb": 0.013932893819956164,
+          "2020-Jan": 0.013313309707255788,
+          "2020-Mar": 0.017771078742557823
+        }
+      },
+      "ctx_smartphone": {
+        "kyn_product_vertical": null,
+        "category_predicate": "category_code = 'electronics.smartphone'",
+        "view_to_purchase_session_product": {
+          "numerator": 667686,
+          "denominator": 17781125,
+          "rate": 0.03755026748869939,
+          "wilson95": [
+            0.03746200565819971,
+            0.03763872913571781
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 617638,
+          "denominator": 8253128,
+          "rate": 0.07483683762083904,
+          "wilson95": [
+            0.07465751840567039,
+            0.07501655262437931
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 516596,
+          "denominator": 1154152,
+          "rate": 0.4475978900526101,
+          "wilson95": [
+            0.44669089681529234,
+            0.4485052321172584
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 404130,
+          "denominator": 11063439,
+          "rate": 0.0365284248414982,
+          "wilson95": [
+            0.0364180409649833,
+            0.0366391305720732
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 329924,
+          "denominator": 718214,
+          "rate": 0.4593672637960274,
+          "wilson95": [
+            0.4582149538849675,
+            0.46052000836347234
+          ]
+        },
+        "share_purchases_without_cart_event": 0.23248717087766946,
+        "share_purchases_without_view_event": 0.008010958611037651,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.014884460895145888,
+          "2019-Nov": 0.03629368393336052,
+          "2019-Oct": 0.04366594278034964,
+          "2020-Apr": 0.003171562366964666,
+          "2020-Feb": 0.0024363415812576456,
+          "2020-Jan": 0.010278490650249087,
+          "2020-Mar": 0.002707012639288105
+        }
+      },
+      "ctx_category_code_missing": {
+        "kyn_product_vertical": null,
+        "category_predicate": "category_code IS NULL",
+        "view_to_purchase_session_product": {
+          "numerator": 705544,
+          "denominator": 42943826,
+          "rate": 0.01642946299195605,
+          "wilson95": [
+            0.016391486221175578,
+            0.016467526276507705
+          ]
+        },
+        "view_to_purchase_session_group": {
+          "numerator": 670891,
+          "denominator": 16839798,
+          "rate": 0.0398396109026961,
+          "wilson95": [
+            0.03974630244389398,
+            0.03993312930306763
+          ]
+        },
+        "cart_to_purchase_session_product": {
+          "numerator": 520352,
+          "denominator": 1601112,
+          "rate": 0.3249941290802892,
+          "wilson95": [
+            0.3242690641525828,
+            0.32572003376966635
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 476518,
+          "denominator": 29514365,
+          "rate": 0.016145290606794354,
+          "wilson95": [
+            0.0160998840831804,
+            0.016190823083159032
+          ]
+        },
+        "cart_to_purchase_user_product_7d": {
+          "numerator": 355108,
+          "denominator": 1039274,
+          "rate": 0.3416885248740948,
+          "wilson95": [
+            0.34077728133286467,
+            0.3426009387414838
+          ]
+        },
+        "share_purchases_without_cart_event": 0.2702917980187801,
+        "share_purchases_without_view_event": 0.010590439435924475,
+        "view_to_purchase_session_product_by_month": {
+          "2019-Dec": 0.017825545146074796,
+          "2019-Nov": 0.015341364131021985,
+          "2019-Oct": 0.01741464416252719,
+          "2020-Apr": 0.016309382068529433,
+          "2020-Feb": 0.013783384556963537,
+          "2020-Jan": 0.013835764472538621,
+          "2020-Mar": 0.021208990738067514
+        }
+      }
+    },
+    "price_bands": {
+      "lt25": {
+        "price_range": [
+          0,
+          25
+        ],
+        "view_to_purchase_session_product": {
+          "numerator": 425461,
+          "denominator": 25640544,
+          "rate": 0.01659329068837229,
+          "wilson95": [
+            0.01654391863897929,
+            0.01664280758545015
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 282021,
+          "denominator": 17536467,
+          "rate": 0.01608197363813361,
+          "wilson95": [
+            0.01602320519729616,
+            0.01614095408869833
+          ]
+        }
+      },
+      "25_100": {
+        "price_range": [
+          25,
+          100
+        ],
+        "view_to_purchase_session_product": {
+          "numerator": 1300487,
+          "denominator": 70150916,
+          "rate": 0.018538417944535465,
+          "wilson95": [
+            0.018506879399895832,
+            0.01857000921877221
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 865786,
+          "denominator": 47396269,
+          "rate": 0.01826696527526249,
+          "wilson95": [
+            0.018228879646327637,
+            0.018305128992938662
+          ]
+        }
+      },
+      "100_300": {
+        "price_range": [
+          100,
+          300
+        ],
+        "view_to_purchase_session_product": {
+          "numerator": 2478582,
+          "denominator": 87485739,
+          "rate": 0.028331268939729707,
+          "wilson95": [
+            0.028296522295131285,
+            0.02836605700584384
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 1538257,
+          "denominator": 56315791,
+          "rate": 0.02731484318492481,
+          "wilson95": [
+            0.027272303961704894,
+            0.027357446894514803
+          ]
+        }
+      },
+      "ge300": {
+        "price_range": [
+          300,
+          1000000000000.0
+        ],
+        "view_to_purchase_session_product": {
+          "numerator": 1776495,
+          "denominator": 76871877,
+          "rate": 0.02310981687099952,
+          "wilson95": [
+            0.023076252591641064,
+            0.023143428812884486
+          ]
+        },
+        "view_to_purchase_user_product_7d": {
+          "numerator": 1061285,
+          "denominator": 49757954,
+          "rate": 0.02132895174910126,
+          "wilson95": [
+            0.02128884475132284,
+            0.021369132656470398
+          ]
+        }
+      }
+    },
+    "daily_store_session_product_rate": {
+      "n_days": 213,
+      "p10": 0.020304338718204692,
+      "p25": 0.021540948155553092,
+      "median": 0.023222027516959908,
+      "p75": 0.025320105721276874,
+      "p90": 0.027812949707514904,
+      "note": "spread of daily pooled rates (days with >10k viewed session-products); temporal variability only"
+    }
+  },
+  "purchase_price_stats_currency_unspecified": {
+    "all_store": {
+      "n_purchase_events": 6697489,
+      "mean": 300.21,
+      "p10": 32.6,
+      "p25": 84.94,
+      "median": 177.84,
+      "p75": 368.09,
+      "p90": 807.74
+    },
+    "audio": {
+      "n_purchase_events": 244201,
+      "mean": 352.78,
+      "p10": 42.47,
+      "p25": 141.55,
+      "median": 236.81,
+      "p75": 437.08,
+      "p90": 849.19
+    },
+    "computing_accessories": {
+      "n_purchase_events": 7735,
+      "mean": 42.9,
+      "p10": 4.86,
+      "p25": 9.24,
+      "median": 24.59,
+      "p75": 56.36,
+      "p90": 97.54
+    },
+    "cameras_creator_gear": {
+      "n_purchase_events": 50106,
+      "mean": 60.14,
+      "p10": 10.27,
+      "p25": 20.57,
+      "median": 33.44,
+      "p75": 56.6,
+      "p90": 100.36
+    },
+    "fitness_equipment": {
+      "n_purchase_events": 27758,
+      "mean": 203.92,
+      "p10": 33.44,
+      "p25": 64.09,
+      "median": 156.22,
+      "p75": 252.26,
+      "p90": 406.7
+    },
+    "apparel": {
+      "n_purchase_events": 444234,
+      "mean": 137.42,
+      "p10": 20.01,
+      "p25": 32.95,
+      "median": 66.93,
+      "p75": 154.42,
+      "p90": 384.8
+    },
+    "grooming": {
+      "n_purchase_events": 20019,
+      "mean": 40.47,
+      "p10": 12.63,
+      "p25": 15.68,
+      "median": 27.0,
+      "p75": 46.31,
+      "p90": 68.19
+    },
+    "home_goods": {
+      "n_purchase_events": 193003,
+      "mean": 117.04,
+      "p10": 9.5,
+      "p25": 21.62,
+      "median": 51.46,
+      "p75": 111.97,
+      "p90": 257.38
+    },
+    "ctx_smartphone": {
+      "n_purchase_events": 734037,
+      "mean": 462.48,
+      "p10": 128.42,
+      "p25": 170.04,
+      "median": 262.56,
+      "p75": 725.08,
+      "p90": 1004.9
+    },
+    "ctx_category_code_missing": {
+      "n_purchase_events": 760784,
+      "mean": 130.04,
+      "p10": 16.99,
+      "p25": 34.75,
+      "median": 58.51,
+      "p75": 146.72,
+      "p90": 316.1
+    },
+    "_session_order_value_all_store": {
+      "n_orders": 5449933,
+      "mean": 368.93,
+      "p10": 34.75,
+      "p25": 90.35,
+      "median": 195.22,
+      "p75": 437.31,
+      "p90": 915.85
+    }
+  },
+  "runtime_seconds": 2176.9
+}

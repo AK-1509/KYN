@@ -12,6 +12,7 @@ Usage: python3 -I research/preprocessing/build_registry.py
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -61,9 +62,12 @@ def rees46_records() -> list[dict]:
     mc = PRE / "outputs" / "rees46_multicategory_funnel_stats.json"
     if mc.exists():
         d = json.loads(mc.read_text())
-        months = sorted(d["months"].keys())
+        months = sorted(d["months"].keys(), key=lambda m: dt.datetime.strptime(m, "%Y-%b"))
         period = f"{months[0]}..{months[-1]} ({len(months)} monthly files)"
         groups = d["pooled"]["groups"]
+        rows = sum(v["base"]["rows"] for v in d["months"].values())
+        cat_missing_pct = round(100 * sum(v["base"]["cat_missing"] for v in d["months"].values()) / rows)
+        no_cart_pct = round(100 * groups["all_store"]["share_purchases_without_cart_event"])
         for g, gd in groups.items():
             if g.startswith("ctx_"):
                 continue
@@ -101,9 +105,9 @@ def rees46_records() -> list[dict]:
                                          f"event of the same product in the same session; {scope}. Exact-duplicate log rows removed."),
                 "aggregationMethod": "pooled ratio of counts over all months",
                 "evidenceClass": "broad_proxy",
-                "limitations": ("On-site e-commerce sessions of one anonymous store (traffic source unknown; not creator traffic, "
-                                "not exposure-to-purchase). Category taxonomy is the store's own and partly noisy; ~32% of events "
-                                "lack category_code. 2019-2020 data, pre-/early-COVID, includes Black Friday/holiday months. "
+                "limitations": ("Broad proxy for creator traffic. On-site e-commerce sessions of one anonymous store (traffic "
+                                "source unknown; not creator traffic, not exposure-to-purchase). Category taxonomy is the store's own "
+                                f"and partly noisy; ~{cat_missing_pct}% of deduplicated events lack category_code. 2019-2020 data, pre-/early-COVID, includes Black Friday/holiday months. "
                                 "Same-session window undercounts purchases completed in later sessions. Geography and currency not published."),
                 "verifiedAt": VERIFIED_AT,
                 "derivation": (f"research/preprocessing/rees46_funnel_stats.py --store multicategory -> "
@@ -128,7 +132,8 @@ def rees46_records() -> list[dict]:
                                      "file are excluded (censoring guard)."),
             "aggregationMethod": "pooled ratio of counts over all months",
             "evidenceClass": "broad_proxy",
-            "limitations": ("Cart events are incompletely logged in this dataset (a large share of purchases has no cart event), "
+            "limitations": ("Broad proxy for creator traffic. Cart events are incompletely logged in this dataset "
+                            f"(~{no_cart_pct}% of purchased session-products have no cart event in the same session), "
                             "so this is P(purchase | logged cart), not a full checkout funnel. On-site sessions of one store; "
                             "traffic source unknown; not creator traffic."),
             "verifiedAt": VERIFIED_AT,
@@ -138,7 +143,7 @@ def rees46_records() -> list[dict]:
     cs = PRE / "outputs" / "rees46_cosmetics_funnel_stats.json"
     if cs.exists():
         d = json.loads(cs.read_text())
-        months = sorted(d["months"].keys())
+        months = sorted(d["months"].keys(), key=lambda m: dt.datetime.strptime(m, "%Y-%b"))
         period = f"{months[0]}..{months[-1]} ({len(months)} monthly files)"
         m = d["pooled"]["groups"]["all_store"]["view_to_purchase_user_product_7d"]
         recs.append({
@@ -158,9 +163,9 @@ def rees46_records() -> list[dict]:
                                      "the same product by the same user within 7 days; views in the last 7 days of each file excluded."),
             "aggregationMethod": "pooled ratio of counts over all months",
             "evidenceClass": "broad_proxy",
-            "limitations": ("Single cosmetics/beauty-supplies shop (mostly low-priced nail and beauty items; ~98% of events lack "
-                            "category_code, so it is not mapped to a KYN vertical). In this log ~81% of purchases are recorded in a "
-                            "different session than the view, so the user-level 7-day definition is used. Traffic source unknown; "
+            "limitations": ("Broad proxy for creator traffic. Single cosmetics/beauty-supplies shop (mostly low-priced nail and beauty items; ~98% of events lack "
+                            "category_code, so it is not mapped to a KYN vertical). In this log ~81% of purchased session-products have "
+                            "no view of that product in the same session, so the user-level 7-day definition is used. Traffic source unknown; "
                             "not creator traffic; 2019-2020."),
             "verifiedAt": VERIFIED_AT,
             "derivation": ("research/preprocessing/rees46_funnel_stats.py --store cosmetics -> "

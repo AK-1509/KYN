@@ -123,7 +123,7 @@
     "conversionDefinition": "Unbounce landing-page conversion rate: click, form, or mixed (click + form) conversion events on the landing page per visitor (denominator wording not specified on the fetched pages). Pages with <50 visitors or no conversions excluded.",
     "aggregationMethod": "median of landing pages (all industries)",
     "evidenceClass": "broad_proxy",
-    "limitations": "Landing-page goal completion across all traffic sources, not creator traffic; 'conversion' includes click-through conversions (not only leads) and is not a purchase. Survivorship: pages with zero conversions excluded, which biases the median upward. Unbounce customers only.",
+    "limitations": "Broad proxy for creator traffic. Landing-page goal completion across all traffic sources, not creator traffic; 'conversion' includes click-through conversions (not only leads) and is not a purchase. Survivorship: pages with zero conversions excluded, which biases the median upward. Unbounce customers only.",
     "verifiedAt": "2026-12-09",
     "derivation": null
   },
@@ -149,13 +149,16 @@
     "rate": 0.038,
     "valueMinor": null,
     "currency": null,
-    "distribution": { "median": 0.038, "p75": 0.116 },
+    "distribution": {
+      "median": 0.038,
+      "p75": 0.116
+    },
     "measurementPeriod": "2023-07-23/2024-07-23",
     "attributionWindow": null,
     "conversionDefinition": "Median Unbounce landing-page conversion rate for SaaS pages (goal completion such as demo request, free-trial signup, gated download or webinar signup). p75 is the stated top-quartile threshold ('11.6% or above').",
     "aggregationMethod": "median of landing pages (SaaS industry); p75 = reported top-25% threshold",
     "evidenceClass": "broad_proxy",
-    "limitations": "Mixed traffic sources, not creator traffic; lead/trial goal mix not separable; Unbounce's 'SaaS' industry also contains hardware and data/infrastructure subcategories, so mapping to productivity_saas is approximate. Pages with zero conversions excluded.",
+    "limitations": "Broad proxy for creator traffic. Mixed traffic sources, not creator traffic; lead/trial goal mix not separable; Unbounce's 'SaaS' industry also contains hardware and data/infrastructure subcategories, so mapping to productivity_saas is approximate. Pages with zero conversions excluded.",
     "verifiedAt": "2026-12-09",
     "derivation": null
   },
@@ -187,7 +190,7 @@
     "conversionDefinition": "Median Unbounce landing-page conversion rate for the 'online course' education subcategory (landing-page goal completion; not necessarily a paid enrolment).",
     "aggregationMethod": "median of landing pages (subcategory)",
     "evidenceClass": "broad_proxy",
-    "limitations": "Goal completion (often free sign-up / enquiry) rather than a paid purchase; mixed traffic sources; Unbounce customers only; pages with zero conversions excluded. Do not use as a click-to-purchase rate for paid courses.",
+    "limitations": "Broad proxy for creator traffic. Goal completion (often free sign-up / enquiry) rather than a paid purchase; mixed traffic sources; Unbounce customers only; pages with zero conversions excluded. Do not use as a click-to-purchase rate for paid courses.",
     "verifiedAt": "2026-12-09",
     "derivation": null
   },
@@ -219,7 +222,7 @@
     "conversionDefinition": "AppTweak conversion rate = App Units / Page Views, where App Units are first-time downloads (paid and free). On the App Store users can also download directly from search/browse results, so the ratio can exceed 100% for individual apps.",
     "aggregationMethod": "average across categories as reported (weighting not stated)",
     "evidenceClass": "broad_proxy",
-    "limitations": "All App Store traffic (search, browse, referrals), not creator-link traffic; numerator includes installs that never viewed the product page, inflating the ratio relative to a strict page-view-to-install rate; category-level values vary from 5.2% (Games – Trivia) to 52.8% (Food & Drink). Install is not a qualified/registered install.",
+    "limitations": "Broad proxy for creator traffic. All App Store traffic (search, browse, referrals), not creator-link traffic; numerator includes installs that never viewed the product page, inflating the ratio relative to a strict page-view-to-install rate; category-level values vary from 5.2% (Games – Trivia) to 52.8% (Food & Drink). Install is not a qualified/registered install.",
     "verifiedAt": "2026-12-09",
     "derivation": null
   },
@@ -251,7 +254,7 @@
     "conversionDefinition": "AppTweak conversion rate = installs (app units) / store listing page views on US Google Play.",
     "aggregationMethod": "average across categories as reported (weighting not stated)",
     "evidenceClass": "broad_proxy",
-    "limitations": "All Play Store traffic, not creator-link traffic; category values range from 6.6% (Games – Strategy) to 62.3% (Auto & Vehicles). The article contains a typo comparing against the App Store ('(25%)'), so re-verify before relying on the exact figure. Install is not a qualified/registered install.",
+    "limitations": "Broad proxy for creator traffic. All Play Store traffic, not creator-link traffic; category values range from 6.6% (Games – Strategy) to 62.3% (Auto & Vehicles). The article contains a typo comparing against the App Store ('(25%)'), so re-verify before relying on the exact figure. Install is not a qualified/registered install.",
     "verifiedAt": "2026-12-09",
     "derivation": null
   },
@@ -283,7 +286,7 @@
     "conversionDefinition": "Free-to-paid conversion: percentage of leads or free signups that become a paying customer within six months (all self-serve models pooled: freemium, free trial with and without credit card, reverse trial).",
     "aggregationMethod": "median across 200 products (self-reported survey)",
     "evidenceClass": "broad_proxy",
-    "limitations": "Self-reported survey of 200 mostly B2B software products (55% mostly SaaS, 30% AI/SaaS hybrid, 9% AI-native); pools trial models whose conversion differs ~5x (credit-card-required trials 'good' 25-35% vs no-card 4-6%); not creator traffic; B2C consumer apps under-represented.",
+    "limitations": "Broad proxy for creator traffic. Self-reported survey of 200 mostly B2B software products (55% mostly SaaS, 30% AI/SaaS hybrid, 9% AI-native); pools trial models whose conversion differs ~5x (credit-card-required trials 'good' 25-35% vs no-card 4-6%); not creator traffic; B2C consumer apps under-represented.",
     "verifiedAt": "2026-12-09",
     "derivation": null
   },
@@ -315,7 +318,7 @@
     "conversionDefinition": "Average order value of affiliate/partnership-attributed orders on the impact.com platform (AOV rose from $118 in 2024 to $123 in 2025; 2.5 items per order, $49 average item value). AOV definition not stated on the page.",
     "aggregationMethod": "as reported (aggregation across brands not stated)",
     "evidenceClass": "broad_proxy",
-    "limitations": "Retail & Shopping brands only (apparel/shoes/accessories, computers & electronics, health & beauty, home & garden), all partner types (coupon, cashback, content, creator) pooled; not creator-specific; currency assumed USD from '$' sign; no dispersion reported.",
+    "limitations": "Broad proxy for creator traffic. Retail & Shopping brands only (apparel/shoes/accessories, computers & electronics, health & beauty, home & garden), all partner types (coupon, cashback, content, creator) pooled; not creator-specific; currency assumed USD from '$' sign; no dispersion reported.",
     "verifiedAt": "2026-12-09",
     "derivation": null
   }

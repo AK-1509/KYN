@@ -15,7 +15,7 @@ our inspection.
 | `event_type` | enum | `view` (product page view), `cart` (add to cart), `remove_from_cart`, `purchase` | multi-category Oct-2019 file contains no `remove_from_cart` |
 | `product_id` | int64 | product id | |
 | `category_id` | int64 | category id | |
-| `category_code` | string, nullable | store taxonomy, dot-separated (e.g. `electronics.audio.headphone`) | missing for ~32% of multi-category events (Oct-2019: 13.5M of 42.4M) and ~98% of cosmetics events; source notes it is "usually missing for accessories"; codes are the store's own and occasionally noisy |
+| `category_code` | string, nullable | store taxonomy, dot-separated (e.g. `electronics.audio.headphone`) | missing for ~15.9% of deduplicated multi-category events pooled over 2019-Oct..2020-Apr (≈32% in Oct/Nov 2019, ≈9-11% from Dec 2019 on) and ~98% of cosmetics events; source notes it is "usually missing for accessories"; codes are the store's own and occasionally noisy |
 | `brand` | string, nullable | lower-cased brand name | ~14% missing (multi-category Oct-2019) |
 | `price` | float | product price | **currency not stated by the publisher** |
 | `user_id` | int64 | permanent user id | |
