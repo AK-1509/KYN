@@ -296,12 +296,14 @@ export function recommendFrom(all: SponsorSummaryView[], creator: RecommendInput
 export interface DiscoveryContext {
   catalog: { version: string | null; publicCount: number; matches: boolean };
   own: CatalogRows;
-  creator: (ForecastInputs & RecommendInputs & { savedSponsorIds: string[] }) | null;
+  /** Benchmarks are not included: they ship in the static catalog, under the same version. */
+  creator: (Omit<ForecastInputs, "benchmarks"> & RecommendInputs & { savedSponsorIds: string[] }) | null;
 }
 
-/** The static public catalog shipped with the web app (generated from the same seed as D1). */
+/** The static public catalog shipped with the web app (generated from the same seed as D1, benchmarks included). */
 export interface PublicCatalog extends CatalogRows {
   catalogVersion: string | null;
+  benchmarks: BenchmarkRecord[];
 }
 
 /** Answer a list request entirely in memory: what the browser runs instead of calling the Worker. */
@@ -309,7 +311,8 @@ export function localList(pub: PublicCatalog, ctx: DiscoveryContext, params: Lis
   const rows = mergeCatalog(pub, ctx.own);
   const sponsors = selectSponsors(rows.sponsors, params);
   const saved = new Set(params.creatorId ? (ctx.creator?.savedSponsorIds ?? []) : []);
-  const items = finishList(sponsors, rows, params, params.creatorId ? ctx.creator : null, saved, now);
+  const inputs = params.creatorId && ctx.creator ? { ...ctx.creator, benchmarks: pub.benchmarks } : null;
+  const items = finishList(sponsors, rows, params, inputs, saved, now);
   return { sponsors: items, total: items.length };
 }
 

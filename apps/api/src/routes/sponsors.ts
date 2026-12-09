@@ -10,7 +10,7 @@ import { ExtractionError, extractFromUrl } from "../integrations/extract";
 import { newId } from "../services/crypto";
 import { finishList, listSchema, recommendFrom, recommendSchema, serializeSponsor, type DiscoveryContext, type ForecastInputs, type ListParams } from "../services/catalog-view";
 import { forecastContext } from "../services/forecasts";
-import { getOwnedCreator, getVisibleSponsor, loadContacts, loadSponsorBundle, visibleSponsorFilter } from "../services/workspace";
+import { getOwnedCreator, getVisibleSponsor, loadContacts, loadContentVerticals, loadCreatorContext, loadOutcomes, loadSponsorBundle, visibleSponsorFilter } from "../services/workspace";
 
 export const sponsorRoutes = new Hono<AppEnv>();
 
@@ -59,23 +59,11 @@ sponsorRoutes.post("/discovery/search", async (c) => {
   return c.json({ sponsors: items, total: items.length });
 });
 
-async function contentVerticals(c: Context<AppEnv>, creatorId: string): Promise<string[]> {
-  const classified = await c.var.db
-    .select({ v: schema.contentClassifications.productVerticals })
-    .from(schema.contentClassifications)
-    .innerJoin(schema.contentRecords, eq(schema.contentRecords.id, schema.contentClassifications.contentId))
-    .where(eq(schema.contentRecords.creatorId, creatorId))
-    .all();
-  const out = new Set<string>();
-  for (const row of classified) for (const v of (row.v as Array<{ label: string }>) ?? []) out.add(v.label);
-  return [...out];
-}
-
 /** Recommendations: sponsors whose verticals fit the creator's niches and content, ranked by forecast. */
 sponsorRoutes.post("/discovery/recommend", async (c) => {
   const { creatorId, limit } = await body(c, recommendSchema);
   const creator = await getOwnedCreator(c.var.db, c.var.user!.id, creatorId);
-  const [verticals, all] = await Promise.all([contentVerticals(c, creator.id), listSponsors(c, { creatorId, limit: 300 })]);
+  const [verticals, all] = await Promise.all([loadContentVerticals(c.var.db, creator.id), listSponsors(c, { creatorId, limit: 300 })]);
   return c.json(recommendFrom(all, { primaryNiche: creator.primaryNiche, secondaryNiches: creator.secondaryNiches, contentVerticals: verticals }, limit));
 });
 
@@ -101,13 +89,16 @@ sponsorRoutes.get("/discovery/context", async (c) => {
   let creator: DiscoveryContext["creator"] = null;
   if (q.creatorId) {
     const row = await getOwnedCreator(db, userId, q.creatorId);
-    const [ctx, hits, verticals] = await Promise.all([
-      forecastContext(db, userId, row),
+    // Benchmarks are left out: the browser has them in the static catalog, under the version checked above.
+    const [creatorCtx, outcomes, hits, verticals] = await Promise.all([
+      loadCreatorContext(db, row),
+      loadOutcomes(db, userId, row.id),
       db.select({ s: schema.creatorHitlists.sponsorId }).from(schema.creatorHitlists).where(eq(schema.creatorHitlists.creatorId, row.id)).all(),
-      contentVerticals(c, row.id),
+      loadContentVerticals(db, row.id),
     ]);
     creator = {
-      ...ctx,
+      creatorCtx,
+      outcomes,
       campaignAssumptions: row.campaignAssumptions,
       primaryNiche: row.primaryNiche,
       secondaryNiches: row.secondaryNiches,

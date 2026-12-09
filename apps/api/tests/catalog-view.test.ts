@@ -54,6 +54,13 @@ describe("browser-side discovery matches the Worker", () => {
     expect(fewer.data.catalog.matches).toBe(false);
   });
 
+  it("ships benchmarks in the static catalog, under its version, and leaves them out of the context", () => {
+    expect(pub.benchmarks.length).toBeGreaterThan(0);
+    expect(ctx.creator).not.toBeNull();
+    expect(ctx.creator).not.toHaveProperty("benchmarks");
+    expect(ctx.creator!.creatorCtx.videos.length).toBeGreaterThan(0);
+  });
+
   const cases: Array<Record<string, string>> = [
     {},
     { limit: "20" },

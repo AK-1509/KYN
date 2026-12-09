@@ -1,7 +1,7 @@
 /**
  * Loaders that turn persisted records into engine contexts, with server-side ownership checks.
  */
-import { and, asc, desc, eq, isNull, or } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, or, sql } from "drizzle-orm";
 import { familyOfEvent, type ConversionEvent } from "@kyn/shared";
 import { loadRegistry, type BenchmarkRecord, type CreatorContext, type CreatorOutcome } from "@kyn/intelligence";
 import type { DB } from "../db";
@@ -37,14 +37,22 @@ export async function loadLatestAudience(db: DB, creatorId: string) {
   return db.select().from(schema.audienceSnapshots).where(eq(schema.audienceSnapshots.creatorId, creatorId)).orderBy(desc(schema.audienceSnapshots.capturedAt)).get();
 }
 
+/**
+ * The engine's view of a creator. Selects only the columns the engine reads: a creator can have
+ * a thousand imported videos, and mapping full rows (descriptions, classification details) costs
+ * Worker CPU on every forecast request.
+ */
 export async function loadCreatorContext(db: DB, creator: CreatorRow): Promise<CreatorContext> {
+  const cr = schema.contentRecords;
+  const k = schema.contentClassifications;
+  const a = schema.audienceSnapshots;
   const [audience, content] = await Promise.all([
-    loadLatestAudience(db, creator.id),
+    db.select({ geography: a.geography }).from(a).where(eq(a.creatorId, creator.id)).orderBy(desc(a.capturedAt)).get(),
     db
-      .select({ c: schema.contentRecords, k: schema.contentClassifications })
-      .from(schema.contentRecords)
-      .leftJoin(schema.contentClassifications, eq(schema.contentClassifications.contentId, schema.contentRecords.id))
-      .where(eq(schema.contentRecords.creatorId, creator.id))
+      .select({ id: cr.id, title: cr.title, views: cr.views, publishedAt: cr.publishedAt, isSponsored: cr.isSponsored, format: k.format, niche: k.primaryNiche, topic: k.topic })
+      .from(cr)
+      .leftJoin(k, eq(k.contentId, cr.id))
+      .where(eq(cr.creatorId, creator.id))
       .all(),
   ]);
   return {
@@ -55,17 +63,28 @@ export async function loadCreatorContext(db: DB, creator: CreatorRow): Promise<C
     scenarioCtr: creator.scenarioCtr,
     profileVersion: creator.version,
     geography: audience?.geography ?? {},
-    videos: content.map(({ c, k }) => ({
-      id: c.id,
-      title: c.title,
-      views: c.views,
-      publishedAt: c.publishedAt,
-      format: (k?.format as CreatorContext["videos"][number]["format"]) ?? null,
-      niche: k?.primaryNiche ?? null,
-      topic: k?.topic ?? null,
-      isSponsored: c.isSponsored,
+    videos: content.map((v) => ({
+      id: v.id,
+      title: v.title,
+      views: v.views,
+      publishedAt: v.publishedAt,
+      format: (v.format as CreatorContext["videos"][number]["format"]) ?? null,
+      niche: v.niche ?? null,
+      topic: v.topic ?? null,
+      isSponsored: v.isSponsored,
     })),
   };
+}
+
+/** Distinct product-vertical labels across the creator's classified content, computed inside the database. */
+export async function loadContentVerticals(db: DB, creatorId: string): Promise<string[]> {
+  const rows = await db.all<{ label: string | null }>(sql`
+    SELECT DISTINCT json_extract(v.value, '$.label') AS label
+    FROM ${schema.contentClassifications} AS k
+    JOIN ${schema.contentRecords} AS r ON r.id = k.content_id
+    JOIN json_each(k.product_verticals) AS v
+    WHERE r.creator_id = ${creatorId}`);
+  return rows.map((r) => r.label).filter((l): l is string => typeof l === "string");
 }
 
 import { sortContacts } from "./catalog-view";

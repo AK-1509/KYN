@@ -26,7 +26,11 @@ for (const f of files) {
 }
 const report = normalizeSeeds(raw);
 const sponsors = report.accepted.sort((a, b) => a.brandName.localeCompare(b.brandName));
-const contentHash = createHash("sha256").update(JSON.stringify(sponsors)).digest("hex").slice(0, 10);
+// The benchmark registry is seeded from the same file, so the version covers it too: the browser
+// ships both (apps/web/src/generated/catalog.json) and trusts them only while D1 holds this version.
+const registryRaw = JSON.parse(readFileSync(join(root, "packages/intelligence/benchmarks/registry.json"), "utf8"));
+const reg = loadRegistry(registryRaw);
+const contentHash = createHash("sha256").update(JSON.stringify({ sponsors, benchmarks: reg.records })).digest("hex").slice(0, 10);
 const catalogVersion = `catalog-${contentHash}`;
 
 mkdirSync(outDir, { recursive: true });
@@ -115,8 +119,6 @@ for (const s of sponsors) {
 }
 
 // Benchmark registry
-const registryRaw = JSON.parse(readFileSync(join(root, "packages/intelligence/benchmarks/registry.json"), "utf8"));
-const reg = loadRegistry(registryRaw);
 lines.push("DELETE FROM marketing_benchmarks;");
 for (const b of reg.records)
   lines.push(

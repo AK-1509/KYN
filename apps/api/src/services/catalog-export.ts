@@ -1,9 +1,11 @@
 import { isNull } from "drizzle-orm";
 import { schema, type DB } from "../db";
 import type { PublicCatalog } from "./catalog-view";
+import { loadBenchmarks } from "./workspace";
 
 /**
- * The public sponsor catalog (rows with no owner) exactly as the database returns it. The build
+ * The public sponsor catalog (rows with no owner) and the benchmark registry, exactly as the
+ * database returns them. The build
  * runs this against the seed in sql.js and ships the result as a static file, so the browser can
  * list and forecast sponsors without asking the Worker. Rows keep database order, which is the
  * order the Worker's own queries return them in.
@@ -25,5 +27,6 @@ export async function exportPublicCatalog(db: DB): Promise<PublicCatalog> {
     programs: strip(programs.filter((p) => ids.has(p.sponsorId))),
     products: strip(products.filter((p) => ids.has(p.sponsorId))),
     contacts: strip(contacts.filter((c) => ids.has(c.sponsorId))),
+    benchmarks: await loadBenchmarks(db),
   };
 }
