@@ -15,7 +15,7 @@
 
 ## CSRF
 
-For requests that change state (anything other than `GET`, `HEAD` or `OPTIONS`), an `Origin` header that doesn't match the app's host is rejected. Signed-in requests must also send `X-CSRF-Token` equal to the session's token, whether or not an `Origin` header is present. Together with the `SameSite=Lax` cookie, this blocks cross-site requests (tests: "enforces CSRF on state-changing requests" and e2e 26).
+For requests that change state (anything other than `GET`, `HEAD` or `OPTIONS`), an `Origin` header that doesn't match the app's host is rejected. Signed-in requests must also send `X-CSRF-Token` equal to the session's token (compared in constant time), whether or not an `Origin` header is present. Together with the `SameSite=Lax` cookie, this blocks cross-site requests (tests: "enforces CSRF on state-changing requests" and e2e 26).
 
 ## Authorisation and isolation
 
@@ -33,8 +33,13 @@ These are durable fixed-window counters in D1 (`rate_limits`), keyed by bucket a
 | Sign-up | 10 per hour |
 | Log-in | 10 per 15 minutes |
 | URL extraction | 30 per hour |
+| Account deletion (password re-check) | 10 per 15 minutes |
 
 The e2e global setup clears local counters, and only when `E2E_BASE_URL` is unset (local runs). Remote limits are never reset.
+
+## Links users enter
+
+Every URL field a user can fill in (sponsor website, program and contact links, channel, thumbnail and campaign content URLs) accepts only `http:` and `https:` (`webUrl()` in `packages/shared/src/domain.ts`). Zod's plain `.url()` also accepts `javascript:` and `data:`, and these values are rendered as links. React 19 and the CSP would already block a `javascript:` link from running; the schema stops it being stored at all (test: "accepts only http(s) links, never javascript: or data:").
 
 ## Outbound requests (SSRF)
 
@@ -69,7 +74,7 @@ Cross-Origin-Opener-Policy: same-origin
 - **Contacts**: only *published* partnership pathways (program pages, partnership forms, published partnership emails), each with its source. KYN does not guess personal email addresses.
 - **Opt-out**: an opted-out opportunity blocks drafts and follow-ups (`409 opted_out`).
 - **No cross-creator pooling**: a creator's outcomes personalise only that creator's forecasts. Nothing is pooled across accounts to train a model.
-- **Export and deletion**: `GET /account/export` returns everything the user owns. `DELETE /account` (with `{ confirm: "DELETE" }`) revokes integrations and cascades the delete through every owned row.
+- **Export and deletion**: `GET /account/export` returns everything the user owns. `DELETE /account` (with `{ confirm: "DELETE", authKey }`) re-checks the password, so a stolen session cookie alone can't delete the account (wrong password: `403 invalid_credentials`). It then revokes integrations and cascades the delete through every owned row.
 - **CSV export**: values beginning with `=`, `+`, `-`, `@`, a tab or a carriage return are prefixed so spreadsheets don't execute them as formulas (tested).
 
 ## Reporting

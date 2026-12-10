@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { CONTENT_FORMATS, PLACEMENTS, PLATFORMS, COMMERCIAL_INTENTS } from "./taxonomy";
 
+/**
+ * A link a user enters, which the app later renders as an <a href>. Only http(s): z.string().url()
+ * alone also accepts javascript: and data: URLs.
+ */
+export const webUrl = () => z.url({ protocol: /^https?$/, message: "Enter a link that starts with https:// or http://" });
+
 /* ------------------------------------------------------------------ */
 /* Enumerations                                                        */
 /* ------------------------------------------------------------------ */
@@ -221,7 +227,7 @@ export const videoInputSchema = z.object({
   comments: z.number().int().min(0).nullable().optional(),
   publishedAt: z.string().max(40).nullable().optional(),
   durationSeconds: z.number().int().min(0).nullable().optional(),
-  thumbnailUrl: z.string().url().max(500).nullable().optional(),
+  thumbnailUrl: webUrl().max(500).nullable().optional(),
   isSponsored: z.boolean().optional(),
 });
 export type VideoInput = z.infer<typeof videoInputSchema>;
@@ -230,7 +236,7 @@ export const creatorInputSchema = z.object({
   creatorName: z.string().min(1).max(120),
   channelName: z.string().min(1).max(120),
   platform: z.enum(PLATFORMS),
-  channelUrl: z.string().url().max(300).nullable().optional(),
+  channelUrl: webUrl().max(300).nullable().optional(),
   subscribers: z.number().int().min(0).nullable().optional(),
   medianViews: z.number().int().min(0),
   uploadsPerMonth: z.number().min(0).max(200).nullable().optional(),
@@ -281,11 +287,11 @@ export type AssumptionsInput = z.input<typeof assumptionsSchema>;
 
 export const sponsorSubmitSchema = z.object({
   brandName: z.string().min(1).max(120),
-  website: z.string().url().max(300).nullable().optional(),
+  website: webUrl().max(300).nullable().optional(),
   description: z.string().max(1000).nullable().optional(),
   industry: z.string().max(40).nullable().optional(),
   productVertical: z.string().max(40),
-  programUrl: z.string().url().max(500).nullable().optional(),
+  programUrl: webUrl().max(500).nullable().optional(),
   conversionEvent: z.enum(CONVERSION_EVENTS).default("purchase"),
   compensationModels: z.array(z.enum(COMPENSATION_MODELS)).default(["unknown"]),
   commissionPct: z.number().min(0).max(100).nullable().optional(),
@@ -296,13 +302,13 @@ export const sponsorSubmitSchema = z.object({
   currency: currencySchema.default("USD"),
   cookieDays: z.number().int().min(0).max(3650).nullable().optional(),
   contactEmail: z.string().email().max(200).nullable().optional(),
-  contactUrl: z.string().url().max(500).nullable().optional(),
+  contactUrl: webUrl().max(500).nullable().optional(),
   targetMarkets: z.array(z.string().max(10)).default([]),
   notes: z.string().max(2000).nullable().optional(),
 });
 export type SponsorSubmit = z.infer<typeof sponsorSubmitSchema>;
 
-export const extractRequestSchema = z.object({ url: z.string().url().max(2000) });
+export const extractRequestSchema = z.object({ url: webUrl().max(2000) });
 
 export const forecastRequestSchema = z.object({
   creatorId: z.string().max(64),
@@ -326,7 +332,7 @@ export const opportunityPatchSchema = z.object({
   stage: z.enum(PIPELINE_STAGES).optional(),
   contactName: z.string().max(120).nullable().optional(),
   contactEmail: z.string().email().max(200).nullable().optional(),
-  contactUrl: z.string().url().max(500).nullable().optional(),
+  contactUrl: webUrl().max(500).nullable().optional(),
   proposedTerms: z.string().max(4000).nullable().optional(),
   agreedTerms: z.string().max(4000).nullable().optional(),
   agreedGuaranteedFeeMinor: minorSchema.min(0).nullable().optional(),
@@ -369,7 +375,7 @@ export const campaignCreateSchema = z.object({
   name: z.string().max(200).optional(),
   product: z.string().max(200).nullable().optional(),
   funnelType: z.enum(FUNNEL_TYPES).default("direct_sale"),
-  contentUrl: z.string().url().max(500).nullable().optional(),
+  contentUrl: webUrl().max(500).nullable().optional(),
   publishedAt: z.string().max(40).nullable().optional(),
   measurementWindowDays: z.number().int().min(1).max(365).default(30),
   guaranteedFeeMinor: minorSchema.min(0).default(0),
@@ -429,6 +435,8 @@ export const signupSchema = z.object({
   name: z.string().min(1).max(120),
 });
 export const loginSchema = z.object({ email: z.string().email().max(200), authKey: authKeyField });
+/** Deleting the account needs the typed confirmation and the password again, so a stolen session alone can't do it. */
+export const deleteAccountSchema = z.object({ confirm: z.literal("DELETE"), authKey: authKeyField });
 
 /* ------------------------------------------------------------------ */
 /* Errors                                                              */

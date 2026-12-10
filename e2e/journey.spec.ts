@@ -188,8 +188,25 @@ test("28/29. account export and deletion", async ({ page, baseURL }) => {
   expect(ex.status).toBe(200);
   expect(ex.data.creators.length).toBe(1);
   expect(JSON.stringify(ex.data)).not.toMatch(/passwordHash|password_hash|csrf/i);
-  expect((await api.del("/account", { confirm: "nope" })).status).toBe(400);
-  expect((await api.del("/account", { confirm: "DELETE" })).status).toBe(200);
+  const authKey = await deriveAuthKey(email, PASSWORD);
+  expect((await api.del("/account", { confirm: "nope", authKey })).status).toBe(400);
+  expect((await api.del("/account", { confirm: "DELETE" })).status).toBe(400);
+  expect((await api.del("/account", { confirm: "DELETE", authKey: await deriveAuthKey(email, `${PASSWORD}-wrong`) })).status).toBe(403);
+  expect((await api.get("/creators")).status).toBe(200);
+  // The successful delete goes through the Settings dialog, which asks for the password again.
+  // (Same user: the suite stays within the 10 sign-ups per hour the auth limiter allows.)
+  await page.goto("/app/settings?tab=data");
+  await page.getByRole("button", { name: "Delete account" }).click();
+  const dialog = page.getByRole("dialog");
+  const confirm = dialog.getByRole("button", { name: "Delete permanently" });
+  await dialog.getByLabel(/to confirm/).fill("DELETE");
+  await expect(confirm).toBeDisabled();
+  await dialog.getByLabel("Your password").fill(`${PASSWORD}-wrong`);
+  await confirm.click();
+  await expect(page.getByText("That password is incorrect.")).toBeVisible();
+  await dialog.getByLabel("Your password").fill(PASSWORD);
+  await confirm.click();
+  await page.waitForURL((u) => u.pathname === "/");
   expect((await api.get("/creators")).status).toBe(401);
   const fresh = new Api(page.request, baseURL!);
   expect((await fresh.post("/auth/login", { email, authKey: await deriveAuthKey(email, PASSWORD) })).status).toBe(401);

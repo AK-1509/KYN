@@ -1,12 +1,13 @@
 import { and, asc, eq, gte, lte } from "drizzle-orm";
 import { Hono } from "hono";
-import { z } from "zod";
-import { isoDate } from "@kyn/shared";
+import { deleteAccountSchema, isoDate } from "@kyn/shared";
 import type { Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema, inIds } from "../db";
 import { ApiError, body } from "../middleware/errors";
 import { destroySession } from "../middleware/auth";
+import { durableRateLimit } from "../middleware/security";
+import { verifyAuthKey } from "../services/crypto";
 import { disconnectYouTube } from "../integrations/youtube";
 import { getOwnedCreator } from "../services/workspace";
 
@@ -39,12 +40,18 @@ accountRoutes.get("/account/export", async (c) => {
   return new Response(JSON.stringify(data, null, 2), { headers: { "content-type": "application/json", "content-disposition": `attachment; filename="kyn-export-${isoDate(new Date())}.json"` } });
 });
 
-/** Permanent account deletion. All owned rows cascade from users via foreign keys. */
+/**
+ * Permanent account deletion. All owned rows cascade from users via foreign keys. Re-checks the
+ * password (as the derived key), so a stolen session cookie alone can't destroy the account.
+ */
 accountRoutes.delete("/account", async (c) => {
   if (c.var.config.mode === "demo") throw new ApiError(400, "demo", "Use “Reset demo” to clear the demo workspace.");
-  const b = await body(c, z.object({ confirm: z.literal("DELETE") }));
-  void b;
+  await durableRateLimit(c, "delete-account", 10, 900);
+  const b = await body(c, deleteAccountSchema);
   const uid = c.var.user!.id;
+  const row = await c.var.db.select({ passwordHash: schema.users.passwordHash, passwordSalt: schema.users.passwordSalt, passwordIterations: schema.users.passwordIterations }).from(schema.users).where(eq(schema.users.id, uid)).get();
+  // 403, not 401: the session is still valid, and the client treats 401 as signed out.
+  if (!row || !(await verifyAuthKey(b.authKey, row))) throw new ApiError(403, "invalid_credentials", "That password is incorrect.");
   // Revoke Google access before the token rows cascade away.
   await disconnectYouTube(c, uid);
   await destroySession(c);

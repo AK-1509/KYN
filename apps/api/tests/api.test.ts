@@ -154,6 +154,15 @@ describe("API", () => {
     expect((await b.get(`/sponsors/${id}`)).status).toBe(404);
   });
 
+  it("accepts only http(s) links, never javascript: or data:", async () => {
+    for (const bad of ["javascript:alert(1)", "data:text/html,<script>alert(1)</script>", "ftp://files.example/x"]) {
+      expect((await a.post("/sponsors/submit", { brandName: "Bad Link", productVertical: "supplements", website: bad })).status).toBe(400);
+      expect((await a.post("/sponsors/submit", { brandName: "Bad Link", productVertical: "supplements", contactUrl: bad })).status).toBe(400);
+      expect((await a.patch(`/creators/${creatorA}`, { channelUrl: bad })).status).toBe(400);
+    }
+    expect((await a.post("/sponsors/submit", { brandName: "Plain Http", productVertical: "supplements", website: "http://plain-http.example" })).status).toBe(201);
+  });
+
   it("evaluates an arbitrary offer with its flat fee (acceptance 9)", async () => {
     const r = await a.post("/sponsors/submit", {
       brandName: "Hydra Bottle Co",
@@ -234,8 +243,14 @@ describe("API", () => {
     expect(ex.status).toBe(200);
     expect(ex.data.creators.length).toBe(1);
     expect(JSON.stringify(ex.data)).not.toContain("passwordHash");
-    expect((await cl.del("/account", { confirm: "nope" })).status).toBe(400);
-    expect((await cl.del("/account", { confirm: "DELETE" })).status).toBe(200);
+    const authKey = await deriveAuthKey("dave@example.com", "correct horse battery staple");
+    expect((await cl.del("/account", { confirm: "nope", authKey })).status).toBe(400);
+    // The password is required again: a session cookie alone can't delete the account.
+    expect((await cl.del("/account", { confirm: "DELETE" })).status).toBe(400);
+    const wrong = await cl.del("/account", { confirm: "DELETE", authKey: await deriveAuthKey("dave@example.com", "not the password at all") });
+    expect(wrong.status).toBe(403);
+    expect((await cl.get("/creators")).status).toBe(200);
+    expect((await cl.del("/account", { confirm: "DELETE", authKey })).status).toBe(200);
     expect((await cl.get("/creators")).status).toBe(401);
     const relog = await new Client(app).login("dave@example.com", "correct horse battery staple");
     expect(relog.status).toBe(401);

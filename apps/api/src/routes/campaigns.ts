@@ -1,7 +1,7 @@
 import { and, asc, desc, eq} from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
-import { campaignCreateSchema, observationSchema, sumMoney, verticalLabel, type Assumptions } from "@kyn/shared";
+import { campaignCreateSchema, observationSchema, sumMoney, verticalLabel, webUrl, type Assumptions } from "@kyn/shared";
 import { leaveOneOutBacktest, type Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema, inIds } from "../db";
@@ -217,7 +217,7 @@ campaignRoutes.get("/campaigns/:id", async (c) => {
 
 campaignRoutes.patch("/campaigns/:id", async (c) => {
   const camp = await ownedCampaign(c, c.req.param("id"));
-  const b = await body(c, z.object({ status: z.enum(["active", "completed"]).optional(), contentUrl: z.string().url().max(500).nullable().optional(), publishedAt: z.string().max(40).nullable().optional(), name: z.string().max(200).optional() }));
+  const b = await body(c, z.object({ status: z.enum(["active", "completed"]).optional(), contentUrl: webUrl().max(500).nullable().optional(), publishedAt: z.string().max(40).nullable().optional(), name: z.string().max(200).optional() }));
   await c.var.db.update(schema.campaigns).set(b).where(eq(schema.campaigns.id, camp.id));
   if (b.status === "completed" && camp.opportunityId) await c.var.db.update(schema.outreachOpportunities).set({ stage: "completed" }).where(eq(schema.outreachOpportunities.id, camp.opportunityId));
   return c.json({ ok: true });

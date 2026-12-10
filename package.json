@@ -38,11 +38,12 @@
     "tsx": "^4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "^8.75.0",
-    "vitest": "^3.2.4"
+    "vitest": "^4.1.12"
   },
   "pnpm": {
     "overrides": {
-      "@cloudflare/workers-types": "4.20260702.1"
+      "@cloudflare/workers-types": "4.20260702.1",
+      "@esbuild-kit/core-utils>esbuild": "^0.25.0"
     }
   }
 }

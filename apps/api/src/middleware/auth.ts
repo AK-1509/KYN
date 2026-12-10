@@ -3,7 +3,7 @@ import type { MiddlewareHandler } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { AppEnv } from "../context";
 import { schema } from "../db";
-import { randomToken, sha256Hex } from "../services/crypto";
+import { randomToken, sha256Hex, timingSafeEqual } from "../services/crypto";
 import { ApiError } from "./errors";
 
 export const SESSION_COOKIE = "kyn_session";
@@ -63,7 +63,7 @@ export const csrfMiddleware: MiddlewareHandler<AppEnv> = async (c, next) => {
   const user = c.var.user;
   if (user && user.csrfToken) {
     const sent = c.req.header("x-csrf-token");
-    if (!sent || sent !== user.csrfToken) throw new ApiError(403, "csrf", "Missing or invalid CSRF token. Refresh the page and try again.");
+    if (!sent || !timingSafeEqual(sent, user.csrfToken)) throw new ApiError(403, "csrf", "Missing or invalid CSRF token. Refresh the page and try again.");
   }
   return next();
 };

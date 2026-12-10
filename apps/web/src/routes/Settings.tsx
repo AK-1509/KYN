@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Download, FlaskConical, LogOut, ShieldAlert, Trash2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { deriveAuthKey } from "@kyn/shared";
 import { useNavigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -187,6 +188,8 @@ function DataTab() {
   const navigate = useNavigate();
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [typed, setTyped] = useState("");
+  const [password, setPassword] = useState("");
+  const email = useMe().data?.user?.email ?? "";
   const demo = mode === "demo";
 
   const exportData = useMutation({
@@ -207,7 +210,8 @@ function DataTab() {
   });
 
   const del = useMutation({
-    mutationFn: () => api.del<{ ok: true }>("/account", { confirm: "DELETE" }),
+    // The server re-checks the password: the browser derives the same key it sends on sign-in.
+    mutationFn: async () => api.del<{ ok: true }>("/account", { confirm: "DELETE", authKey: await deriveAuthKey(email, password) }),
     onSuccess: () => {
       qc.clear();
       toast.success("Your account and all its data were deleted");
@@ -247,7 +251,10 @@ function DataTab() {
         open={deleteOpen}
         onOpenChange={(o) => {
           setDeleteOpen(o);
-          if (!o) setTyped("");
+          if (!o) {
+            setTyped("");
+            setPassword("");
+          }
         }}
         title="Delete your account?"
         description="Your profiles, forecasts, outreach history, campaigns and imported data are deleted right away. You'll be signed out."
@@ -256,7 +263,7 @@ function DataTab() {
             <Button variant="secondary" onClick={() => setDeleteOpen(false)}>
               Cancel
             </Button>
-            <Button variant="danger" onClick={() => del.mutate()} loading={del.isPending} disabled={typed !== "DELETE"}>
+            <Button variant="danger" onClick={() => del.mutate()} loading={del.isPending} disabled={typed !== "DELETE" || !password || !email}>
               Delete permanently
             </Button>
           </>
@@ -268,6 +275,9 @@ function DataTab() {
           </Notice>
           <Field label={<>Type <span className="font-mono font-semibold">DELETE</span> to confirm</>} htmlFor="confirm-delete">
             <Input id="confirm-delete" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
+          </Field>
+          <Field label="Your password" htmlFor="confirm-delete-password">
+            <Input id="confirm-delete-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </Field>
         </div>
       </Dialog>

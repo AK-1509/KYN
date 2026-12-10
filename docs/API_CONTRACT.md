@@ -93,6 +93,6 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | --- | --- |
 | `GET /overview` | Dashboard summary and next actions |
 | `GET /account/export` | Full JSON export of everything the user owns |
-| `DELETE /account` | Body `{ confirm: "DELETE" }`. Revokes YouTube access, then deletes the user (cascading) |
+| `DELETE /account` | Body `{ confirm: "DELETE", authKey }`, where `authKey` is the derived key sent at sign-in. Wrong password: `403 invalid_credentials`. Rate-limited to 10 per 15 minutes. Revokes YouTube access, then deletes the user (cascading) |
 | `GET /integrations/youtube/connect` · `GET /integrations/youtube/callback` | OAuth (read-only YouTube scopes). Only when configured |
 | `POST /integrations/youtube/sync` · `DELETE /integrations/youtube` | Import videos; disconnect (revoke, then delete the imported videos) |

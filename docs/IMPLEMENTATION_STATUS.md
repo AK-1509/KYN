@@ -1,20 +1,21 @@
 # KYN implementation status
 
-Last updated: 2026-12-09 · Branch `claude/optimistic-cray-fwdmo3`
+Last updated: 2026-12-10 · Branch `claude/charming-hamilton-qixj8o`
 
 This page records what actually exists and what was actually run. Anything not run is marked as **not run**.
 
 ## Test evidence at a glance
 
-| Suite | Command | Result (last run 2026-12-09) |
+| Suite | Command | Result (last run 2026-12-10) |
 | --- | --- | --- |
-| Unit and integration (Vitest): engine, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **75 passed**, 0 failed |
-| End-to-end (Playwright, Chromium, local Worker on D1) | `pnpm test:e2e` | **13 passed**, 0 failed; the 10 visual tests skip unless `VISUAL=1` |
+| Unit and integration (Vitest): engine, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **117 passed**, 0 failed (Vitest 4.1.12) |
+| End-to-end (Playwright, Chromium, local Worker on D1) | `pnpm test:e2e` | **14 passed**, 0 failed; the 10 visual tests skip unless `VISUAL=1` |
 | Visual QA at 390, 768, 1280, 1440 and 1920 px | `VISUAL=1 pnpm test:e2e e2e/visual.spec.ts` | **10 passed**; no horizontal overflow at any width. Screenshots are in `docs/screenshots/` |
 | Research registry (pytest) | `pnpm test:py` | **12 passed** |
 | Typecheck, all packages | `pnpm typecheck` | Passes |
 | GitHub Actions CI (lint, typecheck, unit, research, build, Worker dry-run, e2e) | `.github/workflows/ci.yml` | **Passing** since commit `9b3fa6a`. All earlier runs failed at checkout because this repo uses SHA-256 object IDs, which `actions/checkout` cannot fetch; the workflow now checks out explicitly |
 | Lint | `pnpm lint` | Passes |
+| Dependency audit | `pnpm audit` | No known vulnerabilities (2026-12-10, after upgrading Vitest to 4.1.12 and overriding `@esbuild-kit/core-utils`' esbuild to ^0.25) |
 | Post-deploy smoke test | `SMOKE_BASE_URL=… pnpm smoke` | Staging: 11/11 (Deploy run 48352724934). Production: 11/11 (Deploy run 48355896582, attempt 2; on attempt 1 the deep-link check failed seconds after the Worker was first created and passed when re-run). |
 
 The e2e suite runs against `wrangler dev --local`. That is the real Worker code on a local D1 (SQLite) database, not a mock.
