@@ -146,6 +146,27 @@ describe("API", () => {
     expect(list.data.creators.map((x: { id: string }) => x.id)).toEqual([creatorB]);
   });
 
+  it("reports repeat sponsorships on the creator's own videos, scoped to the owner", async () => {
+    const read = "This video is sponsored by NordVPN. Get 60% off at https://nordvpn.com/testfit";
+    const videos = [
+      { title: "Leg day", description: read, publishedAt: "2023-01-05T00:00:00Z", views: 40000 },
+      { title: "Push day", description: read, publishedAt: "2023-01-19T00:00:00Z", views: 42000 },
+      { title: "VPN myths", description: "I compared NordVPN and Surfshark for this one.", publishedAt: "2023-02-20T00:00:00Z", views: 30000 },
+      { title: "Pull day", description: read, publishedAt: "2023-05-01T00:00:00Z", views: 41000 },
+      ...Array.from({ length: 8 }, (_, i) => ({ title: `Workout ${i}`, description: "No equipment needed.", publishedAt: `2023-0${(i % 8) + 1}-10T00:00:00Z`, views: 35000 })),
+    ];
+    expect((await a.post("/content", { creatorId: creatorA, videos })).status).toBe(201);
+    const r = await a.get(`/audience/${creatorA}/sponsorships`);
+    expect(r.status).toBe(200);
+    expect(r.data.placements.map((p: { brandId: string }) => p.brandId)).toEqual(["nordvpn", "nordvpn", "nordvpn"]);
+    expect(r.data.bookings.map((x: { placements: number; renewed: boolean | null }) => [x.placements, x.renewed])).toEqual([[2, true], [1, false]]);
+    expect(r.data.channel.retention).toMatchObject({ renewals: 1, eligible: 2, indexStatus: "no_cross_channel_baseline" });
+    expect(r.data.channel.cpm.status).toBe("unavailable");
+    expect(r.data.baselineChannels).toBe(1);
+    expect((await a.get(`/audience/${creatorA}/sponsorships?renewalWindowDays=5`)).status).toBe(400);
+    expect((await b.get(`/audience/${creatorA}/sponsorships`)).status).toBe(404);
+  });
+
   it("keeps user-submitted sponsors private to the submitter", async () => {
     const r = await a.post("/sponsors/submit", { brandName: "Alice Private Brand", website: "https://alice-private-brand.example", productVertical: "supplements" });
     expect(r.status).toBe(201);

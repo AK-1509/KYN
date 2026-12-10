@@ -36,7 +36,7 @@ describe("free-plan D1 budget", () => {
   });
 
   it("lists, recommends and forecasts the whole catalog within the budget", async () => {
-    for (const path of [`/sponsors?creatorId=${creatorId}`, `/overview?creatorId=${creatorId}`, `/audience/${creatorId}`, `/content/${creatorId}`]) {
+    for (const path of [`/sponsors?creatorId=${creatorId}`, `/overview?creatorId=${creatorId}`, `/audience/${creatorId}`, `/audience/${creatorId}/sponsorships`, `/content/${creatorId}`]) {
       const { result, queries } = await measured(() => cl.get(path));
       expect(result.status, path).toBe(200);
       expect(queries, path).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);

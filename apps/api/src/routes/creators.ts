@@ -11,13 +11,13 @@ import {
   distributionSchema,
   videoInputSchema,
 } from "@kyn/shared";
-import { classifyChannel, TOPIC_TO_NICHE } from "@kyn/intelligence";
+import { analyzeSponsorships, classifyChannel, TOPIC_TO_NICHE, type FeeAnchor, type SponsorBrand, type SponsorshipChannel } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema, inIds, runBatch, runRawBatch, type BatchItem } from "../db";
 import { CLASSIFIER_VERSION, contentInserts } from "../services/content";
 import { badRequest, body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
-import { getOwnedCreator, loadBenchmarks, loadLatestAudience } from "../services/workspace";
+import { getOwnedCreator, loadBenchmarks, loadLatestAudience, visibleSponsorFilter } from "../services/workspace";
 
 export const creatorRoutes = new Hono<AppEnv>();
 
@@ -172,6 +172,73 @@ creatorRoutes.get("/audience/:creatorId", async (c) => {
     benchmarks: benchmarks.filter((b) => b.funnelStage !== "average_order_value" || b.productVertical),
     campaignCount: campaigns.length,
     connections: connection,
+  });
+});
+
+const sponsorshipQuery = z.object({
+  packageGapDays: z.coerce.number().int().min(1).max(120).optional(),
+  renewalWindowDays: z.coerce.number().int().min(30).max(730).optional(),
+});
+
+/**
+ * Repeat-sponsorship signals: which brands came back to this channel, and what that suggests about
+ * the audience. The baseline set is every creator profile this user manages (never other users'),
+ * so the brand-adjusted index is available only to users with more than one channel.
+ */
+creatorRoutes.get("/audience/:creatorId/sponsorships", async (c) => {
+  const db = c.var.db;
+  const userId = c.var.user!.id;
+  const q = sponsorshipQuery.safeParse(c.req.query());
+  if (!q.success) throw badRequest("Invalid sponsorship parameters", q.error.issues);
+  const creator = await getOwnedCreator(db, userId, c.req.param("creatorId"));
+  const [creators, content, brandRows, campaigns] = await Promise.all([
+    db.select({ id: schema.creatorProfiles.id, name: schema.creatorProfiles.channelName, niche: schema.creatorProfiles.primaryNiche }).from(schema.creatorProfiles).where(eq(schema.creatorProfiles.userId, userId)).all(),
+    db
+      .select({ id: schema.contentRecords.id, creatorId: schema.contentRecords.creatorId, title: schema.contentRecords.title, description: schema.contentRecords.description, publishedAt: schema.contentRecords.publishedAt, views: schema.contentRecords.views, format: schema.contentClassifications.format, topic: schema.contentClassifications.topic })
+      .from(schema.contentRecords)
+      .leftJoin(schema.contentClassifications, eq(schema.contentClassifications.contentId, schema.contentRecords.id))
+      .where(eq(schema.contentRecords.userId, userId))
+      .all(),
+    db
+      .select({ id: schema.sponsors.id, name: schema.sponsors.brandName, website: schema.sponsors.website, verticals: schema.sponsors.productVerticals, productVertical: schema.sponsorProducts.vertical, priceMinor: schema.sponsorProducts.priceMinMinor, currency: schema.sponsorProducts.currency })
+      .from(schema.sponsors)
+      .leftJoin(schema.sponsorProducts, eq(schema.sponsorProducts.sponsorId, schema.sponsors.id))
+      .where(visibleSponsorFilter(userId))
+      .all(),
+    db.select({ id: schema.campaigns.id, creatorId: schema.campaigns.creatorId, name: schema.campaigns.name, feeMinor: schema.campaigns.guaranteedFeeMinor, currency: schema.campaigns.currency }).from(schema.campaigns).where(and(eq(schema.campaigns.userId, userId), sql`${schema.campaigns.guaranteedFeeMinor} > 0`)).all(),
+  ]);
+  const hits = campaigns.length
+    ? await db.select({ campaignId: schema.campaignObservations.campaignId, hits: schema.campaignObservations.hits, observedAt: schema.campaignObservations.observedAt }).from(schema.campaignObservations).where(inIds(schema.campaignObservations.campaignId, campaigns.map((x) => x.id))).orderBy(desc(schema.campaignObservations.observedAt)).all()
+    : [];
+
+  const brands = new Map<string, SponsorBrand>();
+  for (const r of brandRows) {
+    const b = brands.get(r.id) ?? { id: r.id, name: r.name, website: r.website, vertical: r.productVertical ?? r.verticals[0] ?? null, priceMinor: null, priceCurrency: null };
+    if (b.priceMinor == null && r.priceMinor != null && r.currency) Object.assign(b, { priceMinor: r.priceMinor, priceCurrency: r.currency, vertical: r.productVertical ?? b.vertical });
+    brands.set(r.id, b);
+  }
+  const channels: SponsorshipChannel[] = creators.map((cr) => ({
+    id: cr.id,
+    name: cr.name,
+    niche: cr.niche,
+    videos: content.filter((v) => v.creatorId === cr.id).map((v) => ({ id: v.id, title: v.title, description: v.description, publishedAt: v.publishedAt, views: v.views, format: v.format, topic: v.topic })),
+  }));
+  const latestHits = new Map<string, number>();
+  for (const h of hits) if (h.hits != null && !latestHits.has(h.campaignId)) latestHits.set(h.campaignId, h.hits);
+  const anchors: FeeAnchor[] = campaigns.filter((x) => latestHits.has(x.id)).map((x) => ({ channelId: x.creatorId, feeMinor: x.feeMinor, currency: x.currency, views: latestHits.get(x.id)!, label: x.name }));
+
+  const report = analyzeSponsorships(channels, [...brands.values()], { asOf: new Date().toISOString(), ...q.data }, anchors);
+  const channel = report.channels.find((x) => x.channelId === creator.id)!;
+  return c.json({
+    engineVersion: report.engineVersion,
+    parameters: report.parameters,
+    channel,
+    niche: report.niches.find((n) => n.niche === (creator.primaryNiche ?? "unclassified")) ?? null,
+    baselineChannels: creators.length,
+    placements: report.placements.filter((x) => x.channelId === creator.id),
+    bookings: report.bookings.filter((x) => x.channelId === creator.id),
+    method: report.method,
+    limitations: report.limitations,
   });
 });
 

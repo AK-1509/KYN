@@ -1,6 +1,6 @@
 # KYN implementation status
 
-Last updated: 2026-12-10 · Branch `claude/charming-hamilton-qixj8o`
+Last updated: 2026-12-10 · Branch `claude/cool-edison-fa54gn`
 
 This page records what actually exists and what was actually run. Anything not run is marked as **not run**.
 
@@ -8,7 +8,7 @@ This page records what actually exists and what was actually run. Anything not r
 
 | Suite | Command | Result (last run 2026-12-10) |
 | --- | --- | --- |
-| Unit and integration (Vitest): engine, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **117 passed**, 0 failed (Vitest 4.1.12) |
+| Unit and integration (Vitest): engine, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **129 passed**, 0 failed (Vitest 4.1.12) |
 | End-to-end (Playwright, Chromium, local Worker on D1) | `pnpm test:e2e` | **14 passed**, 0 failed; the 10 visual tests skip unless `VISUAL=1` |
 | Visual QA at 390, 768, 1280, 1440 and 1920 px | `VISUAL=1 pnpm test:e2e e2e/visual.spec.ts` | **10 passed**; no horizontal overflow at any width. Screenshots are in `docs/screenshots/` |
 | Research registry (pytest) | `pnpm test:py` | **12 passed** |
@@ -79,7 +79,8 @@ All of these are in `packages/intelligence/tests/engine.test.ts`.
 | --- | --- | --- | --- | --- | --- |
 | Research and datasets | Done | — | `research/*.md`, `research/preprocessing/`, `scripts/acquire-datasets/` | pytest (12) | No licensed creator-level conversion data exists. No supervised model was trained (`research/model-cards/NO_SUPERVISED_MODEL.md`) |
 | Benchmark registry | Done | Research | `packages/intelligence/benchmarks/registry.json` (20 records: 10 published aggregates, 10 REES46 broad proxies) | engine "rejects records with fabricated or inconsistent counts" | Vertical-specific creator conversion benchmarks are not available, so real-catalog sales forecasts are mostly *scenarios* |
-| Intelligence engine | Done | Registry | `packages/intelligence/src/**` | engine (40) | — |
+| Intelligence engine | Done | Registry | `packages/intelligence/src/**` | engine (40), sponsorship (11) | — |
+| Repeat-sponsorship signals | Engine and API done; no UI yet | Engine, classifier | `packages/intelligence/src/sponsorship/`, `GET /audience/:creatorId/sponsorships` | sponsorship (11), API "reports repeat sponsorships…", limits (route within the D1 budget) | No cross-creator niche corpus: no lawful source has been chosen (ANALYTICS_ENGINE.md §10), so the brand-adjusted index needs two of the user's own channels. Locally, 50 videos take about 4 ms and a worst case of 1,000 sponsored videos about 25 ms, so large corpora will exceed the Worker's 10 ms CPU, as large video imports do. Not measured on staging |
 | Sponsor catalog | Done | — | `packages/sponsor-catalog/seed-data/*.json`, `scripts/seed-sponsors/` | `pnpm verify:catalog`, catalog report | MANSCAPED and Scentbird are listed as `prospective` (search-result evidence only, because bot protection blocked the fetch). A manual browser check is needed before they count as open |
 | Database and migrations | Done | — | `packages/database/src/schema.ts`, `migrations/0000–0002` | API tests (sql.js) and e2e (local D1) | D1 `kyn-db-staging` and `kyn-db` created; all three migrations applied and the catalog seeded on both |
 | API (Hono Worker) | Done | Engine, database | `apps/api/src/**` | API (17), demo (7), limits (5) | YouTube status is tied to the first creator profile (fine for the single-profile MVP) |
