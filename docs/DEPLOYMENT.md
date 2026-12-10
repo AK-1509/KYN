@@ -34,7 +34,9 @@ openssl rand -base64 32 | pnpm --filter @kyn/api exec wrangler secret put TOKEN_
 openssl rand -base64 32 | pnpm --filter @kyn/api exec wrangler secret put TOKEN_ENCRYPTION_KEY --env production
 ```
 
-YouTube OAuth is optional. Without it, the Connect YouTube option says "not configured" and CSV import provides the same analysis. To enable it, create a Google OAuth client (web application, redirect `https://<host>/api/integrations/youtube/callback`), then `wrangler secret put` each of `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REDIRECT_URI` for the environment.
+Onboarding starts from a pasted channel link. Recommended: give it a free YouTube Data API key, so lookups use the official API and report subscribers, video lengths (to tell Shorts apart) and 50 recent uploads. Create a Google Cloud project, enable **YouTube Data API v3**, create an API key restricted to that API, then `wrangler secret put YOUTUBE_API_KEY` for each environment. No billing account is needed; a lookup costs about 3 of the 10,000 free daily quota units. Without the key, lookups fall back to the channel's public page and RSS feed: 15 recent uploads, no subscriber count, Shorts left out, and dependent on YouTube serving those pages to Cloudflare.
+
+YouTube OAuth is optional too. With it, onboarding also offers **Connect with Google**, which fills in audience countries from YouTube Analytics. Without it, the option is hidden and the link and CSV paths provide the same analysis. To enable it, create a Google OAuth client (web application, redirect `https://<host>/api/integrations/youtube/callback`), then `wrangler secret put` each of `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REDIRECT_URI` for the environment.
 
 **Never** set `DEV_AUTH` outside local development. The Worker ignores it unless `KYN_ENV=development`, `createApp` throws if dev auth reaches it in staging or production, and the smoke test checks that dev login returns 404.
 

@@ -1,4 +1,4 @@
-import { and, desc, eq, sql, type SQL } from "drizzle-orm";
+import { and, desc, eq, isNull, sql, type SQL } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
 import {
@@ -30,6 +30,9 @@ creatorRoutes.get("/creators", async (c) => {
 
 const createSchema = creatorInputSchema.extend({
   videos: z.array(videoInputSchema).max(500).optional(),
+  /** Where the videos and geography came from. "youtube" is data from the signed-in connection, removed on disconnect. */
+  videoSource: z.enum(["manual", "csv_import", "youtube_link", "youtube"]).default("manual"),
+  geographySource: z.enum(["manual", "youtube"]).default("manual"),
 });
 
 creatorRoutes.post("/creators", async (c) => {
@@ -55,9 +58,11 @@ creatorRoutes.post("/creators", async (c) => {
     avatarUrl: b.avatarUrl ?? null,
   });
   if (Object.keys(b.geography).length || Object.keys(b.ageDistribution).length || Object.keys(b.genderDistribution).length) {
-    await db.insert(schema.audienceSnapshots).values({ id: newId("as_"), userId, creatorId: id, source: "manual", geography: b.geography, ageDistribution: b.ageDistribution, genderDistribution: b.genderDistribution });
+    await db.insert(schema.audienceSnapshots).values({ id: newId("as_"), userId, creatorId: id, source: b.geographySource, geography: b.geography, ageDistribution: b.ageDistribution, genderDistribution: b.genderDistribution });
   }
-  if (b.videos?.length) await runRawBatch(db, videoInserts(c, id, b.videos, "manual", null));
+  if (b.videos?.length) await runRawBatch(db, videoInserts(c, id, b.videos, b.videoSource, null));
+  // A YouTube connection made during onboarding belongs to the profile it just filled in.
+  await db.update(schema.socialConnections).set({ creatorId: id }).where(and(eq(schema.socialConnections.userId, userId), isNull(schema.socialConnections.creatorId)));
   const creator = await db.select().from(schema.creatorProfiles).where(eq(schema.creatorProfiles.id, id)).get();
   return c.json({ creator }, 201);
 });

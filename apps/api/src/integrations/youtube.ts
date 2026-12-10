@@ -14,6 +14,9 @@ import { schema, runBatch, type BatchItem } from "../db";
 import { ApiError, body } from "../middleware/errors";
 import { b64url, decryptSecret, encryptSecret, newId, randomToken } from "../services/crypto";
 import { getOwnedCreator } from "../services/workspace";
+import { durableRateLimit } from "../middleware/security";
+import { channelLookupSchema } from "@kyn/shared";
+import { lookupChannel, lookupOwnChannel } from "./youtube-lookup";
 import { z } from "zod";
 
 export const SCOPES = ["https://www.googleapis.com/auth/youtube.readonly", "https://www.googleapis.com/auth/yt-analytics.readonly"];
@@ -55,16 +58,18 @@ youtubeRoutes.get("/integrations/youtube/callback", async (c) => {
   const row = await c.var.db.select().from(schema.oauthStates).where(eq(schema.oauthStates.state, state)).get();
   if (!row || row.userId !== c.var.user!.id || row.expiresAt < new Date().toISOString()) throw new ApiError(400, "invalid_state", "The connection request expired. Please try again.");
   await c.var.db.delete(schema.oauthStates).where(eq(schema.oauthStates.state, state));
-  if (!code) return c.redirect("/app/settings?youtube=denied");
+  // Connecting during onboarding (no profile yet) returns there, so the channel fills in the profile.
+  const creator = await getOwnedCreator(c.var.db, c.var.user!.id).catch(() => null);
+  const back = creator ? "/app/settings" : "/onboarding";
+  if (!code) return c.redirect(`${back}?youtube=denied`);
   const f = c.var.config.fetchImpl ?? fetch;
   const res = await f("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ code, client_id: y.clientId, client_secret: y.clientSecret, redirect_uri: y.redirectUri, grant_type: "authorization_code", code_verifier: row.codeVerifier }),
   });
-  if (!res.ok) return c.redirect("/app/settings?youtube=error");
+  if (!res.ok) return c.redirect(`${back}?youtube=error`);
   const tok = (await res.json()) as { access_token: string; refresh_token?: string; expires_in: number; scope: string };
-  const creator = await getOwnedCreator(c.var.db, c.var.user!.id).catch(() => null);
   await c.var.db.delete(schema.socialConnections).where(and(eq(schema.socialConnections.userId, c.var.user!.id), eq(schema.socialConnections.provider, "youtube")));
   await c.var.db.insert(schema.socialConnections).values({
     id: newId("sc_"),
@@ -77,7 +82,23 @@ youtubeRoutes.get("/integrations/youtube/callback", async (c) => {
     tokenExpiresAt: new Date(Date.now() + tok.expires_in * 1000).toISOString(),
     status: "connected",
   });
-  return c.redirect("/app/settings?youtube=connected");
+  return c.redirect(`${back}?youtube=connected`);
+});
+
+/**
+ * Previews a channel for onboarding: from a pasted link, or (`mine: true`) from the signed-in
+ * YouTube connection. Stores nothing; the creator confirms and `POST /creators` saves it.
+ */
+youtubeRoutes.post("/integrations/youtube/lookup", async (c) => {
+  const b = await body(c, channelLookupSchema);
+  await durableRateLimit(c, "yt_lookup", 30, 3600);
+  const f = c.var.config.fetchImpl ?? fetch;
+  if ("url" in b) return c.json({ preview: await lookupChannel(b.url, { fetch: f, apiKey: c.var.config.youtubeApiKey }) });
+  const y = cfg(c);
+  const conn = await c.var.db.select().from(schema.socialConnections).where(and(eq(schema.socialConnections.userId, c.var.user!.id), eq(schema.socialConnections.provider, "youtube"))).get();
+  if (!conn) throw new ApiError(404, "not_connected", "YouTube isn't connected.");
+  const token = await accessToken(c, conn, y.key, y);
+  return c.json({ preview: await lookupOwnChannel(f, token, c.var.config.now?.() ?? new Date()) });
 });
 
 async function accessToken(c: { var: AppEnv["Variables"] }, conn: typeof schema.socialConnections.$inferSelect, key: string, y: { clientId: string; clientSecret: string }) {
