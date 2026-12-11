@@ -34,7 +34,7 @@ export default function Methodology() {
           </ButtonLink>
         </div>
       </header>
-      <div className="mx-auto grid max-w-[1100px] gap-10 px-5 py-12 md:grid-cols-[200px_1fr] md:px-8">
+      <main className="mx-auto grid max-w-[1100px] gap-10 px-5 py-12 md:grid-cols-[200px_1fr] md:px-8">
         <nav aria-label="On this page" className="hidden md:block">
           <ul className="sticky top-24 flex flex-col gap-2 text-small text-ink-2">
             {[
@@ -90,7 +90,13 @@ export default function Methodology() {
             When you record a mature campaign, KYN treats the benchmark as a prior and updates it with your observed counts using a Beta-Binomial model: posterior rate = (m × prior + successes) / (m + trials), with a default prior strength m = 200. A small campaign nudges the estimate; a large one dominates it. Your
             original forecasts are stored unchanged so you can always compare forecast with actual results.
           </p>
-          <p>Your data is used only for your own forecasts. KYN does not pool creators' data to train shared models.</p>
+          <p>
+            Your campaign results personalise only your own forecasts. If you opt in to{" "}
+            <Link to="/terms#sharing" className="text-primary underline-offset-4 hover:underline">
+              data sharing
+            </Link>
+            , the numbers you supply yourself (never data read from YouTube) may also go into a pseudonymised research dataset used to improve estimates, especially for new creators. Nothing is pooled without your consent.
+          </p>
 
           <H2 id="status">Forecast status</H2>
           <p>
@@ -114,6 +120,7 @@ export default function Methodology() {
           <H2 id="limits">Limitations</H2>
           <ul className="mt-3 list-disc pl-5">
             <li>Without your own campaign results, click-through for your audience is an assumption you set, so most first forecasts are scenarios.</li>
+            <li>New channels (Beta): with fewer than five videos to compare, views come from the number you expect, labelled as your assumption, or from your first videos if they did worse.</li>
             <li>Benchmarks describe other traffic. Your audience may convert very differently.</li>
             <li>Program terms change. Each record shows the date it was last verified; check the official page before you apply.</li>
             <li>Leave-one-out backtesting of your own forecasts is shown only after three or more mature campaigns.</li>
@@ -125,7 +132,7 @@ export default function Methodology() {
             </ButtonLink>
           </div>
         </article>
-      </div>
+      </main>
     </div>
   );
 }

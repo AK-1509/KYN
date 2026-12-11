@@ -4,6 +4,10 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { workspace, watchErrors } from "./helpers";
+import { resetLocalRateLimits } from "./global-setup";
+
+// Each file signs up several accounts; the local sign-up limit is 10 an hour per address.
+test.beforeAll(() => resetLocalRateLimits());
 
 const ROUTES = ["/app", "/app/discover", "/app/hitlist", "/app/audience", "/app/analyze", "/app/outreach", "/app/campaigns", "/app/settings"];
 

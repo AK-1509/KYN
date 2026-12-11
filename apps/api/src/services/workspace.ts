@@ -64,6 +64,7 @@ export async function loadCreatorContext(db: DB, creator: CreatorRow): Promise<C
     primaryNiche: creator.primaryNiche,
     scenarioCtr: creator.scenarioCtr,
     profileVersion: creator.version,
+    stage: creator.stage === "new" ? "new" : "established",
     geography: audience?.geography ?? {},
     videos: content.map((v) => ({
       id: v.id,
@@ -110,7 +111,7 @@ export interface DiscoveryCreator {
 export async function loadDiscoveryCreator(db: DB, userId: string, creatorId: string): Promise<DiscoveryCreator> {
   type Raw = [
     id: string, platform: string, medianViews: number, primaryNiche: string, secondaryNiches: string, scenarioCtr: number | null,
-    campaignAssumptions: string, version: number, geography: string | null, videos: string, hits: string, verticals: string, hasCampaigns: number,
+    campaignAssumptions: string, version: number, geography: string | null, videos: string, hits: string, verticals: string, hasCampaigns: number, stage: string,
   ];
   // values(): positional rows on both D1 and sqlite-proxy (raw all() returns objects on one and arrays on the other).
   const [raw] = await db.values<Raw>(sql`
@@ -125,11 +126,12 @@ export async function loadDiscoveryCreator(db: DB, userId: string, creatorId: st
         SELECT DISTINCT json_extract(pv.value, '$.label') AS label
         FROM content_classifications AS k JOIN content_records AS r ON r.id = k.content_id JOIN json_each(k.product_verticals) AS pv
         WHERE r.creator_id = c.id) AS l WHERE l.label IS NOT NULL) AS verticals,
-      EXISTS (SELECT 1 FROM campaigns AS g WHERE g.user_id = c.user_id AND g.creator_id = c.id) AS has_campaigns
+      EXISTS (SELECT 1 FROM campaigns AS g WHERE g.user_id = c.user_id AND g.creator_id = c.id) AS has_campaigns,
+      c.stage
     FROM creator_profiles AS c
     WHERE c.id = ${creatorId} AND c.user_id = ${userId}`);
   if (!raw) throw notFound("Creator profile");
-  const [id, platform, medianViews, primaryNiche, secondaryNiches, scenarioCtr, campaignAssumptions, version, geography, videosJson, hits, verticals, hasCampaigns] = raw;
+  const [id, platform, medianViews, primaryNiche, secondaryNiches, scenarioCtr, campaignAssumptions, version, geography, videosJson, hits, verticals, hasCampaigns, stage] = raw;
   type Video = CreatorContext["videos"][number];
   const videos = (JSON.parse(videosJson) as [string, string, number | null, string | null, number, string | null, string | null, string | null][]).map(
     ([vid, title, views, publishedAt, isSponsored, format, niche, topic]): Video => ({
@@ -144,6 +146,7 @@ export async function loadDiscoveryCreator(db: DB, userId: string, creatorId: st
       primaryNiche,
       scenarioCtr,
       profileVersion: version,
+      stage: stage === "new" ? "new" : "established",
       geography: geography ? (JSON.parse(geography) as Record<string, number>) : {},
       videos,
     },

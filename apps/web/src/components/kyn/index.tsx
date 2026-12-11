@@ -117,6 +117,15 @@ export function ProgramStatusBadge({ status }: { status: string }) {
   );
 }
 
+/** Marks the new-creator space (channels without enough history), which is still in Beta. */
+export function BetaBadge({ className }: { className?: string }) {
+  return (
+    <Badge tone="sky" className={cn("uppercase tracking-wide", className)}>
+      Beta
+    </Badge>
+  );
+}
+
 export function FictionalBadge({ className }: { className?: string }) {
   return (
     <Tooltip content="Fictional demo data. These terms and statistics are invented for demonstration and do not describe the real company.">

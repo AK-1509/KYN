@@ -1,7 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
-import { assumptionsSchema, forecastRequestSchema, toCsv, CONVERSION_FAMILY_LABELS, EVIDENCE_TEXT } from "@kyn/shared";
+import { assumptionsPatchSchema, forecastRequestSchema, toCsv, CONVERSION_FAMILY_LABELS, EVIDENCE_TEXT } from "@kyn/shared";
 import { explainRankingChanges, rankHitlist, type Forecast, type HitlistSort } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema, inIds, runRawBatch } from "../db";
@@ -81,7 +81,7 @@ forecastRoutes.get("/forecasts/:id", async (c) => {
 });
 
 forecastRoutes.post("/forecasts/compare", async (c) => {
-  const b = await body(c, z.object({ creatorId: z.string(), sponsorIds: z.array(z.string()).min(1).max(3), assumptions: assumptionsSchema.partial().optional() }));
+  const b = await body(c, z.object({ creatorId: z.string(), sponsorIds: z.array(z.string()).min(1).max(3), assumptions: assumptionsPatchSchema.optional() }));
   const creator = await getOwnedCreator(c.var.db, c.var.user!.id, b.creatorId);
   const results = [];
   for (const id of b.sponsorIds) {

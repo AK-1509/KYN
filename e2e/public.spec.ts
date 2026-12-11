@@ -66,7 +66,22 @@ test("1. a creator signs up and onboards manually without OAuth", async ({ page 
   await page.getByLabel("Video titles").fill("Full body dumbbell workout at home\nWhat I eat in a day for muscle gain\nBest budget home gym gear");
   await page.getByRole("button", { name: "Create my profile" }).click();
   await page.waitForURL(/\/app(\/|$)/, { timeout: 20_000 });
+  // Right after the profile exists, the data-sharing opt-in is asked, with both answers equally easy.
+  const consent = page.getByRole("dialog", { name: "Help improve KYN's estimates?" });
+  await expect(consent).toBeVisible();
+  await expect(consent.getByText("Never shared")).toBeVisible();
+  await consent.getByRole("button", { name: "Yes, share my analytics" }).click();
+  await expect(consent).toBeHidden();
+  expect((await (await page.request.get("/api/me")).json()).dataSharing).toBe(true);
   await expect(page.getByText(creatorBody.channelName).first()).toBeVisible();
+  // It can be changed later in Settings.
+  await page.goto("/app/settings?tab=data");
+  const toggle = page.getByRole("switch", { name: "Share my analytics" });
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  await expect(page.getByText("Off. Nothing you add is pooled.")).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeHidden();
   expect(errors).toEqual([]);
 });
 
@@ -97,6 +112,12 @@ test("1b. a creator coming from the landing page signs up, pastes a channel link
   await page.getByLabel("Your name").fill("E2E Link");
   await page.getByLabel("Email").fill(uniqueEmail("link"));
   await page.getByLabel("Password").fill(PASSWORD);
+  // The Terms must be accepted first; they open from the form.
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByText("Please accept the Terms of Service to create an account.")).toBeVisible();
+  await expect(page).toHaveURL(/\/signup/);
+  await expect(page.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
+  await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL(/\/onboarding/);
   await expect(page.getByRole("heading", { name: "Link your channel" })).toBeVisible();
@@ -129,6 +150,9 @@ test("1b. a creator coming from the landing page signs up, pastes a channel link
   await expect(page.getByLabel("Canada", { exact: true })).toHaveValue("");
   await page.getByRole("button", { name: "Create my profile" }).click();
   await page.waitForURL(/\/app(\/|$)/, { timeout: 20_000 });
+  await page.getByRole("dialog", { name: "Help improve KYN's estimates?" }).getByRole("button", { name: "No, keep it private" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  expect((await (await page.request.get("/api/me")).json()).dataSharing).toBe(false);
   await expect(page.getByText("Link Fitness Lab").first()).toBeVisible();
 
   const creators = await (await page.request.get("/api/creators")).json();

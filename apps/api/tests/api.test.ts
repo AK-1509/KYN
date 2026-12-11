@@ -96,7 +96,7 @@ describe("API", () => {
     const key = await deriveAuthKey("Erin@Example.com ", "correct horse battery staple");
     expect(key).toMatch(/^[A-Za-z0-9_-]{43}$/);
     expect(key).toBe(await deriveAuthKey("erin@example.com", "correct horse battery staple"));
-    expect((await cl.post("/auth/signup", { email: "erin@example.com", authKey: key, name: "Erin" })).status).toBe(201);
+    expect((await cl.post("/auth/signup", { email: "erin@example.com", authKey: key, name: "Erin", acceptTerms: true })).status).toBe(201);
     const row = sqlite.exec("SELECT password_hash, password_salt, password_iterations FROM users WHERE email = 'erin@example.com'")[0]!.values[0]!;
     expect(row[0]).not.toBe(key); // only a salted hash of the derived key is stored
     expect(row[1]).toBeTruthy();

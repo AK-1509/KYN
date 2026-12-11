@@ -2,7 +2,7 @@ import { and, desc, eq, isNull, sql, type SQL } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
 import {
-  assumptionsSchema,
+  assumptionsPatchSchema,
   AUDIENCE_CSV_ALIASES,
   classificationCorrectionSchema,
   classifyRequestSchema,
@@ -56,6 +56,8 @@ creatorRoutes.post("/creators", async (c) => {
     secondaryNiches: b.secondaryNiches,
     scenarioCtr: b.scenarioCtr ?? null,
     avatarUrl: b.avatarUrl ?? null,
+    stage: b.stage,
+    profileSource: b.videoSource,
   });
   if (Object.keys(b.geography).length || Object.keys(b.ageDistribution).length || Object.keys(b.genderDistribution).length) {
     await db.insert(schema.audienceSnapshots).values({ id: newId("as_"), userId, creatorId: id, source: b.geographySource, geography: b.geography, ageDistribution: b.ageDistribution, genderDistribution: b.genderDistribution });
@@ -69,7 +71,7 @@ creatorRoutes.post("/creators", async (c) => {
 
 creatorRoutes.patch("/creators/:id", async (c) => {
   const creator = await getOwnedCreator(c.var.db, c.var.user!.id, c.req.param("id"));
-  const b = await body(c, creatorPatchSchema.extend({ campaignAssumptions: assumptionsSchema.partial().optional() }));
+  const b = await body(c, creatorPatchSchema.extend({ campaignAssumptions: assumptionsPatchSchema.optional() }));
   const { geography, ageDistribution, genderDistribution, campaignAssumptions, ...rest } = b;
   const updates: Record<string, unknown> = { ...rest, version: creator.version + 1, updatedAt: new Date().toISOString() };
   // Partial updates merge with the stored defaults; send null for a field to clear it.

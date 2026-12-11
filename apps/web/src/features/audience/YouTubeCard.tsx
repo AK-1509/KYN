@@ -75,7 +75,7 @@ export function YouTubePanel({ creatorId, connection, allowDisconnect = false, c
               <li key={r}>{r}</li>
             ))}
           </ul>
-          <p className="mt-1.5">KYN can't post, comment, upload or change anything on your channel, and your data is never pooled with other creators'.</p>
+          <p className="mt-1.5">KYN can't post, comment, upload or change anything on your channel, and data read from YouTube is never pooled with other creators', even if you opt in to data sharing.</p>
         </div>
       ) : null}
       <div className="flex flex-wrap gap-2">

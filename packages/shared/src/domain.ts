@@ -232,7 +232,8 @@ export const videoInputSchema = z.object({
 });
 export type VideoInput = z.infer<typeof videoInputSchema>;
 
-export const creatorInputSchema = z.object({
+/** Creator fields with no defaults: the base for both create (defaults added) and patch. */
+const creatorFields = z.object({
   creatorName: z.string().min(1).max(120),
   channelName: z.string().min(1).max(120),
   platform: z.enum(PLATFORMS),
@@ -241,25 +242,40 @@ export const creatorInputSchema = z.object({
   medianViews: z.number().int().min(0),
   uploadsPerMonth: z.number().min(0).max(200).nullable().optional(),
   primaryNiche: z.string().max(40),
-  secondaryNiches: z.array(z.string().max(40)).max(6).default([]),
-  geography: distributionSchema.default({}),
-  ageDistribution: distributionSchema.default({}),
-  genderDistribution: distributionSchema.default({}),
+  secondaryNiches: z.array(z.string().max(40)).max(6),
+  geography: distributionSchema,
+  ageDistribution: distributionSchema,
+  genderDistribution: distributionSchema,
   /** Optional creator-supplied scenario assumption for outbound CTR (0–1). */
   scenarioCtr: probabilitySchema.nullable().optional(),
   avatarUrl: z.string().max(500).nullable().optional(),
+  /** "new" (Beta) marks a channel without enough history: typical views is then the creator's own estimate. */
+  stage: z.enum(["established", "new"]),
+});
+
+export const creatorInputSchema = creatorFields.extend({
+  secondaryNiches: creatorFields.shape.secondaryNiches.default([]),
+  geography: distributionSchema.default({}),
+  ageDistribution: distributionSchema.default({}),
+  genderDistribution: distributionSchema.default({}),
+  stage: creatorFields.shape.stage.default("established"),
 });
 export type CreatorInput = z.infer<typeof creatorInputSchema>;
-export const creatorPatchSchema = creatorInputSchema.partial();
+/**
+ * Built from the fields without defaults. Zod 4 applies a default inside `.partial()`, so a patch
+ * derived from `creatorInputSchema` turned every omitted field into its default: editing one setting
+ * wiped the audience geography and secondary niches.
+ */
+export const creatorPatchSchema = creatorFields.partial();
 
 /* ------------------------------------------------------------------ */
 /* Forecast assumptions                                                */
 /* ------------------------------------------------------------------ */
 
 /** Explicit creator overrides. Any field set here is labeled "User assumption". */
-export const assumptionsSchema = z.object({
-  placement: z.enum(PLACEMENTS).default("integration"),
-  windowDays: z.number().int().min(1).max(365).default(30),
+const assumptionFields = z.object({
+  placement: z.enum(PLACEMENTS),
+  windowDays: z.number().int().min(1).max(365),
   expectedHits: z.number().int().min(0).nullable().optional(),
   eligibleExposure: probabilitySchema.nullable().optional(),
   ctr: probabilitySchema.nullable().optional(),
@@ -270,14 +286,25 @@ export const assumptionsSchema = z.object({
   averageOrderValueMinor: minorSchema.min(0).nullable().optional(),
   commissionPct: z.number().min(0).max(100).nullable().optional(),
   payoutPerConversionMinor: minorSchema.min(0).nullable().optional(),
-  guaranteedFeeMinor: minorSchema.min(0).default(0),
-  campaignCostsMinor: minorSchema.min(0).default(0),
-  recurringMonths: z.number().int().min(1).max(24).default(1),
+  guaranteedFeeMinor: minorSchema.min(0),
+  campaignCostsMinor: minorSchema.min(0),
+  recurringMonths: z.number().int().min(1).max(24),
   monthlyRetention: probabilitySchema.nullable().optional(),
-  currency: currencySchema.default("USD"),
+  currency: currencySchema,
   /** Prior strength m for Beta-Binomial personalization (explicit modeling assumption). */
-  priorStrength: z.number().min(1).max(100000).default(200),
+  priorStrength: z.number().min(1).max(100000),
 });
+export const assumptionsSchema = assumptionFields.extend({
+  placement: assumptionFields.shape.placement.default("integration"),
+  windowDays: assumptionFields.shape.windowDays.default(30),
+  guaranteedFeeMinor: assumptionFields.shape.guaranteedFeeMinor.default(0),
+  campaignCostsMinor: assumptionFields.shape.campaignCostsMinor.default(0),
+  recurringMonths: assumptionFields.shape.recurringMonths.default(1),
+  currency: assumptionFields.shape.currency.default("USD"),
+  priorStrength: assumptionFields.shape.priorStrength.default(200),
+});
+/** Only the keys sent, never defaults (see creatorPatchSchema): an override must not reset what it doesn't mention. */
+export const assumptionsPatchSchema = assumptionFields.partial();
 export type Assumptions = z.infer<typeof assumptionsSchema>;
 export type AssumptionsInput = z.input<typeof assumptionsSchema>;
 
@@ -314,7 +341,7 @@ export const forecastRequestSchema = z.object({
   creatorId: z.string().max(64),
   sponsorId: z.string().max(80),
   programId: z.string().max(100).nullable().optional(),
-  assumptions: assumptionsSchema.partial().optional(),
+  assumptions: assumptionsPatchSchema.optional(),
 });
 export type ForecastRequest = z.infer<typeof forecastRequestSchema>;
 
@@ -429,11 +456,24 @@ export const classificationCorrectionSchema = z.object({
 /** The browser sends a PBKDF2-derived key, never the password (see authKey.ts). Password length is checked client-side. */
 const authKeyField = z.string().regex(/^[A-Za-z0-9_-]{43}$/, "Expected a derived key, not a password");
 export const MIN_PASSWORD_LENGTH = 10;
+/**
+ * Versions of the legal texts. Bump TERMS_VERSION when the Terms change materially, and
+ * DATA_SHARING_VERSION when what is pooled or how it is used changes: consent given to an older
+ * version is then asked for again.
+ */
+export const TERMS_VERSION = "2026-12-11";
+export const DATA_SHARING_VERSION = "2026-12-11";
+
 export const signupSchema = z.object({
   email: z.string().email().max(200),
   authKey: authKeyField,
   name: z.string().min(1).max(120),
+  acceptTerms: z.literal(true, { message: "Please accept the Terms of Service to create an account" }),
 });
+/** Re-acceptance after the Terms change. The client must echo the version it showed. */
+export const acceptTermsSchema = z.object({ version: z.literal(TERMS_VERSION, { message: "These terms are out of date. Reload and try again." }) });
+
+export const dataSharingSchema = z.object({ share: z.boolean() });
 export const loginSchema = z.object({ email: z.string().email().max(200), authKey: authKeyField });
 /** Deleting the account needs the typed confirmation and the password again, so a stolen session alone can't do it. */
 export const deleteAccountSchema = z.object({ confirm: z.literal("DELETE"), authKey: authKeyField });

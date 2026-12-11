@@ -103,6 +103,7 @@ When staging passes, repeat with `pnpm deploy:production`, the production seed (
 | Benchmark registry | When new *licensed* aggregates are published | Edit `packages/intelligence/benchmarks/registry.json`, then run `pnpm test:py` and `pnpm test`. Never add a record without a source and licence note |
 | Dependencies | Monthly | `pnpm up -r --latest` on a branch, then `pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e` |
 | Schema change | As needed | Edit the schema, run `pnpm db:generate`, renumber the generated file if it collides (see DATA_MODEL.md), apply to staging, then production |
+| Pooled research dataset | When needed | `DATASET_SALT=<secret, ≥16 chars, reuse it> pnpm dataset:export --env staging\|production`. Reads only opted-in accounts (current consent version) through `wrangler d1 execute --remote` and writes `research/datasets/pooled/kyn-dataset-<env>-<date>.json` (git-ignored; never commit it). Keep the salt out of the repository: with it, pseudonyms can be re-derived from ids |
 | Free-tier usage | Weekly glance | Cloudflare dashboard → Workers & Pages → Usage, and D1 → Metrics |
 
 ## Local development notes

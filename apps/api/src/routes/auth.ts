@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { Hono } from "hono";
-import { loginSchema, signupSchema } from "@kyn/shared";
+import { DATA_SHARING_VERSION, loginSchema, signupSchema, TERMS_VERSION } from "@kyn/shared";
 import type { AppEnv } from "../context";
 import { schema } from "../db";
 import { createSession, destroySession } from "../middleware/auth";
@@ -18,7 +18,17 @@ authRoutes.get("/me", async (c) => {
     .from(schema.creatorProfiles)
     .where(eq(schema.creatorProfiles.userId, u.id))
     .all();
-  return c.json({ user: { id: u.id, email: u.email, name: u.name, isDemo: u.isDemo }, csrfToken: u.csrfToken, creators, mode: c.var.config.mode, youtubeEnabled: !!c.var.config.youtube });
+  const consent = u.isDemo ? null : await c.var.db.select({ termsVersion: schema.users.termsVersion, dataSharing: schema.users.dataSharing, dataSharingVersion: schema.users.dataSharingVersion }).from(schema.users).where(eq(schema.users.id, u.id)).get();
+  return c.json({
+    user: { id: u.id, email: u.email, name: u.name, isDemo: u.isDemo },
+    csrfToken: u.csrfToken,
+    creators,
+    mode: c.var.config.mode,
+    youtubeEnabled: !!c.var.config.youtube,
+    terms: { accepted: consent?.termsVersion ?? null, current: TERMS_VERSION },
+    // null until the creator answers the current version of the question.
+    dataSharing: consent && consent.dataSharingVersion === DATA_SHARING_VERSION ? (consent.dataSharing ?? null) : null,
+  });
 });
 
 authRoutes.post("/auth/signup", async (c) => {
@@ -30,7 +40,7 @@ authRoutes.post("/auth/signup", async (c) => {
   if (exists) throw new ApiError(409, "email_taken", "An account with this email already exists. Try signing in.");
   const pw = await hashAuthKey(b.authKey);
   const id = newId("u_");
-  await c.var.db.insert(schema.users).values({ id, email, name: b.name.trim(), passwordHash: pw.hash, passwordSalt: pw.salt, passwordIterations: pw.iterations });
+  await c.var.db.insert(schema.users).values({ id, email, name: b.name.trim(), passwordHash: pw.hash, passwordSalt: pw.salt, passwordIterations: pw.iterations, termsVersion: TERMS_VERSION, termsAcceptedAt: new Date().toISOString() });
   const csrfToken = await createSession(c, id);
   return c.json({ user: { id, email, name: b.name.trim() }, csrfToken }, 201);
 });

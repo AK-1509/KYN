@@ -7,6 +7,7 @@ import { Link } from "react-router";
 import { EvidenceBadge, ExpectedValue, familyTitle, FictionalBadge, ForecastStatusBadge } from "@/components/kyn";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, Card, CardHeader, EmptyState, ErrorState, PageHeader, Skeleton } from "@/components/ui/primitives";
+import { NewChannelNotice } from "@/features/audience/NewChannelNotice";
 import { useActiveCreator, useKey } from "@/hooks/queries";
 import { api, qs } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -62,6 +63,7 @@ export default function Overview() {
           </>
         }
       />
+      <NewChannelNotice creator={creator} className="mb-5" />
       {q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : null}
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]">

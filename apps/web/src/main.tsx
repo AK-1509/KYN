@@ -1,6 +1,6 @@
 import "./styles/index.css";
 import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { lazy, StrictMode, Suspense, useEffect, useState, type ReactNode } from "react";
+import { StrictMode, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { Toaster } from "sonner";
@@ -11,24 +11,14 @@ import { bootDemo } from "@/lib/demo";
 import { useSession } from "@/stores/session";
 import { RouteError } from "@/routes/RouteError";
 
-const Landing = lazy(() => import("@/routes/Landing"));
-const DemoEntry = lazy(() => import("@/routes/DemoEntry"));
-const Login = lazy(() => import("@/routes/Auth").then((m) => ({ default: m.Login })));
-const Signup = lazy(() => import("@/routes/Auth").then((m) => ({ default: m.Signup })));
-const Onboarding = lazy(() => import("@/features/onboarding/OnboardingPage"));
-const Overview = lazy(() => import("@/routes/Overview"));
-const Discover = lazy(() => import("@/features/discovery/DiscoverPage"));
-const SponsorDetail = lazy(() => import("@/features/discovery/SponsorDetailPage"));
-const Hitlist = lazy(() => import("@/features/hitlist/HitlistPage"));
-const Audience = lazy(() => import("@/features/audience/AudiencePage"));
-const Analyze = lazy(() => import("@/features/valuation/AnalyzePage"));
-const Outreach = lazy(() => import("@/features/outreach/OutreachPage"));
-const Opportunity = lazy(() => import("@/features/outreach/OpportunityPage"));
-const Campaigns = lazy(() => import("@/features/campaigns/CampaignsPage"));
-const CampaignDetail = lazy(() => import("@/features/campaigns/CampaignDetailPage"));
-const Settings = lazy(() => import("@/routes/Settings"));
-const NotFound = lazy(() => import("@/routes/NotFound"));
-const Methodology = lazy(() => import("@/routes/Methodology"));
+/**
+ * Route modules load through the router's `lazy`, before the route renders, not through
+ * React.lazy + Suspense: React 19 holds content back for 300 ms after a Suspense fallback has
+ * shown, so every first visit to a page used to wait that long after its code had arrived.
+ */
+type Module = { default: ComponentType };
+const route = (load: () => Promise<Module>) => async () => ({ Component: (await load()).default });
+const named = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) => async () => ({ Component: (await load())[name] });
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -41,36 +31,38 @@ const queryClient = new QueryClient({
   queryCache: new QueryCache(),
 });
 
-const page = (el: ReactNode) => <Suspense fallback={<FullPageLoading label="Loading" />}>{el}</Suspense>;
+const loading = <FullPageLoading label="Loading" />;
+const top = { errorElement: <RouteError />, HydrateFallback: () => loading };
 
 const router = createBrowserRouter([
-  { path: "/", element: page(<Landing />), errorElement: <RouteError /> },
-  { path: "/demo", element: page(<DemoEntry />), errorElement: <RouteError /> },
-  { path: "/login", element: page(<Login />), errorElement: <RouteError /> },
-  { path: "/signup", element: page(<Signup />), errorElement: <RouteError /> },
-  { path: "/methodology", element: page(<Methodology />), errorElement: <RouteError /> },
-  { path: "/onboarding", element: page(<Onboarding />), errorElement: <RouteError /> },
+  { path: "/", lazy: route(() => import("@/routes/Landing")), ...top },
+  { path: "/demo", lazy: route(() => import("@/routes/DemoEntry")), ...top },
+  { path: "/login", lazy: named(() => import("@/routes/Auth"), "Login"), ...top },
+  { path: "/signup", lazy: named(() => import("@/routes/Auth"), "Signup"), ...top },
+  { path: "/methodology", lazy: route(() => import("@/routes/Methodology")), ...top },
+  { path: "/terms", lazy: route(() => import("@/routes/Terms")), ...top },
+  { path: "/onboarding", lazy: route(() => import("@/features/onboarding/OnboardingPage")), ...top },
   {
     path: "/app",
     element: <AppShell />,
-    errorElement: <RouteError />,
+    ...top,
     children: [
-      { index: true, element: <Overview /> },
-      { path: "discover", element: <Discover /> },
-      { path: "discover/:brandId", element: <SponsorDetail /> },
-      { path: "hitlist", element: <Hitlist /> },
-      { path: "audience", element: <Audience /> },
-      { path: "analyze", element: <Analyze /> },
-      { path: "analyze/:id", element: <Analyze /> },
-      { path: "outreach", element: <Outreach /> },
-      { path: "outreach/:id", element: <Opportunity /> },
-      { path: "campaigns", element: <Campaigns /> },
-      { path: "campaigns/:id", element: <CampaignDetail /> },
-      { path: "settings", element: <Settings /> },
+      { index: true, lazy: route(() => import("@/routes/Overview")) },
+      { path: "discover", lazy: route(() => import("@/features/discovery/DiscoverPage")) },
+      { path: "discover/:brandId", lazy: route(() => import("@/features/discovery/SponsorDetailPage")) },
+      { path: "hitlist", lazy: route(() => import("@/features/hitlist/HitlistPage")) },
+      { path: "audience", lazy: route(() => import("@/features/audience/AudiencePage")) },
+      { path: "analyze", lazy: route(() => import("@/features/valuation/AnalyzePage")) },
+      { path: "analyze/:id", lazy: route(() => import("@/features/valuation/AnalyzePage")) },
+      { path: "outreach", lazy: route(() => import("@/features/outreach/OutreachPage")) },
+      { path: "outreach/:id", lazy: route(() => import("@/features/outreach/OpportunityPage")) },
+      { path: "campaigns", lazy: route(() => import("@/features/campaigns/CampaignsPage")) },
+      { path: "campaigns/:id", lazy: route(() => import("@/features/campaigns/CampaignDetailPage")) },
+      { path: "settings", lazy: route(() => import("@/routes/Settings")) },
       { path: "*", element: <Navigate to="/app" replace /> },
     ],
   },
-  { path: "*", element: page(<NotFound />) },
+  { path: "*", lazy: route(() => import("@/routes/NotFound")), ...top },
 ]);
 
 /** If the tab was in the demo workspace, re-create it before rendering (it lives only in memory). */

@@ -1,0 +1,3 @@
+/** What the optional data-sharing opt-in covers. Shared with the consent dialog so the two never drift apart. */
+export const SHARED_ITEMS = ["Numbers you type in yourself (subscribers, typical views, uploads per month)", "Video records from analytics CSVs you upload", "Audience country, age and gender shares you enter or upload", "Campaign results you record (clicks, conversions, revenue) with the sponsor's industry"];
+export const NEVER_SHARED_ITEMS = ["Anything KYN reads from YouTube: the public channel page or feed, the YouTube Data API or YouTube Analytics", "Your name, email address, channel name or link", "Video titles, descriptions, notes and outreach messages", "Sponsor names and contacts"];

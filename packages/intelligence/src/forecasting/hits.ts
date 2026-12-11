@@ -13,11 +13,21 @@ export interface HitsEstimate {
 
 const MIN_COMPARABLE = 5;
 
+/**
+ * Parsed publish times, per video object. A hitlist recalculation forecasts every saved sponsor
+ * against the same videos, and parsing each date again for every sponsor was most of the engine's
+ * CPU time (Workers Free allows 10 ms a request). Weak keys: nothing outlives the request's data.
+ */
+const publishedMs = new WeakMap<CreatorVideo, number | null>();
+
 function ageDays(v: CreatorVideo, now: Date): number | null {
-  if (!v.publishedAt) return null;
-  const t = new Date(v.publishedAt).getTime();
-  if (!Number.isFinite(t)) return null;
-  return (now.getTime() - t) / 86_400_000;
+  let t = publishedMs.get(v);
+  if (t === undefined) {
+    const parsed = v.publishedAt ? new Date(v.publishedAt).getTime() : NaN;
+    t = Number.isFinite(parsed) ? parsed : null;
+    publishedMs.set(v, t);
+  }
+  return t == null ? null : (now.getTime() - t) / 86_400_000;
 }
 
 /**
@@ -110,6 +120,8 @@ export function estimateHits(
     };
   }
 
+  if (creator.stage === "new") return newChannelHits(creator, withViews.map((v) => v.views as number));
+
   return {
     expected: creator.medianViews,
     p25: null,
@@ -127,6 +139,42 @@ export function estimateHits(
       assumptions: [],
       limitations: [
         "Fewer than five comparable videos with view counts were provided, so the creator-reported median is used without a supported range.",
+      ],
+    },
+  };
+}
+
+/**
+ * Hits for a new channel (Beta) with fewer than five videos to compare. The creator's expected views
+ * per video are an assumption, never an observation; when the channel already has a few videos with
+ * views, the lower of the expectation and their median is used, so a hopeful guess can't outrun
+ * what the channel has actually done.
+ */
+function newChannelHits(creator: CreatorContext, observed: number[]): HitsEstimate {
+  const expectation = creator.medianViews;
+  const observedMedian = observed.length ? Math.round(median(observed)) : null;
+  const capped = observedMedian != null && observedMedian < expectation;
+  const expected = capped ? observedMedian : expectation;
+  const assumptions = [`You expect about ${expectation.toLocaleString("en-US")} views per video.`];
+  if (capped) assumptions.push(`Your ${observed.length} video(s) so far have a median of ${observedMedian.toLocaleString("en-US")} views, so that lower figure is used.`);
+  return {
+    expected,
+    p25: null,
+    p75: null,
+    sampleSize: observed.length,
+    comparableIds: [],
+    stage: {
+      key: "hits",
+      label: "Content hits",
+      rate: null,
+      count: expected,
+      evidence: "user_assumption",
+      source: { kind: "assumption", label: capped ? "Median views of your first videos (new channel)" : "Your expected views per video (new channel)" },
+      range: null,
+      assumptions,
+      limitations: [
+        "New channel (Beta): fewer than five videos with view counts, so there's no history to estimate views from. Views on new channels vary widely from one video to the next.",
+        "Estimates firm up automatically once you have five or more videos with view counts.",
       ],
     },
   };

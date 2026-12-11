@@ -11,6 +11,7 @@ playwright-report/
 test-results/
 research/datasets/raw/
 research/datasets/cache/
+research/datasets/pooled/
 __pycache__/
 .pytest_cache/
 .venv/

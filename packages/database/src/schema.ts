@@ -20,6 +20,17 @@ export const users = sqliteTable("users", {
   passwordHash: text("password_hash").notNull(),
   passwordSalt: text("password_salt").notNull(),
   passwordIterations: integer("password_iterations").notNull(),
+  /** The Terms of Service version accepted at sign-up (null for accounts created before the Terms existed). */
+  termsVersion: text("terms_version"),
+  termsAcceptedAt: text("terms_accepted_at"),
+  /**
+   * Opt-in to pooling this account's creator-supplied data (typed-in numbers, CSV imports, audience
+   * shares, campaign results) into KYN's de-identified dataset. Null: not asked yet. Data fetched
+   * from YouTube is never pooled, whatever this says.
+   */
+  dataSharing: integer("data_sharing", { mode: "boolean" }),
+  dataSharingVersion: text("data_sharing_version"),
+  dataSharingAt: text("data_sharing_at"),
   createdAt: createdAt(),
 });
 
@@ -53,6 +64,10 @@ export const creatorProfiles = sqliteTable(
     /** Creator-modified standardized campaign assumptions for hitlist/discovery forecasts. */
     campaignAssumptions: json<Record<string, unknown>>("campaign_assumptions").notNull().default(sql`'{}'`),
     avatarUrl: text("avatar_url"),
+    /** "established": forecasts lean on the channel's history. "new" (Beta): little history, so views are the creator's own estimate. */
+    stage: text("stage").notNull().default("established"),
+    /** Where the profile's numbers came from: manual | csv_import | youtube_link | youtube. YouTube-derived numbers are never pooled. */
+    profileSource: text("profile_source").notNull().default("manual"),
     version: integer("version").notNull().default(1),
     isDemo: integer("is_demo", { mode: "boolean" }).notNull().default(false),
     createdAt: createdAt(),

@@ -35,6 +35,11 @@ export interface CreatorContext {
   scenarioCtr?: number | null;
   /** Snapshot version for traceability. */
   profileVersion?: number;
+  /**
+   * "new" (Beta): a channel just starting out. Its typed-in median views are the creator's own
+   * expectation, not an observed median, so they're labelled as an assumption. Defaults to established.
+   */
+  stage?: "established" | "new";
 }
 
 export interface ProgramContext {

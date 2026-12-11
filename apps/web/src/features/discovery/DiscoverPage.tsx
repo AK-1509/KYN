@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Card, EmptyState, ErrorState, NativeSelect, Notice, PageHeader } from "@/components/ui/primitives";
+import { NewChannelNotice } from "@/features/audience/NewChannelNotice";
 import { keepPreviousData, useActiveCreator, useAddToHitlist, useKey } from "@/hooks/queries";
 import { api, qs } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -193,6 +194,7 @@ export default function DiscoverPage() {
         }
       />
 
+      <NewChannelNotice creator={creator} className="mb-5" />
       {creator && activeCount === 0 ? <RecommendedStrip creatorId={creator.id} demo={demo} /> : null}
 
       <Card className="overflow-hidden">

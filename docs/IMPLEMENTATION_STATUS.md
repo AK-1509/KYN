@@ -1,17 +1,17 @@
 # KYN implementation status
 
-Last updated: 2026-12-10 · Branch `claude/inspiring-bohr-rq7t5m`
+Last updated: 2026-12-11 · Branch `claude/inspiring-bohr-rq7t5m`
 
 This page records what actually exists and what was actually run. Anything not run is marked as **not run**.
 
 ## Test evidence at a glance
 
-| Suite | Command | Result (last run 2026-12-10) |
+| Suite | Command | Result (last run 2026-12-11) |
 | --- | --- | --- |
-| Unit and integration (Vitest): engine, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **127 passed**, 0 failed (adds `youtube-lookup.test.ts`, 9 tests, and a channel-lookup case in the limits test) |
-| End-to-end (Playwright, Chromium, local Worker on D1) | `pnpm test:e2e` | **15 passed**, 0 failed; the 10 visual tests skip unless `VISUAL=1` (visual suite not re-run for the new onboarding screens) |
+| Unit and integration (Vitest): engine, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **149 passed**, 0 failed, and three more full runs in a row also passed (adds `consent.test.ts` 6, `established-creator.test.ts` 8, `new-creator.test.ts` 6, `cpu-budget.test.ts` 1, and a consent-routes case in the limits test) |
+| End-to-end (Playwright, Chromium, local Worker on D1) | `pnpm test:e2e` | **18 passed**, 0 failed; the 10 visual tests skip unless `VISUAL=1` (visual suite **not re-run** for the Terms, consent and Beta screens) |
 | Visual QA at 390, 768, 1280, 1440 and 1920 px | `VISUAL=1 pnpm test:e2e e2e/visual.spec.ts` | **10 passed**; no horizontal overflow at any width. Screenshots are in `docs/screenshots/` |
-| Research registry (pytest) | `pnpm test:py` | **12 passed** |
+| Research registry (pytest) | `pnpm test:py` | **12 passed** (2026-12-10; not re-run, nothing under `research/` changed) |
 | Typecheck, all packages | `pnpm typecheck` | Passes |
 | GitHub Actions CI (lint, typecheck, unit, research, build, Worker dry-run, e2e) | `.github/workflows/ci.yml` | **Passing** since commit `9b3fa6a`. All earlier runs failed at checkout because this repo uses SHA-256 object IDs, which `actions/checkout` cannot fetch; the workflow now checks out explicitly |
 | Lint | `pnpm lint` | Passes |
@@ -19,6 +19,34 @@ This page records what actually exists and what was actually run. Anything not r
 | Post-deploy smoke test | `SMOKE_BASE_URL=… pnpm smoke` | Staging: 11/11 (Deploy run 48352724934). Production: 11/11 (Deploy run 48355896582, attempt 2; on attempt 1 the deep-link check failed seconds after the Worker was first created and passed when re-run). |
 
 The e2e suite runs against `wrangler dev --local`. That is the real Worker code on a local D1 (SQLite) database, not a mock.
+
+## Terms, data-sharing consent, new creators (Beta) and the established-creator budgets (2026-12-11)
+
+| Change | Evidence |
+| --- | --- |
+| Terms of Service at `/terms`; sign-up requires ticking "I agree" (`acceptTerms: true`); the accepted version and time are stored (migration `0003`). Accounts without the current version are asked to accept it (`PUT /account/terms`) before using the app. **The Terms text is a plain-language draft and has not had legal review** | `consent.test.ts` (refused without acceptance, version recorded, old accounts re-asked, only the current version accepted); e2e "1b" (the form refuses without the box ticked) |
+| Data-sharing opt-in: a dialog right after onboarding creates the profile ("No, keep it private" and "Yes, share my analytics" are equally prominent), a switch in Settings → Data, `PUT /account/data-sharing`. Unanswered counts as no; consent is tied to a version | `consent.test.ts`; e2e "1" (yes, then off in Settings), "1b" (no), established journey |
+| Pooled dataset (`apps/api/src/services/dataset.ts`, `pnpm dataset:export`): opted-in accounts only, creator-supplied data only (never YouTube data; YouTube-derived profile numbers are nulled), salted pseudonyms, month-level dates, no names, emails, links, titles, notes or sponsor names | `consent.test.ts` "includes only opted-in creators' own data…" and an SQL-injection guard. The export script has **not** been run against staging or production |
+| New-creator path (Beta): "Just starting out?" in onboarding, and a channel link with fewer than five videos with views suggests it. `stage: "new"` makes hits a *User assumption* (so the forecast is a Scenario), capped by the first videos' median when that is lower. The Beta badge shows in onboarding, the top bar, Overview and Discover; the stage can be changed in the profile | `new-creator.test.ts` (6), `established-creator.test.ts` "new-creator path", e2e "new creator (Beta)…" and "a channel link with too little history…" |
+| Fixed: a one-field `PATCH /creators/:id` wiped geography, secondary niches and saved campaign assumptions, and a partial forecast assumption reset placement, window and fee (Zod 4 applies `.default()` inside `.partial()`). Patch schemas are now built from fields without defaults | `established-creator.test.ts` "never resets other settings when one field is edited" (reproduced first with a temporary test: geography `{US:0.7, OTHER:0.3}` became `{}`) |
+| Fixed: after "Create my profile", onboarding could land on Overview instead of Discover (the profiles refetch re-armed the "already has a profile" redirect before the navigation committed) | e2e "new creator (Beta)…" asserts the URL |
+| Faster pages: routes now load their code through the router's `lazy` instead of `React.lazy` + Suspense, which React 19 holds back for 300 ms after a fallback shows. Time to the main heading, measured in the page on the local Worker: app pages **~420 ms → 117–210 ms**, `/terms` 387 → 85 ms, `/signup` 436 → 149 ms | e2e established journey, `PRINT_BUDGET=1` output |
+| Faster engine: publish dates are parsed once per video, not once per sponsor. One forecast on a 460-video channel: **0.152 → 0.065 ms** (hits 0.112 → 0.029 ms), so a 40-sponsor hitlist recalculation needs about 2.6 ms of the Workers Free plan's 10 ms CPU | `cpu-budget.test.ts` (fresh objects each run, median of 7, under 10 ms; it failed under parallel load before the change) |
+| Accessibility: `ink-2` and `ink-3` darkened to `#536176` and `#606e83` (both now at least 4.5:1 on every surface); sign-in, sign-up, onboarding and methodology gained a `<main>` landmark | axe (WCAG 2.1 A/AA, serious and critical) on every page of the established journey and the Beta path: 0 violations. Before: colour-contrast failures on sign-up and onboarding |
+
+**Quality budgets** (`e2e/established.spec.ts`, local Worker; a failing budget means fix the page, not the number):
+
+| Budget | Limit | Measured 2026-12-11 |
+| --- | --- | --- |
+| Main heading in the DOM after navigation | 600 ms | 85–210 ms on all 16 pages visited |
+| JavaScript decoded for the first app page (Discover) | 1.2 MB | 0.97 MB |
+| Console errors and uncaught exceptions | 0 | 0 |
+| axe serious or critical violations (WCAG 2.1 AA) | 0 | 0 |
+| D1 queries per request (every route in the journey, 60-video channel plus a 400-video import) | 50 | 18 at most (`POST /campaigns/:id/observations`) |
+| Bound parameters per query | 100 | 22 at most |
+| Engine CPU for a 40-sponsor recalculation, 460 videos | 10 ms | about 2.6 ms |
+
+The realistic channel lives in `apps/api/tests/fixtures/established-channel.ts` (60 long-form videos over 18 months, seeded): the API journey checks that hits equal the median of the mature comparable videos, that the qualified share equals the audience in the sponsor's markets, that the browser's local engine gives the same forecast as the API, and that a mature campaign result turns the click stage into *Creator observed*. `PRINT_BUDGET=1` prints the per-route query table and the page timings.
 
 ## Onboarding from a channel link (2026-12-10)
 

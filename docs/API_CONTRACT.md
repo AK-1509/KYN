@@ -5,7 +5,7 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 ## Conventions
 
 - **Auth.** A `kyn_session` cookie (HttpOnly, SameSite=Lax, Secure outside local http). Workspace routes return `401` without it.
-- **CSRF.** For `POST`, `PATCH` and `DELETE`, `Origin` must match the app origin. Signed-in requests must also send `X-CSRF-Token` (the value comes from `GET /me`). Failures return `403`.
+- **CSRF.** For `POST`, `PUT`, `PATCH` and `DELETE`, `Origin` must match the app origin. Signed-in requests must also send `X-CSRF-Token` (the value comes from `GET /me`). Failures return `403`.
 - **Ownership.** Every workspace route is scoped to the signed-in user. Another user's record returns `404`, never `403`, so IDs don't reveal that a record exists.
 - **Errors.** `{ "error": { "code": string, "message": string, "details"?: unknown } }`. Generic codes: `validation_error` (400, with `details[].path` and `details[].message`), `unauthenticated` (401), `csrf` and `forbidden` (403), `not_found` (404), `conflict` (409, unique constraint), `immutable` (409, when something tries to change a forecast snapshot), `rate_limited` (429) and `internal_error` (500). Route-specific codes include `invalid_credentials`, `email_taken`, `confirm_required`, `already_sent`, `not_draft`, `opted_out`, `invalid_observation`, `extraction_failed` (422), `demo` (an action unavailable in the demo), and the YouTube codes `not_connected`, `reconnect`, `youtube_error`, `integration_unavailable`, `invalid_channel_link` (400), `channel_not_found` (404), `youtube_unavailable` (502) and `youtube_quota` (503).
 - **Money** is integer minor units plus `currency`. **Rates** are probabilities in [0, 1].
@@ -16,8 +16,8 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | Method and path | Purpose |
 | --- | --- |
 | `GET /health` | `{ ok, mode }` |
-| `GET /me` | Signed in: `{ user: { id, email, name, isDemo }, csrfToken, creators, mode, youtubeEnabled }`. Signed out: `{ user: null, mode, devAuth }`; `devAuth` is always `false` outside development |
-| `POST /auth/signup` | `{ email, name, authKey }`. Create an account. `authKey` is the browser-derived PBKDF2 key (`deriveAuthKey` in `@kyn/shared`), never the password; anything else is a `validation_error`. Rate limit: 10 per hour per IP |
+| `GET /me` | Signed in: `{ user: { id, email, name, isDemo }, csrfToken, creators, mode, youtubeEnabled, terms: { accepted, current }, dataSharing }`. `terms.accepted` is the Terms version the account accepted (null for accounts from before the Terms); `dataSharing` is `true`/`false` once answered for the current consent version, otherwise `null`. Both are `null` in the demo. Signed out: `{ user: null, mode, devAuth }`; `devAuth` is always `false` outside development |
+| `POST /auth/signup` | `{ email, name, authKey, acceptTerms: true }`. Create an account; without `acceptTerms: true` it's a `validation_error`. The accepted Terms version and time are stored. `authKey` is the browser-derived PBKDF2 key (`deriveAuthKey` in `@kyn/shared`), never the password; anything else is a `validation_error`. Rate limit: 10 per hour per IP |
 | `POST /auth/login` | `{ email, authKey }`. Sign in. Rate limit: 10 per 15 minutes per IP |
 | `POST /auth/logout` | End the session |
 | `POST /auth/dev-login` | **Development mode only.** Returns 404 in staging and production |
@@ -26,7 +26,7 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 
 | Method and path | Purpose |
 | --- | --- |
-| `GET /creators` · `POST /creators` · `PATCH /creators/:id` | Creator profiles. POST takes optional `videos` (up to 500), `videoSource` (`manual`, `csv_import`, `youtube_link` or `youtube`; `youtube` rows are deleted on disconnect) and `geographySource` (`manual` or `youtube`), and attaches an unassigned YouTube connection to the new profile. PATCH merges `campaignAssumptions` |
+| `GET /creators` · `POST /creators` · `PATCH /creators/:id` | Creator profiles. POST takes optional `videos` (up to 500), `videoSource` (`manual`, `csv_import`, `youtube_link` or `youtube`; `youtube` rows are deleted on disconnect) and `geographySource` (`manual` or `youtube`), and attaches an unassigned YouTube connection to the new profile. `stage` is `established` (default) or `new` (Beta: `medianViews` is the creator's own expectation, labelled as a user assumption in forecasts). PATCH changes only the fields sent (omitted fields are never reset to defaults) and merges `campaignAssumptions` |
 | `POST /content` | Bulk-insert video records (CSV-parsed or manual) |
 | `GET /content/:creatorId` · `DELETE /content/:id` | List or remove records |
 | `POST /content/classify` | Classify arbitrary titles and descriptions; explainable output |
@@ -92,7 +92,9 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | Method and path | Purpose |
 | --- | --- |
 | `GET /overview` | Dashboard summary and next actions |
-| `GET /account/export` | Full JSON export of everything the user owns |
+| `GET /account/export` | Full JSON export of everything the user owns, including the accepted Terms version and the data-sharing answer |
+| `PUT /account/terms` | Body `{ version }`, which must be the current Terms version. Records acceptance (accounts from before the Terms, or after a material change). `400` in the demo |
+| `PUT /account/data-sharing` | Body `{ share: boolean }`. Opt in to or out of the pooled research dataset for the current consent version. Returns `{ dataSharing, version, at }`. `400` in the demo |
 | `DELETE /account` | Body `{ confirm: "DELETE", authKey }`, where `authKey` is the derived key sent at sign-in. Wrong password: `403 invalid_credentials`. Rate-limited to 10 per 15 minutes. Revokes YouTube access, then deletes the user (cascading) |
 | `POST /integrations/youtube/lookup` | Body `{ url }` (a channel, handle or video link) or `{ mine: true }` (the connected channel). Returns `{ preview: ChannelPreview }`: the channel (id, title, handle, url, avatar, subscribers or null, country setting), its recent uploads as video inputs, audience `geography` (only for `mine`, from YouTube Analytics over the last 90 days, else null) and `notes` on what the source couldn't provide. Stores nothing. Uses the Data API when `YOUTUBE_API_KEY` is set, otherwise the channel's public page and RSS feed (15 uploads, no subscribers, Shorts left out). Rate-limited to 30 an hour |
 | `GET /integrations/youtube/connect` · `GET /integrations/youtube/callback` | OAuth (read-only YouTube scopes). Only when configured. The callback returns to `/onboarding` while the account has no profile, otherwise to Settings |

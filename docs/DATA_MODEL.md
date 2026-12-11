@@ -7,6 +7,7 @@ The source of truth is `packages/database/src/schema.ts` (Drizzle). Migrations l
 | `0000_init.sql` | All tables and indexes |
 | `0001_immutable_forecasts.sql` | Hand-written. Triggers that reject `UPDATE` on `forecast_snapshots`, so saved forecasts can't change. Not part of the drizzle-kit journal |
 | `0002_offered_fee.sql` | `sponsor_programs.offered_fee_minor`, `outreach_opportunities.agreed_currency` |
+| `0003_terms_consent_stage.sql` | Hand-written. `users.terms_version`, `terms_accepted_at`, `data_sharing` (null until asked), `data_sharing_version`, `data_sharing_at`; `creator_profiles.stage` (`established` or `new`) and `profile_source` (`manual`, `csv_import`, `youtube_link` or `youtube`) |
 
 > When you run `pnpm db:generate`, drizzle-kit numbers the new file after the last journal entry, which can collide with `0001`. Rename the generated file to the next free number and update its `tag` in `migrations/meta/_journal.json`.
 

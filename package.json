@@ -24,11 +24,13 @@
     "db:migrate:production": "pnpm --filter @kyn/api exec wrangler d1 migrations apply kyn-db --remote --env production",
     "seed:sponsors": "tsx scripts/seed-sponsors/build-seed.ts && pnpm --filter @kyn/api export:catalog",
     "verify:catalog": "tsx scripts/verify-catalog/verify.ts",
+    "dataset:export": "tsx scripts/export-dataset/export.ts",
     "deploy:staging": "pnpm build && pnpm db:migrate:staging && pnpm --filter @kyn/api exec wrangler deploy --env staging",
     "deploy:production": "pnpm build && pnpm db:migrate:production && pnpm --filter @kyn/api exec wrangler deploy --env production",
     "smoke": "node scripts/smoke-test.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "^9.39.0",
     "@playwright/test": "1.63.0",
     "@types/node": "^24.0.0",

@@ -29,6 +29,7 @@ interface FormState {
   windowDays: string;
   campaignCosts: string;
   currency: string;
+  stage: "established" | "new";
 }
 
 function initial(c: Creator): FormState {
@@ -48,6 +49,7 @@ function initial(c: Creator): FormState {
     windowDays: typeof a.windowDays === "number" ? String(a.windowDays) : "30",
     campaignCosts: typeof a.campaignCostsMinor === "number" && a.campaignCostsMinor > 0 ? String(a.campaignCostsMinor / 100) : "",
     currency: typeof a.currency === "string" ? a.currency : "USD",
+    stage: c.stage === "new" ? "new" : "established",
   };
 }
 
@@ -90,6 +92,7 @@ export function ProfileForm({ creator, withAssumptions = false, onSaved, onCance
       primaryNiche: f.primaryNiche,
       secondaryNiches: f.secondaryNiches.filter((n) => n !== f.primaryNiche),
       scenarioCtr: ctr,
+      stage: f.stage,
     };
     const parsed = creatorPatchSchema.safeParse(payload);
     const errs: Record<string, string> = {};
@@ -155,11 +158,27 @@ export function ProfileForm({ creator, withAssumptions = false, onSaved, onCance
           <Field label="Subscribers" htmlFor="pf-subs" error={err("subscribers")}>
             <Input id="pf-subs" inputMode="numeric" className="tnum" value={f.subscribers} onChange={(e) => set("subscribers", e.target.value.replace(/[^0-9,]/g, ""))} aria-invalid={!!err("subscribers")} />
           </Field>
-          <Field label={<Term help="The middle value of views per video. It drives the expected views (hits) in every forecast.">Median views</Term>} htmlFor="pf-median" error={err("medianViews")}>
+          <Field
+            label={
+              f.stage === "new" ? (
+                <Term help="Your own estimate for a new channel. Forecasts label it as your assumption, and use your videos' median instead once you have five, or sooner if it's lower.">Expected views</Term>
+              ) : (
+                <Term help="The middle value of views per video. It drives the expected views (hits) in every forecast.">Median views</Term>
+              )
+            }
+            htmlFor="pf-median"
+            error={err("medianViews")}
+          >
             <Input id="pf-median" inputMode="numeric" className="tnum" value={f.medianViews} onChange={(e) => set("medianViews", e.target.value.replace(/[^0-9,]/g, ""))} aria-invalid={!!err("medianViews")} />
           </Field>
           <Field label="Uploads per month" htmlFor="pf-uploads" error={err("uploadsPerMonth")}>
             <Input id="pf-uploads" inputMode="decimal" className="tnum" value={f.uploadsPerMonth} onChange={(e) => set("uploadsPerMonth", e.target.value.replace(/[^0-9.]/g, ""))} aria-invalid={!!err("uploadsPerMonth")} />
+          </Field>
+          <Field label="Channel stage" htmlFor="pf-stage" hint={f.stage === "new" ? "New-creator estimates are in Beta." : undefined} className="sm:col-span-3">
+            <NativeSelect id="pf-stage" value={f.stage} onChange={(e) => set("stage", e.target.value as FormState["stage"])}>
+              <option value="established">Established: forecasts use my videos' views</option>
+              <option value="new">New channel (Beta): forecasts use the views I expect</option>
+            </NativeSelect>
           </Field>
         </div>
       </Group>

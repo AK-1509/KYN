@@ -375,6 +375,9 @@ export default function Landing() {
             <Link to="/demo" className="hover:text-ink">
               Demo
             </Link>
+            <Link to="/terms" className="hover:text-ink">
+              Terms
+            </Link>
             <Link to="/login" className="hover:text-ink">
               Sign in
             </Link>

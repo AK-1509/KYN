@@ -18,7 +18,8 @@ KYN estimates *consumer conversions*: clicks, purchases, sign-ups and installs f
 
 ## User journey
 
-1. **Onboard without OAuth.** Enter channel numbers and recent titles, or upload a YouTube Studio CSV. Connecting YouTube is optional.
+1. **Onboard from a channel link.** Accept the Terms, paste a channel link, and confirm what KYN found. Typing numbers in, uploading a YouTube Studio CSV or connecting YouTube are alternatives. Right after the profile is created, KYN asks once whether the creator's own analytics may help improve estimates for everyone (opt-in, changeable in Settings).
+   - **New creators (Beta).** Channels with fewer than five videos to compare can start on the new-creator path: they give the views they expect, and every forecast built on it is labelled as their assumption (a Scenario) until their own videos take over. A channel link with too little history suggests this path.
 2. **Audience Intelligence.** KYN classifies videos by niche, topic, format and buying intent, and shows why. The creator can correct any label.
 3. **Discover.** Search 144 source-linked sponsor programs, filter them, and see recommendations matched to the content mix.
 4. **Hitlist.** Save sponsors and rank them by projected approved conversions, or switch to expected earnings. Unsupported forecasts sit in their own section.

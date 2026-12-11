@@ -5,7 +5,8 @@ import { deriveAuthKey } from "@kyn/shared";
 import { useNavigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Card, Dialog, Field, Input, Notice, PageHeader, Skeleton, Tabs, TabsContent, TabsList } from "@/components/ui/primitives";
+import { Card, Dialog, Field, Input, Notice, PageHeader, Skeleton, Switch, Tabs, TabsContent, TabsList } from "@/components/ui/primitives";
+import { SharingScope, useSetDataSharing } from "@/features/consent/ConsentGate";
 import { useAudience } from "@/features/audience/data";
 import { ProfileForm } from "@/features/audience/ProfileForm";
 import { YOUTUBE_READS, YouTubePanel } from "@/features/audience/YouTubeCard";
@@ -171,7 +172,7 @@ function ConnectionsTab() {
               <h3 className="font-semibold text-ink">How it's stored</h3>
               <ul className="mt-1.5 list-disc pl-5">
                 <li>Access tokens are encrypted and never included in exports.</li>
-                <li>Data is used only for your own forecasts and is never pooled with other creators'.</li>
+                <li>YouTube data is used only for your own forecasts and is never pooled with other creators', even if you opt in to data sharing.</li>
                 <li>Disconnecting revokes access at Google and deletes every video imported from YouTube.</li>
               </ul>
             </div>
@@ -189,8 +190,10 @@ function DataTab() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [password, setPassword] = useState("");
-  const email = useMe().data?.user?.email ?? "";
+  const me = useMe().data;
+  const email = me?.user?.email ?? "";
   const demo = mode === "demo";
+  const setSharing = useSetDataSharing();
 
   const exportData = useMutation({
     mutationFn: () => api.get<Record<string, unknown>>("/account/export"),
@@ -234,6 +237,26 @@ function DataTab() {
             {!exportData.isPending ? <Download aria-hidden /> : null}
             Export all data
           </Button>
+        </div>
+      </Panel>
+      <Panel title="Help improve estimates" description="Optional. Lets KYN use the analytics you supply to improve estimates for you and for other creators, especially new ones.">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-4">
+            <label htmlFor="data-sharing" className="text-body text-ink">
+              Share my analytics (pseudonymised)
+              <span className="block text-small text-ink-2">
+                {demo ? "Not available in the demo." : me?.dataSharing == null ? "You haven't answered yet, so nothing is shared." : me.dataSharing ? "On. Your analytics are included in future research datasets." : "Off. Nothing you add is pooled."}
+              </span>
+            </label>
+            <Switch id="data-sharing" checked={me?.dataSharing === true} onCheckedChange={(v) => !demo && !setSharing.isPending && setSharing.mutate(v)} ariaLabel="Share my analytics" />
+          </div>
+          <SharingScope />
+          <p className="text-small text-ink-2">
+            Turning this off leaves your data out of every dataset built afterwards.{" "}
+            <a href="/terms#sharing" target="_blank" rel="noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
+              Terms, section 4
+            </a>
+          </p>
         </div>
       </Panel>
       <Card className="max-w-3xl border-[#f0cfcf]">

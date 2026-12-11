@@ -67,7 +67,7 @@ export class Api {
 export async function signUpApi(request: APIRequestContext, baseURL: string, tag: string) {
   const api = new Api(request, baseURL);
   const email = uniqueEmail(tag);
-  const r = await api.post("/auth/signup", { email, name: `E2E ${tag}`, authKey: await deriveAuthKey(email, PASSWORD) });
+  const r = await api.post("/auth/signup", { email, name: `E2E ${tag}`, authKey: await deriveAuthKey(email, PASSWORD), acceptTerms: true });
   expect(r.status, JSON.stringify(r.data)).toBe(201);
   return { api, email };
 }
@@ -78,6 +78,7 @@ export async function signUpUi(page: Page, tag: string) {
   await page.getByLabel("Your name").fill(`E2E ${tag}`);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole("button", { name: /create|sign up|get started/i }).click();
   await page.waitForURL(/\/onboarding/);
   return email;
@@ -89,6 +90,9 @@ export async function workspace(page: Page, baseURL: string, tag: string, extra:
   const cr = await api.post("/creators", { ...creatorBody, ...extra });
   expect(cr.status, JSON.stringify(cr.data)).toBe(201);
   const creatorId: string = cr.data.creator.id;
+  // Answer the data-sharing opt-in up front so its dialog doesn't cover the page under test.
+  const consent = await api.call("PUT", "/account/data-sharing", { share: false });
+  expect(consent.status, JSON.stringify(consent.data)).toBe(200);
   return { api, email, creatorId };
 }
 

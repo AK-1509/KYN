@@ -7,7 +7,7 @@ Tokens live in `apps/web/src/styles/index.css` (Tailwind v4 `@theme`), and compo
 | Token | Value | Use |
 | --- | --- | --- |
 | `canvas` / `surface` / `sunken` | `#f7f8fc` / `#ffffff` / `#f1f3f9` | Page, cards, wells |
-| `ink` / `ink-2` / `ink-3` | `#293449` / `#64748b` / `#8592a6` | Text hierarchy. `ink-3` is only for icons and non-essential text |
+| `ink` / `ink-2` / `ink-3` | `#293449` / `#536176` / `#606e83` | Text hierarchy. Both secondary inks meet WCAG AA (4.5:1) on every surface, checked by axe in `e2e/established.spec.ts` |
 | `line` / `line-soft` | `#dde2ec` / `#e9ecf3` | Borders and dividers |
 | `primary` (+ hover, press, soft) | `#6254b5` | Primary actions, links, focus ring |
 | `lavender`, `mint`, `sky`, `coral` (+ soft) | pastel set | Brand marks, funnel stages, category tints. Never the only carrier of meaning |

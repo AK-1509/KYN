@@ -3,11 +3,11 @@ import { CONTENT_NICHES, mapHeaders, NICHE_KEYS, parseChannelInput, parseNumeric
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE_OUT } from "@/lib/motion";
 import Papa from "papaparse";
-import { ArrowLeft, ArrowRight, FileSpreadsheet, FlaskConical, Link2, PencilLine, Upload, Youtube } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileSpreadsheet, FlaskConical, Link2, PencilLine, Sprout, Upload, Youtube } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
-import { Logo } from "@/components/kyn";
+import { BetaBadge, Logo } from "@/components/kyn";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Badge, Card, Field, Input, NativeSelect, Notice, Textarea } from "@/components/ui/primitives";
 import { errorMessage, useCreators, useMe } from "@/hooks/queries";
@@ -23,17 +23,21 @@ import { CountryShares, countrySharesTotal, toGeography, type CountryShare } fro
  * found, optionally adds audience countries, and lands in the app. Typing numbers in and uploading
  * a CSV remain for creators who aren't on YouTube or prefer not to link.
  */
-type Path = "youtube" | "manual" | "csv";
+type Path = "youtube" | "manual" | "csv" | "new";
 const STEPS: Record<Path, readonly string[]> = {
   youtube: ["Channel", "Confirm", "Audience"],
   manual: ["Channel", "Details", "Audience", "Videos"],
   csv: ["Channel", "Upload", "Details", "Audience"],
+  new: ["Channel", "Details", "Audience", "Videos"],
 };
+/** Fewer comparable videos than this and the engine can't estimate views from history. */
+const MIN_HISTORY = 5;
 type Screen = "link" | "confirm" | "details" | "audience" | "videos" | "upload";
 const SCREENS: Record<Path, readonly Screen[]> = {
   youtube: ["link", "confirm", "audience"],
   manual: ["link", "details", "audience", "videos"],
   csv: ["link", "upload", "details", "audience"],
+  new: ["link", "details", "audience", "videos"],
 };
 
 function parseDate(v: unknown): string | null {
@@ -94,6 +98,8 @@ export default function OnboardingPage() {
   const [link, setLink] = useState("");
   const [preview, setPreview] = useState<ChannelPreview | null>(null);
   const [profile, setProfile] = useState({ creatorName: "", channelName: "", platform: "youtube", channelUrl: "", subscribers: "", medianViews: "", uploadsPerMonth: "", primaryNiche: "" as ContentNiche | "", secondaryNiches: [] as ContentNiche[] });
+  // "new" (Beta): typical views is the creator's own expectation, labelled as an assumption in forecasts.
+  const [stage, setStage] = useState<"established" | "new">("established");
   const [geo, setGeo] = useState<CountryShare[]>([]);
   const [geoFromYouTube, setGeoFromYouTube] = useState(false);
   const [titles, setTitles] = useState("");
@@ -124,6 +130,7 @@ export default function OnboardingPage() {
   };
   const choose = (p: Path) => {
     setPath(p);
+    setStage(p === "new" ? "new" : "established");
     setDir(1);
     setError(null);
     setStep(1);
@@ -153,6 +160,8 @@ export default function OnboardingPage() {
       setGeoFromYouTube(false);
     }
     choose("youtube");
+    // Too little history to estimate views from: suggest the new-creator path (the creator can switch back).
+    if (p.videos.filter((v) => v.views != null).length < MIN_HISTORY) setStage("new");
   };
 
   const lookup = async (body: { url: string } | { mine: true }) => {
@@ -186,7 +195,8 @@ export default function OnboardingPage() {
   if (me.isLoading || creators.isLoading) return <FullPageLoading />;
   if (!me.data?.user) return <Navigate to="/signup" replace />;
   if (mode === "demo") return <Navigate to="/app" replace />;
-  if (creators.data?.creators.length && !params.get("new")) return <Navigate to="/app" replace />;
+  // Not while submitting: the refetch after creating the profile would race the jump to Discover.
+  if (creators.data?.creators.length && !params.get("new") && !busy) return <Navigate to="/app" replace />;
 
   const linkRef = link.trim() ? parseChannelInput(link) : null;
   const submitLink = (e: FormEvent) => {
@@ -246,7 +256,7 @@ export default function OnboardingPage() {
 
   const screen = SCREENS[path][step]!;
   const geoTotal = countrySharesTotal(geo);
-  const hasViews = profile.medianViews !== "" && Number(profile.medianViews) >= 0;
+  const hasViews = profile.medianViews !== "" && Number(profile.medianViews) >= (stage === "new" ? 1 : 0);
   const ok: Record<Screen, boolean> = {
     link: true,
     confirm: !!profile.creatorName.trim() && !!profile.primaryNiche && hasViews,
@@ -277,14 +287,16 @@ export default function OnboardingPage() {
         geographySource: geoFromYouTube ? "youtube" : "manual",
         videos: videos.slice(0, 500),
         videoSource: path === "youtube" ? (preview?.source === "youtube_oauth" ? "youtube" : "youtube_link") : path === "csv" ? "csv_import" : "manual",
+        stage,
       });
       setCreatorId(res.creator.id);
       await qc.invalidateQueries();
       toast.success("Your creator profile is ready");
+      // busy stays true: the navigation commits in a transition, and clearing busy first would let
+      // the "already has a profile" redirect below send the new creator to /app instead.
       navigate("/app/discover", { replace: true });
     } catch (e) {
       setError(errorMessage(e));
-    } finally {
       setBusy(false);
     }
   };
@@ -308,7 +320,7 @@ export default function OnboardingPage() {
         </Link>
         <span className="text-small text-ink-2">Set up your creator profile</span>
       </header>
-      <div className="mx-auto max-w-2xl px-4 py-8 md:py-12">
+      <main className="mx-auto max-w-2xl px-4 py-8 md:py-12">
         <ol className="mb-8 flex items-center gap-2" aria-label="Progress">
           {STEPS[path].map((s, i) => (
             <li key={s} className="flex flex-1 flex-col gap-1.5">
@@ -365,6 +377,20 @@ export default function OnboardingPage() {
                     <FileSpreadsheet className="size-4" /> Upload an analytics CSV
                   </button>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => choose("new")}
+                  className="press mt-4 flex w-full items-center gap-3 rounded-card border border-line bg-surface px-4 py-3 text-left transition-colors hover-fine:hover:border-primary"
+                >
+                  <Sprout className="size-5 shrink-0 text-primary" aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2 text-body font-semibold text-ink">
+                      Just starting out? <BetaBadge />
+                    </span>
+                    <span className="block text-small text-ink-2">Fewer than {MIN_HISTORY} videos so far? Set up with the views you expect instead.</span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-ink-3" aria-hidden />
+                </button>
                 <Notice tone="primary" icon={<FlaskConical />} className="mt-6">
                   Just looking? <Link to="/demo" className="font-semibold underline">Explore the demo workspace</Link> with a fictional creator first.
                 </Notice>
@@ -412,8 +438,27 @@ export default function OnboardingPage() {
                   ) : null}
                 </Card>
 
+                {stage === "new" ? (
+                  <Notice tone="primary" icon={<Sprout />} className="mt-4">
+                    <span className="flex flex-col gap-1">
+                      <span className="flex items-center gap-2 font-semibold text-ink">
+                        New channel <BetaBadge />
+                      </span>
+                      <span>
+                        KYN found {num(preview.videos.filter((v) => v.views != null).length)} video(s) with views, fewer than the {MIN_HISTORY} it needs to estimate from your history. Forecasts will use the views you expect, labelled as your assumption, and switch to your real views once you have {MIN_HISTORY} videos.
+                      </span>
+                      <button type="button" className="self-start font-medium text-primary underline-offset-4 hover:underline" onClick={() => setStage("established")}>
+                        Use my existing numbers instead
+                      </button>
+                    </span>
+                  </Notice>
+                ) : null}
                 <Card className="mt-4 grid gap-4 p-5 sm:grid-cols-2">
-                  {summary?.medianViews == null ? (
+                  {stage === "new" ? (
+                    <Field label="Views you expect per video" htmlFor="mv" hint="Your own estimate for a video 30 days after publishing. If your first videos did worse, KYN uses their median instead." className="sm:col-span-2">
+                      <Input id="mv" inputMode="numeric" value={profile.medianViews} onChange={(e) => setProfile({ ...profile, medianViews: e.target.value.replace(/[^\d]/g, "") })} />
+                    </Field>
+                  ) : summary?.medianViews == null ? (
                     <Field label="Typical views per video" htmlFor="mv" hint="YouTube didn't report views for your videos. Enter the median of your recent videos, 30 days after publishing." className="sm:col-span-2">
                       <Input id="mv" inputMode="numeric" value={profile.medianViews} onChange={(e) => setProfile({ ...profile, medianViews: e.target.value.replace(/[^\d]/g, "") })} />
                     </Field>
@@ -441,8 +486,15 @@ export default function OnboardingPage() {
 
             {screen === "details" ? (
               <section>
-                <h1 className="text-display font-semibold">{path === "csv" ? "Check your channel details" : "Your channel"}</h1>
-                <p className="mt-1.5 text-body text-ink-2">KYN uses typical views to estimate how many people see a sponsorship.</p>
+                <h1 className="flex items-center gap-3 text-display font-semibold">
+                  {path === "csv" ? "Check your channel details" : path === "new" ? "Your new channel" : "Your channel"}
+                  {path === "new" ? <BetaBadge /> : null}
+                </h1>
+                <p className="mt-1.5 text-body text-ink-2">
+                  {path === "new"
+                    ? "No history needed. Tell KYN what you expect, and every forecast built on it is labelled as your assumption until your own videos take over."
+                    : "KYN uses typical views to estimate how many people see a sponsorship."}
+                </p>
                 <Card className="mt-6 grid gap-4 p-5 sm:grid-cols-2">
                   <Field label="Your name" htmlFor="cn">
                     <Input id="cn" value={profile.creatorName} onChange={(e) => setProfile({ ...profile, creatorName: e.target.value })} autoComplete="name" />
@@ -460,7 +512,11 @@ export default function OnboardingPage() {
                       <option value="other">Other</option>
                     </NativeSelect>
                   </Field>
-                  <Field label="Typical views per video" htmlFor="mv" hint={csvMedian != null ? `Median of your CSV: ${num(csvMedian)}` : "The median of your recent videos, 30 days after publishing."}>
+                  <Field
+                    label={path === "new" ? "Views you expect per video" : "Typical views per video"}
+                    htmlFor="mv"
+                    hint={path === "new" ? "Your own estimate for a video 30 days after publishing." : csvMedian != null ? `Median of your CSV: ${num(csvMedian)}` : "The median of your recent videos, 30 days after publishing."}
+                  >
                     <Input id="mv" inputMode="numeric" value={profile.medianViews} onChange={(e) => setProfile({ ...profile, medianViews: e.target.value.replace(/[^\d]/g, "") })} />
                   </Field>
                   <Field label="Primary niche" htmlFor="pn">
@@ -606,7 +662,7 @@ export default function OnboardingPage() {
             )}
           </div>
         ) : null}
-      </div>
+      </main>
     </div>
   );
 }

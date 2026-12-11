@@ -3,9 +3,10 @@ import { Dialog as D, DropdownMenu as DM } from "radix-ui";
 import { BarChart3, Calculator, ChevronsLeft, ChevronsRight, Compass, FlaskConical, LayoutGrid, ListChecks, LogOut, Menu, Plus, Send, Settings, UsersRound, X } from "lucide-react";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router";
-import { BrandMark, Logo } from "@/components/kyn";
+import { BetaBadge, BrandMark, Logo } from "@/components/kyn";
 import { Button } from "@/components/ui/button";
 import { Skeleton, Tooltip } from "@/components/ui/primitives";
+import { ConsentGate } from "@/features/consent/ConsentGate";
 import { useActiveCreator, useMe } from "@/hooks/queries";
 import { api, restoreLiveTransport } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -134,7 +135,10 @@ function CreatorSwitcher() {
         <button className="press flex h-10 items-center gap-2.5 rounded-input py-1 pr-2.5 pl-1 text-left transition-colors hover-fine:hover:bg-sunken">
           <span className="grid size-8 place-items-center rounded-full bg-coral-soft text-micro font-semibold text-coral-ink">{initials}</span>
           <span className="hidden min-w-0 sm:block">
-            <span className="block truncate text-small font-semibold leading-tight text-ink">{creator.channelName}</span>
+            <span className="flex items-center gap-1.5 text-small font-semibold leading-tight text-ink">
+              <span className="truncate">{creator.channelName}</span>
+              {creator.stage === "new" ? <BetaBadge className="h-[18px] px-1.5" /> : null}
+            </span>
             <span className="block truncate text-micro leading-tight text-ink-2">{creator.subscribers != null ? `${new Intl.NumberFormat("en-US", { notation: "compact" }).format(creator.subscribers)} subscribers` : creator.platform}</span>
           </span>
         </button>
@@ -288,6 +292,7 @@ export function AppShell() {
           </Suspense>
         </main>
       </div>
+      <ConsentGate />
     </div>
   );
 }

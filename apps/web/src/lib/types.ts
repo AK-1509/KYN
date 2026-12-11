@@ -10,6 +10,10 @@ export interface Me {
   mode: "development" | "staging" | "production" | "demo";
   devAuth?: boolean;
   youtubeEnabled?: boolean;
+  /** Signed-in, non-demo users only. `accepted` is null for accounts created before the Terms existed. */
+  terms?: { accepted: string | null; current: string } | null;
+  /** null until the user answers the opt-in for the current data-sharing version. */
+  dataSharing?: boolean | null;
 }
 
 export interface ForecastSummary {
@@ -103,6 +107,8 @@ export interface Creator {
   secondaryNiches: string[];
   scenarioCtr: number | null;
   avatarUrl: string | null;
+  /** "new": the Beta new-creator path, where typical views are the creator's own expectation. */
+  stage?: "established" | "new";
   campaignAssumptions?: Record<string, unknown> | null;
   createdAt: string;
   updatedAt: string;

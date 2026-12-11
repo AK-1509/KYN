@@ -7,6 +7,10 @@
 import { expect, test } from "@playwright/test";
 import { deriveAuthKey } from "../packages/shared/src/authKey";
 import { Api, PASSWORD, creatorBody, signUpApi, workspace } from "./helpers";
+import { resetLocalRateLimits } from "./global-setup";
+
+// Each file signs up several accounts; the local sign-up limit is 10 an hour per address.
+test.beforeAll(() => resetLocalRateLimits());
 
 const videos = [
   { title: "Full upper body workout at home with dumbbells", description: "45 minute hypertrophy session, protein tips at the end", views: 51000 },

@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, lte } from "drizzle-orm";
 import { Hono } from "hono";
-import { deleteAccountSchema, isoDate } from "@kyn/shared";
+import { DATA_SHARING_VERSION, acceptTermsSchema, dataSharingSchema, deleteAccountSchema, isoDate } from "@kyn/shared";
 import type { Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
 import { schema, inIds } from "../db";
@@ -19,7 +19,11 @@ accountRoutes.get("/account/export", async (c) => {
   const uid = c.var.user!.id;
   const byUser = <T extends { userId: unknown }>(t: T) => eq((t as unknown as { userId: typeof schema.users.id }).userId, uid);
   const [user, creators, audience, content, classifications, hitlist, forecasts, opps, messages, tasks, notes, campaigns, observations, imports, connections, sponsors] = await Promise.all([
-    db.select({ id: schema.users.id, email: schema.users.email, name: schema.users.name, createdAt: schema.users.createdAt }).from(schema.users).where(eq(schema.users.id, uid)).get(),
+    db
+      .select({ id: schema.users.id, email: schema.users.email, name: schema.users.name, createdAt: schema.users.createdAt, termsVersion: schema.users.termsVersion, termsAcceptedAt: schema.users.termsAcceptedAt, dataSharing: schema.users.dataSharing, dataSharingVersion: schema.users.dataSharingVersion, dataSharingAt: schema.users.dataSharingAt })
+      .from(schema.users)
+      .where(eq(schema.users.id, uid))
+      .get(),
     db.select().from(schema.creatorProfiles).where(byUser(schema.creatorProfiles)).all(),
     db.select().from(schema.audienceSnapshots).where(byUser(schema.audienceSnapshots)).all(),
     db.select().from(schema.contentRecords).where(byUser(schema.contentRecords)).all(),
@@ -38,6 +42,27 @@ accountRoutes.get("/account/export", async (c) => {
   ]);
   const data = { exportedAt: new Date().toISOString(), format: "kyn-export-v1", user, creators, audience, content, classifications, hitlist, forecasts, outreach: { opportunities: opps, messages, tasks, notes }, campaigns, observations, imports, connections, submittedSponsors: sponsors };
   return new Response(JSON.stringify(data, null, 2), { headers: { "content-type": "application/json", "content-disposition": `attachment; filename="kyn-export-${isoDate(new Date())}.json"` } });
+});
+
+/**
+ * The creator's answer to "may KYN pool your data to improve estimates?". Opt-in, recorded with the
+ * version of the question and when it was answered, and changeable at any time in Settings.
+ */
+accountRoutes.put("/account/data-sharing", async (c) => {
+  if (c.var.user!.isDemo) throw new ApiError(400, "demo", "Not available in the demo workspace");
+  const b = await body(c, dataSharingSchema);
+  const at = new Date().toISOString();
+  await c.var.db.update(schema.users).set({ dataSharing: b.share, dataSharingVersion: DATA_SHARING_VERSION, dataSharingAt: at }).where(eq(schema.users.id, c.var.user!.id));
+  return c.json({ dataSharing: b.share, version: DATA_SHARING_VERSION, at });
+});
+
+/** Accept the current Terms (existing accounts, or after a material change). */
+accountRoutes.put("/account/terms", async (c) => {
+  if (c.var.user!.isDemo) throw new ApiError(400, "demo", "Not available in the demo workspace");
+  const b = await body(c, acceptTermsSchema);
+  const at = new Date().toISOString();
+  await c.var.db.update(schema.users).set({ termsVersion: b.version, termsAcceptedAt: at }).where(eq(schema.users.id, c.var.user!.id));
+  return c.json({ accepted: b.version, at });
 });
 
 /**

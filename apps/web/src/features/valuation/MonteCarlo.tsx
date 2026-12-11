@@ -97,8 +97,8 @@ export function MonteCarloCard({ forecast: f, context, contextLoading }: { forec
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barCategoryGap={2}>
                 <CartesianGrid vertical={false} stroke="#e9ecf3" />
-                <XAxis dataKey="x" tickFormatter={(v: number) => money(v, cur, { compact: true })} tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={{ stroke: "#dde2ec" }} interval="preserveStartEnd" minTickGap={24} />
-                <YAxis tickFormatter={(v: number) => pct(v, 0)} dataKey="share" tick={{ fontSize: 12, fill: "#64748b" }} tickLine={false} axisLine={false} width={40} />
+                <XAxis dataKey="x" tickFormatter={(v: number) => money(v, cur, { compact: true })} tick={{ fontSize: 12, fill: "#536176" }} tickLine={false} axisLine={{ stroke: "#dde2ec" }} interval="preserveStartEnd" minTickGap={24} />
+                <YAxis tickFormatter={(v: number) => pct(v, 0)} dataKey="share" tick={{ fontSize: 12, fill: "#536176" }} tickLine={false} axisLine={false} width={40} />
                 <RTooltip
                   cursor={{ fill: "rgb(98 84 181 / 0.06)" }}
                   content={({ active, payload }) => {

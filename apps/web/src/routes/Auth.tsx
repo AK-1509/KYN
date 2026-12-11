@@ -31,12 +31,12 @@ function AuthLayout({ title, subtitle, children, footer }: { title: string; subt
         <Link to="/" className="lg:hidden" aria-label="KYN home">
           <Logo />
         </Link>
-        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
+        <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <h1 className="text-display font-semibold">{title}</h1>
           <p className="mt-1.5 text-body text-ink-2">{subtitle}</p>
           <div className="mt-8">{children}</div>
           <div className="mt-6 text-small text-ink-2">{footer}</div>
-        </div>
+        </main>
       </div>
     </div>
   );
@@ -150,6 +150,7 @@ export function Signup() {
   const me = useMe();
   const mode = useSession((s) => s.mode);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const tooShort = form.password.length > 0 && form.password.length < MIN_PASSWORD_LENGTH;
@@ -157,11 +158,12 @@ export function Signup() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (form.password.length < MIN_PASSWORD_LENGTH) return setError("Use at least 10 characters for your password.");
+    if (!acceptTerms) return setError("Please accept the Terms of Service to create an account.");
     enterLive();
     setBusy(true);
     setError(null);
     try {
-      await api.post("/auth/signup", { name: form.name, email: form.email, authKey: await deriveAuthKey(form.email, form.password) });
+      await api.post("/auth/signup", { name: form.name, email: form.email, authKey: await deriveAuthKey(form.email, form.password), acceptTerms: true });
       // Reset, not invalidate: an inactive signed-out `/me` (cached by the landing page) would
       // otherwise be served to the next page, which then bounces the new account back here.
       await qc.resetQueries();
@@ -178,7 +180,7 @@ export function Signup() {
   return (
     <AuthLayout
       title="Create your KYN account"
-      subtitle="Free. Your creator data stays private to your account."
+      subtitle="Free. Your creator data stays private unless you choose to share it."
       footer={
         <>
           Already have an account?{" "}
@@ -199,6 +201,16 @@ export function Signup() {
         <Field label="Password" htmlFor="password" hint="At least 10 characters." error={tooShort ? "At least 10 characters." : undefined}>
           <Input id="password" type="password" autoComplete="new-password" required aria-invalid={tooShort} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         </Field>
+        <label htmlFor="accept-terms" className="flex items-start gap-2.5 text-small text-ink-2">
+          <input id="accept-terms" type="checkbox" required checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-0.5 size-4 shrink-0 cursor-pointer rounded border-line accent-primary" />
+          <span>
+            I agree to the{" "}
+            <Link to="/terms" target="_blank" className="font-medium text-primary underline-offset-4 hover:underline">
+              Terms of Service
+            </Link>
+            .
+          </span>
+        </label>
         <Button type="submit" size="lg" loading={busy} className="mt-2">
           Create account
         </Button>

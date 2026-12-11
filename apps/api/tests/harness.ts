@@ -69,7 +69,7 @@ export class Client {
   }
   /** Sign up as the browser does: the password is stretched client-side and only the derived key is sent. */
   async signup(email: string, password: string, name: string) {
-    return this.post("/auth/signup", { email, name, authKey: await deriveAuthKey(email, password) });
+    return this.post("/auth/signup", { email, name, authKey: await deriveAuthKey(email, password), acceptTerms: true });
   }
   async login(email: string, password: string) {
     return this.post("/auth/login", { email, authKey: await deriveAuthKey(email, password) });

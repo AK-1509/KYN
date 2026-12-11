@@ -3,6 +3,7 @@
  * at most 100 bound parameters per query. These tests keep heavy requests within those limits.
  */
 import { beforeAll, describe, expect, it } from "vitest";
+import { TERMS_VERSION } from "@kyn/shared";
 import { Client, makeApp, queryCounter } from "./harness";
 
 const FREE_PLAN_QUERY_LIMIT = 50;
@@ -77,6 +78,19 @@ describe("free-plan D1 budget", () => {
     }
     const draft = await measured(() => cl.post(`/outreach/${op.data.opportunity.id}/generate-draft`, { kind: "initial_inquiry" }));
     expect(draft.queries).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
+  });
+
+  it("answers the account consent routes within the budget", async () => {
+    for (const [method, path, body] of [
+      ["GET", "/me", undefined],
+      ["PUT", "/account/terms", { version: TERMS_VERSION }],
+      ["PUT", "/account/data-sharing", { share: true }],
+      ["PUT", "/account/data-sharing", { share: false }],
+    ] as const) {
+      const r = await measured(() => cl.req(method, path, body));
+      expect(r.result.status, path).toBe(200);
+      expect(r.queries, path).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
+    }
   });
 
   it("looks up a channel and creates a profile with its videos within the budget", async () => {

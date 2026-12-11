@@ -26,7 +26,7 @@ hits                     comparable videos from the creator's history
 = expected approved conversions
 ```
 
-- **Hits** (`hits.ts`). The median views of *mature* comparable videos (old enough for the measurement window, no older than about a year, same format family, preferring videos on related topics). The interquartile range is reported as the range. With fewer than 5 comparable videos, KYN uses the creator-reported median and says there is no supported range.
+- **Hits** (`hits.ts`). The median views of *mature* comparable videos (old enough for the measurement window, no older than about a year, same format family, preferring videos on related topics). The interquartile range is reported as the range. With fewer than 5 comparable videos, KYN uses the creator-reported median and says there is no supported range. For a **new channel (Beta, `stage: "new"`)** that number is the creator's expectation, so the stage's evidence is *User assumption*, the forecast is at best a Scenario, and if the channel's first videos have a lower median than the expectation, that lower median is used. Once five comparable videos exist, the normal rule applies whatever the stage. Parsed publish dates are cached per video object, so a hitlist recalculation parses each date once, not once per sponsor.
 - **Eligibility.** Only the share of the audience in markets where the product is sold. Demographic or retention filters are **not** multiplied in, because there's no defensible data for them.
 - **Approval** applies exactly once. Refunds are not subtracted a second time (tested).
 
