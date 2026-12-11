@@ -16,7 +16,7 @@ This page records what actually exists and what was actually run. Anything not r
 | GitHub Actions CI (lint, typecheck, unit, research, build, Worker dry-run, e2e) | `.github/workflows/ci.yml` | **Passing** since commit `9b3fa6a`. All earlier runs failed at checkout because this repo uses SHA-256 object IDs, which `actions/checkout` cannot fetch; the workflow now checks out explicitly |
 | Lint | `pnpm lint` | Passes |
 | Dependency audit | `pnpm audit` | No known vulnerabilities (2026-12-10, after upgrading Vitest to 4.1.12 and overriding `@esbuild-kit/core-utils`' esbuild to ^0.25) |
-| Post-deploy smoke test | `SMOKE_BASE_URL=… pnpm smoke` | Staging: passed in Deploy runs 48690373419 (`b420e64`, migration `0003` applied) and 48691583417 (`0f853b5`), 2026-12-11; earlier 11/11 (Deploy run 48352724934). Production: 11/11 (Deploy run 48355896582, attempt 2; on attempt 1 the deep-link check failed seconds after the Worker was first created and passed when re-run). |
+| Post-deploy smoke test | `SMOKE_BASE_URL=… pnpm smoke` | Staging: passed in Deploy runs 48690373419 (`b420e64`, migration `0003` applied) and 48691583417 (`0f853b5`), 2026-12-11; earlier 11/11 (Deploy run 48352724934). Production: passed in Deploy run 48701604724 (2026-12-11, `main` at `7f13f14`, migration `0003` applied); earlier 11/11 (Deploy run 48355896582, attempt 2; on attempt 1 the deep-link check failed seconds after the Worker was first created and passed when re-run). |
 
 The e2e suite runs against `wrangler dev --local`. That is the real Worker code on a local D1 (SQLite) database, not a mock.
 
@@ -61,6 +61,15 @@ The realistic channel lives in `apps/api/tests/fixtures/established-channel.ts` 
   - The fix: both tab panels now always render, and the loading, empty and no-match states sit inside them.
   - The established journey now visits the empty pipeline first. It failed against the old page and passes with the fix: `pnpm test` 183 passed, `pnpm test:e2e` 18 passed, typecheck and lint clean.
   - Redeployed to staging in Deploy run 48691583417 (`main` at `0f853b5`; every step passed). The same probe, with a fresh throwaway account deleted at the end, then passed **30 of 30**. Pages reached their main heading in 0.54–0.98 s over the network.
+
+**On production** (2026-12-11, Deploy run 48701604724 from `main` at `7f13f14`, after the user approved it). Every step passed: tests, build, remote migration including `0003`, seed and smoke.
+- Read-only checks passed:
+  - health reports `production`;
+  - dev auth is off;
+  - `/terms`, `/signup`, `/app/outreach` and `/methodology` return 200;
+  - the CSP header matches staging's;
+  - production serves the same JavaScript bundle (`index-kL_FaHn_.js`) as the staging build that passed 30 of 30.
+- The browser probe was **not** run on production, because it creates a throwaway account there.
 
 ## Onboarding from a channel link (2026-12-10)
 
