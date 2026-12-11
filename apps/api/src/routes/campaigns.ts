@@ -1,14 +1,14 @@
-import { and, asc, desc, eq} from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
-import { campaignCreateSchema, observationSchema, sumMoney, verticalLabel, webUrl, type Assumptions } from "@kyn/shared";
-import { leaveOneOutBacktest, type Forecast } from "@kyn/intelligence";
+import { campaignCreateSchema, historyImportSchema, industryOfVertical, observationSchema, sumMoney, verticalLabel, webUrl, type Assumptions, type ConversionFamily, type HistoryDeal } from "@kyn/shared";
+import { brandSlug, leaveOneOutBacktest, type Forecast } from "@kyn/intelligence";
 import type { AppEnv } from "../context";
-import { schema, inIds } from "../db";
+import { schema, inIds, runRawBatch } from "../db";
 import { ApiError, body, notFound } from "../middleware/errors";
 import { newId } from "../services/crypto";
 import { forecastFor, getOwnedSnapshot, saveSnapshot } from "../services/forecasts";
-import { getOwnedCreator, getVisibleSponsor } from "../services/workspace";
+import { getOwnedCreator, getVisibleSponsor, loadOutcomes, visibleSponsorFilter } from "../services/workspace";
 import { recalculateHitlist } from "./forecasts";
 
 export const campaignRoutes = new Hono<AppEnv>();
@@ -90,6 +90,55 @@ campaignRoutes.get("/campaigns", async (c) => {
   });
 });
 
+/**
+ * The creator's own rates, per conversion family (never pooled across families), from mature
+ * results only, and their own fee per thousand views from deals with a fee and recorded views.
+ * Each rate pools counts only from campaigns that report both its numerator and denominator.
+ */
+async function yourNumbers(db: AppEnv["Variables"]["db"], userId: string, creatorId: string, rows: Array<{ camp: Camp; m: ReturnType<typeof campaignMetrics> }>) {
+  const outcomes = (await loadOutcomes(db, userId, creatorId)).filter((o) => o.mature);
+  const pool = (pairs: Array<[number | null, number | null]>) => {
+    let k = 0;
+    let n = 0;
+    let campaigns = 0;
+    for (const [a, b] of pairs)
+      if (a != null && b != null && b > 0 && a <= b) {
+        k += a;
+        n += b;
+        campaigns++;
+      }
+    return { rate: n ? k / n : null, k, n, campaigns };
+  };
+  const families = (["sales", "subscriptions", "leads", "installs"] as const)
+    .map((family) => {
+      const os = outcomes.filter((o) => o.family === family);
+      return {
+        family,
+        campaigns: os.length,
+        ctr: pool(os.map((o) => [o.clicks, o.hits])),
+        conversion: pool(os.map((o) => [o.conversions, o.clicks])),
+        approval: pool(os.map((o) => [o.approved, o.secondaryConversions ?? o.conversions])),
+      };
+    })
+    .filter((f) => f.campaigns > 0);
+  const cpm = new Map<string, number[]>();
+  for (const r of rows)
+    if (r.camp.guaranteedFeeMinor > 0 && r.m?.hits) {
+      const list = cpm.get(r.camp.currency) ?? [];
+      list.push((r.camp.guaranteedFeeMinor / r.m.hits) * 1000);
+      cpm.set(r.camp.currency, list);
+    }
+  const median = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b);
+    const mid = s.length >> 1;
+    return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
+  };
+  return {
+    families,
+    feePerThousandViews: [...cpm.entries()].map(([currency, xs]) => ({ currency, medianMinor: Math.round(median(xs)), low: Math.round(Math.min(...xs)), high: Math.round(Math.max(...xs)), deals: xs.length })),
+  };
+}
+
 campaignRoutes.get("/campaigns/summary", async (c) => {
   const db = c.var.db;
   const creatorId = c.req.query("creatorId");
@@ -125,6 +174,7 @@ campaignRoutes.get("/campaigns/summary", async (c) => {
   const primaryCurrency = earnings[0]?.currency ?? "USD";
   const cumulative = timeline.filter((t) => t.currency === primaryCurrency).map((t) => ({ date: t.date, brand: t.brand, cumulativeNetMinor: (cum += t.netMinor), cumulativeApproved: (cumApproved += t.approved) }));
   return c.json({
+    yourNumbers: creatorId ? await yourNumbers(db, c.var.user!.id, creatorId, rows) : null,
     totals: {
       campaigns: camps.length,
       active: camps.filter((x) => x.status === "active").length,
@@ -320,6 +370,174 @@ campaignRoutes.post("/campaigns/import", async (c) => {
     notes: `Imported ${b.rows.length} rows${b.filename ? ` from ${b.filename}` : ""} (${b.rowsAre === "running_total" ? "latest running total" : "rows summed"})`,
   });
   return c.json({ ...(await recordObservation(c, camp, o, batchId)), rowsImported: b.rows.length, rowsRejected: b.rejected.length }, 201);
+});
+
+/* ------------------------- Past sponsorships ------------------------- */
+
+const FUNNEL_OF: Record<ConversionFamily, "direct_sale" | "lead_generation" | "subscription" | "app_install"> = { sales: "direct_sale", leads: "lead_generation", subscriptions: "subscription", installs: "app_install" };
+const EVENT_OF: Record<ConversionFamily, string> = { sales: "purchase", leads: "lead", subscriptions: "trial", installs: "install" };
+const DAY_MS = 86_400_000;
+
+/**
+ * The observation a past deal implies. Families map to the stored columns the way loadOutcomes
+ * reads them back: subscriptions keep trials in `leads` and paid conversions in `sales`; installs
+ * are stored in `sales`.
+ */
+function historyObservation(d: HistoryDeal) {
+  const first = d.family === "leads" ? { leads: d.leads ?? null, sales: null } : d.family === "subscriptions" ? { leads: d.trials ?? null, sales: d.sales ?? null } : d.family === "installs" ? { leads: null, sales: d.installs ?? null } : { leads: null, sales: d.sales ?? null };
+  return observationSchema.parse({
+    hits: d.views ?? null,
+    outboundClicks: d.clicks ?? null,
+    ...first,
+    approvedConversions: d.approved ?? null,
+    refunds: d.refunds ?? null,
+    merchantRevenueMinor: d.revenueMinor ?? null,
+    commissionsMinor: d.commissionsMinor ?? null,
+    attributionMethod: d.attribution,
+    maturity: d.maturity,
+    dataSource: "file_import",
+    notes: d.notes ?? null,
+  });
+}
+
+/**
+ * Bulk import of past sponsorships the creator confirmed after their files were read in the
+ * browser. Each deal becomes a completed campaign (no original forecast: it happened before
+ * KYN) with one observation. Brands are matched to visible sponsors by id or name; unknown
+ * brands become private sponsors. Rows already imported (same sponsor and day) are skipped.
+ * Everything is written in one batch, then forecasts are recalculated once.
+ */
+campaignRoutes.post("/campaigns/history", async (c) => {
+  const b = await body(c, historyImportSchema);
+  const db = c.var.db;
+  const userId = c.var.user!.id;
+  const creator = await getOwnedCreator(db, userId, b.creatorId);
+  const [visible, ownCount, existing] = await Promise.all([
+    db.select({ id: schema.sponsors.id, name: schema.sponsors.brandName, owner: schema.sponsors.ownerUserId }).from(schema.sponsors).where(visibleSponsorFilter(userId)).all(),
+    db.select({ n: sql<number>`count(*)` }).from(schema.sponsors).where(eq(schema.sponsors.ownerUserId, userId)).get(),
+    db.select({ sponsorId: schema.campaigns.sponsorId, publishedAt: schema.campaigns.publishedAt, name: schema.campaigns.name }).from(schema.campaigns).where(and(eq(schema.campaigns.userId, userId), eq(schema.campaigns.creatorId, creator.id))).all(),
+  ]);
+  const byId = new Map(visible.map((v) => [v.id, v]));
+  // The user's own sponsors win a name tie with the catalog.
+  const bySlug = new Map<string, string>();
+  for (const v of [...visible].sort((x, y) => (x.owner ? 1 : 0) - (y.owner ? 1 : 0))) bySlug.set(brandSlug(v.name), v.id);
+  const seen = new Set(existing.map((e) => `${e.sponsorId}|${e.publishedAt?.slice(0, 10) ?? ""}|${e.publishedAt ? "" : e.name}`));
+
+  const now = c.var.config.now?.() ?? new Date();
+  const statements = [];
+  const skipped: Array<{ brand: string; reason: string }> = [];
+  const created: Array<{ campaignId: string; brand: string; sponsorId: string; newSponsor: boolean }> = [];
+  let ownSponsors = ownCount?.n ?? 0;
+  let mature = 0;
+  const batchId = newId("ib_");
+  statements.push(
+    db.insert(schema.importBatches).values({ id: batchId, userId, creatorId: creator.id, kind: "deals", filename: b.filenames.join(", ").slice(0, 200) || null, rowCount: b.deals.length, accepted: 0, rejected: 0, errors: [] }).getSQL(),
+  );
+
+  for (const d of b.deals) {
+    const date = d.date && !Number.isNaN(Date.parse(d.date)) ? new Date(d.date).toISOString() : null;
+    if (date && Date.parse(date) > now.getTime() + DAY_MS) {
+      skipped.push({ brand: d.brand, reason: "dated in the future" });
+      continue;
+    }
+    const o = historyObservation(d);
+    const errs = validateObservation(o);
+    if (errs.length) {
+      skipped.push({ brand: d.brand, reason: errs.join(" ") });
+      continue;
+    }
+    const slug = brandSlug(d.brand);
+    let sponsorId = (d.sponsorId && byId.has(d.sponsorId) ? d.sponsorId : null) ?? bySlug.get(slug) ?? null;
+    let newSponsor = false;
+    if (!sponsorId) {
+      if (ownSponsors >= 200) {
+        skipped.push({ brand: d.brand, reason: "you've reached the limit of 200 custom sponsors" });
+        continue;
+      }
+      sponsorId = newId("us_");
+      newSponsor = true;
+      ownSponsors++;
+      bySlug.set(slug, sponsorId);
+      byId.set(sponsorId, { id: sponsorId, name: d.brand, owner: userId });
+      const vertical = d.vertical ?? null;
+      statements.push(
+        db.insert(schema.sponsors).values({ id: sponsorId, brandName: d.brand, industry: vertical ? (industryOfVertical(vertical) ?? null) : null, productVerticals: vertical ? [vertical] : [], targetMarkets: [], ownerUserId: userId, verificationMethod: "user_imported", notes: "Added from your imported sponsorship history." }).getSQL(),
+        db
+          .insert(schema.sponsorPrograms)
+          .values({ id: `${sponsorId}--program`, sponsorId, name: `${d.brand} offer`, programType: d.feeMinor ? "sponsorship" : "affiliate", status: "prospective", compensationModels: [], commissionRatePct: d.commissionPct ?? null, offeredFeeMinor: d.feeMinor ?? null, currency: d.currency ?? null, conversionEvent: EVENT_OF[d.family] })
+          .getSQL(),
+      );
+    }
+    const name = `${byId.get(sponsorId)!.name}${d.videoTitle ? ` · ${d.videoTitle}` : date ? ` · ${date.slice(0, 10)}` : ""}`.slice(0, 200);
+    const key = `${sponsorId}|${date?.slice(0, 10) ?? ""}|${date ? "" : name}`;
+    if (seen.has(key)) {
+      skipped.push({ brand: d.brand, reason: "already imported" });
+      continue;
+    }
+    seen.add(key);
+    const id = newId("cp_");
+    const window = 30;
+    // Results are as of the end of the measurement window, or today if that hasn't passed.
+    const observedAt = date && d.maturity === "mature" ? new Date(Math.min(Date.parse(date) + window * DAY_MS, now.getTime())).toISOString() : now.toISOString();
+    statements.push(
+      db
+        .insert(schema.campaigns)
+        .values({
+          id,
+          userId,
+          creatorId: creator.id,
+          sponsorId,
+          programId: newSponsor ? `${sponsorId}--program` : null,
+          name,
+          funnelType: FUNNEL_OF[d.family],
+          placement: d.placement ?? "integration",
+          contentUrl: d.videoUrl ?? null,
+          publishedAt: date,
+          measurementWindowDays: window,
+          guaranteedFeeMinor: d.feeMinor ?? 0,
+          commissionPct: d.commissionPct ?? null,
+          currency: d.currency ?? "USD",
+          originalForecastId: null,
+          status: d.maturity === "mature" ? "completed" : "active",
+          appliedToForecastsAt: d.maturity === "mature" ? now.toISOString() : null,
+        })
+        .getSQL(),
+      db
+        .insert(schema.campaignObservations)
+        .values({
+          id: newId("ob_"),
+          campaignId: id,
+          userId,
+          observedAt,
+          hits: o.hits ?? null,
+          outboundClicks: o.outboundClicks ?? null,
+          leads: o.leads ?? null,
+          sales: o.sales ?? null,
+          approvedConversions: o.approvedConversions ?? null,
+          merchantRevenueMinor: o.merchantRevenueMinor ?? null,
+          commissionsMinor: o.commissionsMinor ?? null,
+          refunds: o.refunds ?? null,
+          attributionMethod: o.attributionMethod,
+          maturity: o.maturity,
+          dataSource: "file_import",
+          importBatchId: batchId,
+          notes: o.notes ?? null,
+        })
+        .getSQL(),
+    );
+    if (d.maturity === "mature") mature++;
+    created.push({ campaignId: id, brand: byId.get(sponsorId)!.name, sponsorId, newSponsor });
+  }
+  statements.push(
+    db
+      .update(schema.importBatches)
+      .set({ accepted: created.length, rejected: skipped.length, errors: skipped.slice(0, 50).map((x) => `${x.brand}: ${x.reason}`) })
+      .where(eq(schema.importBatches.id, batchId))
+      .getSQL(),
+  );
+  await runRawBatch(db, statements);
+  const recalibration = mature ? await recalculateHitlist(c, creator.id) : null;
+  return c.json({ batchId, created, skipped, sponsorsCreated: created.filter((x) => x.newSponsor).length, mature, recalibration }, 201);
 });
 
 /** Leave-one-campaign-out validation of personalisation on this creator's own history. */

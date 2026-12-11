@@ -167,6 +167,44 @@ describe("API", () => {
     expect((await b.get(`/audience/${creatorA}/sponsorships`)).status).toBe(404);
   });
 
+  it("imports past sponsorships from files as completed campaigns, scoped to the owner", async () => {
+    const deals = [
+      { brand: "NordVPN", date: "2024-03-01T00:00:00.000Z", videoTitle: "Leg day", family: "sales", views: 41000, clicks: 410, sales: 31, approved: 29, feeMinor: 250000, currency: "USD", attribution: "affiliate_link" },
+      { brand: "Tiny Kettle Co", date: "2024-05-01T00:00:00.000Z", family: "leads", views: 30000, clicks: 200, leads: 18, attribution: "brand_reported", vertical: "supplements" },
+      { brand: "Bad Row", date: "2024-06-01T00:00:00.000Z", family: "sales", views: 100, clicks: 50, sales: 10, approved: 20, attribution: "affiliate_link" },
+    ];
+    const r = await a.post("/campaigns/history", { creatorId: creatorA, filenames: ["deals.xlsx"], deals });
+    expect(r.status).toBe(201);
+    expect(r.data.created.map((x: { brand: string; newSponsor: boolean }) => [x.brand, x.newSponsor])).toEqual([["NordVPN", false], ["Tiny Kettle Co", true]]);
+    expect(r.data.skipped).toEqual([{ brand: "Bad Row", reason: "Approved conversions can't exceed sales." }]);
+    expect(r.data.mature).toBe(2);
+
+    const list = await a.get("/campaigns");
+    const imported = list.data.campaigns.filter((x: { name: string }) => /Leg day|Tiny Kettle/.test(x.name));
+    expect(imported).toHaveLength(2);
+    expect(imported.every((x: { status: string; originalForecast: unknown }) => x.status === "completed" && x.originalForecast === null)).toBe(true);
+    // The new brand is a private sponsor; another user can't see it.
+    const priv = r.data.created[1].sponsorId;
+    expect((await a.get(`/sponsors/${priv}`)).status).toBe(200);
+    expect((await b.get(`/sponsors/${priv}`)).status).toBe(404);
+    expect((await a.get("/sponsors/brands")).data.brands.some((x: { id: string }) => x.id === priv)).toBe(true);
+    expect((await b.get("/sponsors/brands")).data.brands.some((x: { id: string }) => x.id === priv)).toBe(false);
+
+    // Your own numbers, per conversion family, and your fee per thousand views.
+    const sum = (await a.get(`/campaigns/summary?creatorId=${creatorA}`)).data.yourNumbers;
+    const fam = (f: string) => sum.families.find((x: { family: string }) => x.family === f);
+    expect(fam("sales")).toMatchObject({ campaigns: 1, ctr: { k: 410, n: 41000 }, conversion: { k: 31, n: 410 }, approval: { k: 29, n: 31 } });
+    expect(fam("leads")).toMatchObject({ campaigns: 1, conversion: { k: 18, n: 200 } });
+    expect(sum.feePerThousandViews).toEqual([{ currency: "USD", medianMinor: 6098, low: 6098, high: 6098, deals: 1 }]);
+
+    // Importing the same file again creates nothing new.
+    const again = await a.post("/campaigns/history", { creatorId: creatorA, deals: deals.slice(0, 2) });
+    expect(again.data.created).toHaveLength(0);
+    expect(again.data.skipped.map((x: { reason: string }) => x.reason)).toEqual(["already imported", "already imported"]);
+    expect((await b.post("/campaigns/history", { creatorId: creatorA, deals })).status).toBe(404);
+    expect((await a.post("/campaigns/history", { creatorId: creatorA, deals: [{ brand: "X", videoUrl: "javascript:alert(1)" }] })).status).toBe(400);
+  });
+
   it("keeps user-submitted sponsors private to the submitter", async () => {
     const r = await a.post("/sponsors/submit", { brandName: "Alice Private Brand", website: "https://alice-private-brand.example", productVertical: "supplements" });
     expect(r.status).toBe(201);

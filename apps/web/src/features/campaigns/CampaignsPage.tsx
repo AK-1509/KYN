@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { BarChart3, FileUp, Plus, UserRound } from "lucide-react";
+import { BarChart3, FileStack, FileUp, Plus, UserRound } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { FictionalBadge } from "@/components/kyn";
@@ -14,6 +14,8 @@ import { ImportCsvDialog } from "./ImportCsvDialog";
 import { delta, signedPct, type CampaignDetail, type CampaignListItem, type CampaignSummary } from "./lib";
 import { NewCampaignDialog } from "./NewCampaignDialog";
 import { ValidationPanel } from "./ValidationPanel";
+import { YourNumbers, type YourNumbersData } from "./YourNumbers";
+import { ImportHistoryDialog } from "@/features/import/ImportHistoryDialog";
 
 export default function CampaignsPage() {
   const { creator, isLoading, error } = useActiveCreator();
@@ -55,10 +57,11 @@ function Campaigns({ creatorId }: { creatorId: string }) {
   const mode = useSession((s) => s.mode);
   const [newOpen, setNewOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const listKey = useKey("campaigns", "list", creatorId);
   const list = useQuery({ queryKey: listKey, queryFn: () => api.get<{ campaigns: CampaignListItem[] }>(`/campaigns${qs({ creatorId })}`) });
   const sumKey = useKey("campaigns", "summary", creatorId);
-  const summary = useQuery({ queryKey: sumKey, queryFn: () => api.get<CampaignSummary>(`/campaigns/summary${qs({ creatorId })}`) });
+  const summary = useQuery({ queryKey: sumKey, queryFn: () => api.get<CampaignSummary & { yourNumbers: YourNumbersData | null }>(`/campaigns/summary${qs({ creatorId })}`) });
   const campaigns = useMemo(() => list.data?.campaigns ?? [], [list.data]);
   // The list doesn't include the original forecast or sponsor flags, so read each campaign's detail.
   const details = useQueries({
@@ -76,6 +79,10 @@ function Campaigns({ creatorId }: { creatorId: string }) {
         description="Actual results from sponsorships you've run. These are recorded outcomes, kept separate from forecasts."
         actions={
           <>
+            <Button variant="secondary" onClick={() => setHistoryOpen(true)} disabled={mode === "demo"}>
+              <FileStack aria-hidden />
+              Import from files
+            </Button>
             <Button variant="secondary" onClick={() => setImportOpen(true)} disabled={!campaigns.length}>
               <FileUp aria-hidden />
               Import results CSV
@@ -127,6 +134,8 @@ function Campaigns({ creatorId }: { creatorId: string }) {
         ) : null}
       </section>
 
+      {summary.data?.yourNumbers ? <YourNumbers data={summary.data.yourNumbers} /> : null}
+
       <Card className="mb-6 overflow-hidden">
         {list.isLoading ? (
           <div className="space-y-3 p-5">
@@ -142,12 +151,18 @@ function Campaigns({ creatorId }: { creatorId: string }) {
           <EmptyState
             icon={<BarChart3 />}
             title="No campaigns yet"
-            description="Add a campaign when a sponsorship is agreed. Record its results to compare them with the forecast and improve future forecasts."
+            description="Bring in past sponsorships from your spreadsheets, affiliate reports or recap emails, or add a campaign when a new deal is agreed. Results improve your forecasts."
             action={
-              <Button onClick={() => setNewOpen(true)}>
-                <Plus aria-hidden />
-                New campaign
-              </Button>
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button onClick={() => setHistoryOpen(true)} disabled={mode === "demo"}>
+                  <FileStack aria-hidden />
+                  Import past sponsorships
+                </Button>
+                <Button variant="secondary" onClick={() => setNewOpen(true)}>
+                  <Plus aria-hidden />
+                  New campaign
+                </Button>
+              </div>
             }
           />
         ) : (
@@ -251,6 +266,7 @@ function Campaigns({ creatorId }: { creatorId: string }) {
 
       <NewCampaignDialog open={newOpen} onOpenChange={setNewOpen} creatorId={creatorId} />
       <ImportCsvDialog open={importOpen} onOpenChange={setImportOpen} campaigns={campaigns} />
+      <ImportHistoryDialog open={historyOpen} onOpenChange={setHistoryOpen} creatorId={creatorId} />
     </>
   );
 }

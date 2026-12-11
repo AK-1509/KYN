@@ -43,6 +43,7 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | --- | --- |
 | `GET /sponsors` | Catalog search with filters (industry, vertical, status, compensation model, market, `q`, …) |
 | `GET /sponsors/recent` | Recently verified sponsors |
+| `GET /sponsors/brands` | Id, name, website and vertical of every sponsor the user can see (catalog plus their private ones), for matching imported files in the browser |
 | `GET /sponsors/:id` · `/sponsors/:id/programs` · `/sponsors/:id/contacts` | Detail, programs, and published contact pathways with their sources |
 | `POST /discovery/search` | Search with a per-sponsor forecast for a creator |
 | `POST /discovery/recommend` | Recommendations grouped by conversion family |
@@ -81,11 +82,12 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 
 | Method and path | Purpose |
 | --- | --- |
-| `GET /campaigns` · `GET /campaigns/summary` · `GET /campaigns/:id` | Campaigns with their original forecast |
+| `GET /campaigns` · `GET /campaigns/summary` · `GET /campaigns/:id` | Campaigns with their original forecast. With `creatorId`, the summary adds `yourNumbers`: pooled rates per conversion family from mature results, and fee per 1,000 views per currency |
 | `POST /campaigns` | Convert a secured opportunity. Snapshots the original forecast using the agreed terms |
 | `PATCH /campaigns/:id` | Update the campaign |
 | `POST /campaigns/:id/observations` | Record results. Final results recalibrate forecasts and refresh the hitlist |
 | `POST /campaigns/import` | Import results from CSV. `rowsAre: "daily" \| "running_total"` |
+| `POST /campaigns/history` | Past sponsorships read from the creator's files and confirmed by them (`historyImportSchema`, ≤ 200 deals per call). Each becomes a completed campaign with one `file_import` observation and no original forecast. Brands match visible sponsors by id or name, otherwise a private sponsor is created (limit 200). Rows already imported (same sponsor and day), dated in the future or self-contradictory are skipped with a reason. One write batch, then one hitlist recalculation if any result is mature. Returns `created`, `skipped`, `sponsorsCreated`, `mature` |
 | `GET /campaigns/validation/:creatorId` | Leave-one-out back-test of the creator's own mature campaigns |
 
 ## Account and integrations

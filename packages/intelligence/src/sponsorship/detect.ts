@@ -230,3 +230,31 @@ export function detectSponsors(video: SponsorVideo, index: BrandIndex): Detected
   }
   return [...found.values()];
 }
+
+/** A brand named in free text: an exact catalog name or alias, else null. */
+export function matchBrand(name: string, index: BrandIndex): SponsorBrand | null {
+  const slug = brandSlug(name);
+  return index.bySlug.get(slug) ?? namesInLine(name.toLowerCase(), index)[0] ?? null;
+}
+
+/** Catalog brands named anywhere in a line of text, in order of appearance (with their offsets). */
+export function brandsInText(text: string, index: BrandIndex): Array<{ brand: SponsorBrand; at: number }> {
+  const toks = [...text.toLowerCase().matchAll(RUN)].map((m) => ({ t: m[0], at: m.index! }));
+  const out: Array<{ brand: SponsorBrand; at: number }> = [];
+  toks.forEach((tok, i) => {
+    for (const cand of index.byFirstToken.get(tok.t) ?? [])
+      if (cand.tokens.every((t, j) => toks[i + j]?.t === t) && !out.some((o) => o.at === tok.at && o.brand.id === cand.brand.id)) out.push({ brand: cand.brand, at: tok.at });
+  });
+  return out;
+}
+
+/** Names captured by explicit sponsor phrases ("sponsored by X", "thanks to X for sponsoring"), with offsets. */
+export function sponsorPhraseNames(text: string): Array<{ name: string; at: number }> {
+  const out: Array<{ name: string; at: number }> = [];
+  for (const re of SPONSOR_PHRASES)
+    for (const m of text.matchAll(re)) {
+      const name = m[1]!.replace(/[.,!:;]+$/, "");
+      if (brandSlug(name).length >= 3 && !PLATFORM_HOSTS.has(brandSlug(name))) out.push({ name, at: m.index! });
+    }
+  return out.sort((a, b) => a.at - b.at);
+}

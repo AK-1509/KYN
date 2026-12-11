@@ -57,6 +57,29 @@ describe("free-plan D1 budget", () => {
     expect(csv.queries).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
   });
 
+  it("imports 200 past sponsorships (new and catalog brands) within the budget", async () => {
+    const brands = await measured(() => cl.get("/sponsors/brands"));
+    expect(brands.result.status).toBe(200);
+    expect(brands.queries).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
+    const catalog = brands.result.data.brands as Array<{ id: string; name: string }>;
+    const deals = Array.from({ length: 200 }, (_, i) => ({
+      brand: i % 2 ? catalog[i % catalog.length]!.name : `Imported Brand ${i}`,
+      date: new Date(Date.UTC(2023, 0, 1) + i * 86_400_000).toISOString(),
+      videoTitle: `Video ${i}`,
+      family: "sales",
+      views: 20000 + i,
+      clicks: 300,
+      sales: 9,
+      feeMinor: 150000,
+      currency: "USD",
+      attribution: "affiliate_link",
+    }));
+    const { result, queries } = await measured(() => cl.post("/campaigns/history", { creatorId, deals }));
+    expect(result.status).toBe(201);
+    expect(result.data.created).toHaveLength(200);
+    expect(queries).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
+  });
+
   it("never binds more than 100 parameters in one statement (D1 limit)", () => {
     expect(queryCounter.maxParams).toBeGreaterThan(0);
     expect(queryCounter.maxParams).toBeLessThanOrEqual(100);

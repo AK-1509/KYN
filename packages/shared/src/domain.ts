@@ -401,10 +401,50 @@ export const observationSchema = z.object({
   campaignCostsMinor: minorSchema.min(0).nullable().optional(),
   attributionMethod: z.enum(["affiliate_link", "promo_code", "link_and_code", "brand_reported", "other"]).default("affiliate_link"),
   maturity: z.enum(["in_progress", "mature"]).default("mature"),
-  dataSource: z.enum(["manual", "csv_import", "affiliate_report", "youtube_analytics"]).default("manual"),
+  dataSource: z.enum(["manual", "csv_import", "affiliate_report", "youtube_analytics", "file_import"]).default("manual"),
   notes: z.string().max(1000).nullable().optional(),
 });
 export type ObservationInput = z.infer<typeof observationSchema>;
+
+/**
+ * Past sponsorships read from the creator's own files (spreadsheets, reports, documents) and
+ * confirmed by them. Each becomes a completed campaign with one observation; no forecast.
+ */
+const count = () => z.number().int().min(0).nullable().optional();
+export const historyDealSchema = z.object({
+  key: z.string().max(240).optional(),
+  brand: z.string().trim().min(1).max(120),
+  /** Catalog sponsor the name matched, if any; otherwise matched by name or created privately. */
+  sponsorId: z.string().max(80).nullable().optional(),
+  vertical: z.string().max(60).nullable().optional(),
+  date: z.string().max(40).nullable().optional(),
+  videoTitle: z.string().max(300).nullable().optional(),
+  videoUrl: webUrl().max(500).nullable().optional(),
+  placement: z.enum(PLACEMENTS).nullable().optional(),
+  family: z.enum(CONVERSION_FAMILIES).default("sales"),
+  feeMinor: minorSchema.min(0).nullable().optional(),
+  currency: currencySchema.nullable().optional(),
+  commissionPct: z.number().min(0).max(100).nullable().optional(),
+  views: count(),
+  clicks: count(),
+  sales: count(),
+  leads: count(),
+  trials: count(),
+  installs: count(),
+  approved: count(),
+  refunds: count(),
+  revenueMinor: minorSchema.min(0).nullable().optional(),
+  commissionsMinor: minorSchema.min(0).nullable().optional(),
+  attribution: z.enum(["affiliate_link", "promo_code", "link_and_code", "brand_reported", "other"]).default("other"),
+  maturity: z.enum(["in_progress", "mature"]).default("mature"),
+  notes: z.string().max(1000).nullable().optional(),
+});
+export type HistoryDeal = z.infer<typeof historyDealSchema>;
+export const historyImportSchema = z.object({
+  creatorId: z.string().max(64),
+  filenames: z.array(z.string().max(200)).max(50).default([]),
+  deals: z.array(historyDealSchema).min(1).max(200),
+});
 
 /* ------------------------------------------------------------------ */
 /* Content classification                                              */
