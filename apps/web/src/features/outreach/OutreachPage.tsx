@@ -49,6 +49,34 @@ export default function OutreachPage() {
     move.mutate({ id: o.id, stage, brandName: o.brandName });
   };
 
+  const state = opps.error ? (
+    <ErrorState error={opps.error} onRetry={() => opps.refetch()} />
+  ) : opps.isLoading || !creator ? (
+    <BoardSkeleton />
+  ) : all.length === 0 ? (
+    <Card>
+      <EmptyState
+        icon={<Send />}
+        title="No sponsor conversations yet"
+        description="Start one from a sponsor on your hitlist, or add any sponsor from the catalog. Each opportunity keeps its contact pathway, messages, follow-ups and agreed terms together."
+        action={
+          <>
+            <Button onClick={() => setNewOpen(true)}>
+              <Plus aria-hidden /> New opportunity
+            </Button>
+            <ButtonLink to="/app/hitlist" variant="secondary">
+              Open hitlist
+            </ButtonLink>
+          </>
+        }
+      />
+    </Card>
+  ) : items.length === 0 ? (
+    <Card>
+      <EmptyState title="No matches" description={`No opportunity matches “${filter}”.`} action={<Button variant="secondary" onClick={() => setFilter("")}>Clear filter</Button>} />
+    </Card>
+  ) : null;
+
   return (
     <div>
       <PageHeader
@@ -88,43 +116,19 @@ export default function OutreachPage() {
                 <Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter by brand or email" aria-label="Filter opportunities" className="h-8 pl-9 text-small" />
               </div>
             </div>
-            {opps.error ? (
-              <ErrorState error={opps.error} onRetry={() => opps.refetch()} />
-            ) : opps.isLoading || !creator ? (
-              <BoardSkeleton />
-            ) : all.length === 0 ? (
-              <Card>
-                <EmptyState
-                  icon={<Send />}
-                  title="No sponsor conversations yet"
-                  description="Start one from a sponsor on your hitlist, or add any sponsor from the catalog. Each opportunity keeps its contact pathway, messages, follow-ups and agreed terms together."
-                  action={
-                    <>
-                      <Button onClick={() => setNewOpen(true)}>
-                        <Plus aria-hidden /> New opportunity
-                      </Button>
-                      <ButtonLink to="/app/hitlist" variant="secondary">
-                        Open hitlist
-                      </ButtonLink>
-                    </>
-                  }
-                />
-              </Card>
-            ) : items.length === 0 ? (
-              <Card>
-                <EmptyState title="No matches" description={`No opportunity matches “${filter}”.`} action={<Button variant="secondary" onClick={() => setFilter("")}>Clear filter</Button>} />
-              </Card>
-            ) : (
-              <>
-                <TabsContent value="board" className="focus-visible:outline-none">
+            {/* Both panels always render, so each tab's aria-controls points at a real panel even while
+                loading or empty; Radix mounts only the active one. */}
+            <TabsContent value="board" className="focus-visible:outline-none">
+              {state ?? (
+                <>
                   <p className="sr-only">Drag a card between stage columns, or use the stage menu on each card.</p>
                   <OutreachBoard items={items} fictional={fictional} onMove={onMove} />
-                </TabsContent>
-                <TabsContent value="list" className="focus-visible:outline-none">
-                  <OpportunityTable items={items} fictional={fictional} onMove={onMove} />
-                </TabsContent>
-              </>
-            )}
+                </>
+              )}
+            </TabsContent>
+            <TabsContent value="list" className="focus-visible:outline-none">
+              {state ?? <OpportunityTable items={items} fictional={fictional} onMove={onMove} />}
+            </TabsContent>
           </Tabs>
         </div>
         <aside className="xl:order-2" aria-label="Follow-ups">

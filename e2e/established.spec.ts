@@ -148,8 +148,11 @@ test("established creator: link → confirm → consent → discover → hitlist
   await visit(page, "/app/analyze/factor", errors);
   await expect(page.getByText(`Median of ${mature} comparable long-form videos`).first()).toBeVisible();
 
-  // Outreach: a draft built from the channel's own details.
-  const op = await post("/outreach/opportunities", { creatorId: creator.id, sponsorId: "factor" });
+  // Outreach, empty first: a new creator's first visit (the empty pipeline once left the tab
+  // pointing at a panel that didn't exist), then a draft built from the channel's own details.
+  await visit(page, "/app/outreach", errors);
+  await expect(page.getByText("No sponsor conversations yet")).toBeVisible();
+  const op =await post("/outreach/opportunities", { creatorId: creator.id, sponsorId: "factor" });
   const opId = op.opportunity.id as string;
   await visit(page, `/app/outreach/${opId}`, errors);
   await visit(page, "/app/outreach", errors);

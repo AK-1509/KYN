@@ -16,7 +16,7 @@ This page records what actually exists and what was actually run. Anything not r
 | GitHub Actions CI (lint, typecheck, unit, research, build, Worker dry-run, e2e) | `.github/workflows/ci.yml` | **Passing** since commit `9b3fa6a`. All earlier runs failed at checkout because this repo uses SHA-256 object IDs, which `actions/checkout` cannot fetch; the workflow now checks out explicitly |
 | Lint | `pnpm lint` | Passes |
 | Dependency audit | `pnpm audit` | No known vulnerabilities (2026-12-10, after upgrading Vitest to 4.1.12 and overriding `@esbuild-kit/core-utils`' esbuild to ^0.25) |
-| Post-deploy smoke test | `SMOKE_BASE_URL=… pnpm smoke` | Staging: 11/11 (Deploy run 48352724934). Production: 11/11 (Deploy run 48355896582, attempt 2; on attempt 1 the deep-link check failed seconds after the Worker was first created and passed when re-run). |
+| Post-deploy smoke test | `SMOKE_BASE_URL=… pnpm smoke` | Staging: passed in Deploy run 48690373419 (2026-12-11, `main` at `b420e64`, migration `0003` applied); earlier 11/11 (Deploy run 48352724934). Production: 11/11 (Deploy run 48355896582, attempt 2; on attempt 1 the deep-link check failed seconds after the Worker was first created and passed when re-run). |
 
 The e2e suite runs against `wrangler dev --local`. That is the real Worker code on a local D1 (SQLite) database, not a mock.
 
@@ -47,6 +47,20 @@ The e2e suite runs against `wrangler dev --local`. That is the real Worker code 
 | Engine CPU for a 40-sponsor recalculation, 460 videos | 10 ms | about 2.6 ms |
 
 The realistic channel lives in `apps/api/tests/fixtures/established-channel.ts` (60 long-form videos over 18 months, seeded): the API journey checks that hits equal the median of the mature comparable videos, that the qualified share equals the audience in the sponsor's markets, that the browser's local engine gives the same forecast as the API, and that a mature campaign result turns the click stage into *Creator observed*. `PRINT_BUDGET=1` prints the per-route query table and the page timings.
+
+**On staging** (2026-12-11, Deploy run 48690373419 from `main` at `b420e64`: tests, build, remote migration including `0003`, seed and smoke all passed). A browser probe with one throwaway account, deleted at the end, against `kyn-staging.double-agent.workers.dev`: **29 of 30 checks passed** on the first run.
+
+- Passed: `/terms` renders; sign-up is refused until the Terms box is ticked, and the API returns 400 without `acceptTerms`; the Terms version is recorded and data sharing starts unanswered.
+- Passed: a real channel lookup (`@YouTube`, keyless public feed) reached the confirm step. The feed had too few long-form videos, so the Beta path was suggested, and declining the suggestion worked.
+- Passed: onboarding landed on Discover, the consent dialog appeared, and "No" was stored. The Settings switch turned sharing on and off again.
+- Passed: a one-field PATCH kept secondary niches, saved assumptions and geography.
+- Passed: a Beta profile showed the badge and notice, and its forecast labelled hits *User assumption* (1,500 expected hits, status *needs more data*).
+- Passed: no console errors, and the probe account was deleted (200).
+- Time to the main heading over the network was 0.6–1.1 s. That is not comparable with the local budget.
+- **Failed, now fixed:** axe flagged `/app/outreach` for a creator with no opportunities (`aria-valid-attr-value`, critical). With the pipeline empty, the Board/List tab's `aria-controls` pointed at a panel that wasn't rendered. The local journey had only visited Outreach after adding an opportunity.
+  - The fix: both tab panels now always render, and the loading, empty and no-match states sit inside them.
+  - The established journey now visits the empty pipeline first. It failed against the old page and passes with the fix: `pnpm test` 183 passed, `pnpm test:e2e` 18 passed, typecheck and lint clean.
+  - The fix is **not yet deployed**.
 
 ## Onboarding from a channel link (2026-12-10)
 
