@@ -223,12 +223,25 @@ describe("Bayesian personalisation from campaign outcomes", () => {
     const f = forecast({ creator: creator(), sponsor: sponsor(), benchmarks, outcomes: [outcome({ mature: false })], now: NOW });
     expect(f.stages.find((s) => s.key === "conversions")!.evidence).toBe("broad_proxy");
   });
-  it("comparable-product outcomes update other sponsors in the same vertical only", () => {
+  it("comparable-product outcomes update other sponsors in the same vertical", () => {
     const other = sponsor({ id: "s2", brandName: "Other Supps" });
     const f = forecast({ creator: creator(), sponsor: other, benchmarks, outcomes: [outcome({})], now: NOW });
     expect(f.stages.find((s) => s.key === "conversions")!.source.label).toMatch(/comparable/);
+  });
+  it("other-category outcomes of the same conversion type fill in only where no merchant evidence exists, with a caveat", () => {
+    // No benchmark for audio: the creator's own sales rate from supplements is used, Laplace-smoothed.
     const audio = forecast({ creator: creator(), sponsor: sponsor({ id: "s3", vertical: "audio" }), benchmarks, outcomes: [outcome({})], now: NOW });
-    expect(audio.stages.find((s) => s.key === "conversions")!.evidence).toBe("unavailable");
+    const conv = audio.stages.find((s) => s.key === "conversions")!;
+    expect(conv.evidence).toBe("creator_observed");
+    expect(conv.source.label).toMatch(/other product categories with the same conversion type/);
+    expect(conv.rate).toBeCloseTo((2 * 0.5 + 50) / (2 + 1000), 12);
+    expect(audio.limitations.join(" ")).toMatch(/other product categories/);
+    // A different conversion family is never used.
+    const leads = forecast({ creator: creator(), sponsor: sponsor({ id: "s4", vertical: "audio" }), benchmarks, outcomes: [outcome({ family: "leads" })], now: NOW });
+    expect(leads.stages.find((s) => s.key === "conversions")!.evidence).toBe("unavailable");
+    // Merchant-observed evidence outranks it.
+    const merchant = forecast({ creator: creator(), sponsor: sponsor({ id: "s5", vertical: "audio" }), benchmarks: [bm({ id: "m5", merchant: "s5", productVertical: "audio", rate: 0.04 })], outcomes: [outcome({})], now: NOW });
+    expect(merchant.stages.find((s) => s.key === "conversions")!.evidence).toBe("merchant_observed");
   });
   it("fictional programs use their own fictional assumptions ahead of real benchmarks, still updated by creator outcomes", () => {
     const s = sponsor({

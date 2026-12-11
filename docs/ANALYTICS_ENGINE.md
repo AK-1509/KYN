@@ -39,6 +39,7 @@ Each stage is resolved independently, taking the first source that exists:
 | 0 | The user's explicit override for this forecast | User assumption |
 | 1 | The creator's own mature results with this merchant | Creator observed (Beta-Binomial update of the best external prior) |
 | 2 | The creator's own mature results with comparable products (same vertical) | Creator observed (same update) |
+| 2b | The creator's own mature results for products in *other* categories with the same conversion family. Post-click stages only, and only when no merchant-observed evidence (or fictional program assumption) exists. Adds the limitation "Your own results come from other product categories…" | Creator observed (same update; the vertical benchmark, if any, is the prior) |
 | 3–4 | Merchant-observed performance | Merchant observed |
 | 5 | Vertical plus creator-channel benchmark | Comparable industry benchmark |
 | 6 | Broader proxies (all-category, other channels) | Broad proxy |
@@ -93,3 +94,57 @@ The engine includes MAE, log loss (binary and binomial), Brier score, calibratio
 `packages/intelligence/benchmarks/registry.json` holds 20 records: 10 published aggregates and 10 REES46 broad proxies (on-site view → purchase, by category). Every record has a source, a licence note, an evidence class, and counts where they exist. `loadRegistry` rejects malformed or internally inconsistent records (tested). Where each record comes from is documented in `research/SELECTED_DATASETS.md` and `research/DATA_LIMITATIONS.md`.
 
 **Practical consequence.** There are no licensed, vertical-specific benchmarks for creator traffic. So for most real-catalog sponsors, the sales stages are scenarios built on the creator's own assumptions or broad proxies, and the UI labels them that way. As creators import campaign results, those forecasts move toward *Creator observed*.
+
+## 10. Repeat-sponsorship signals (`sponsorship/`)
+
+**Why.** Sponsor fees and conversions are private, so KYN cannot learn a niche's CPM from them. One thing is public: which brands disclose a sponsorship on a channel, and whether they come back. This module treats a brand's return as a revealed-preference signal. The working hypothesis is that a brand that books the same channel again judged the first deal worth repeating. It infers four audience assumptions from that signal. **It never sets a conversion rate, and it never produces a money figure from renewals.**
+
+**Detection (`detect.ts`).** A brand counts as a video's sponsor only when a line that names it (by catalog name, alias or website domain) also carries a disclosure cue ("sponsored by", "#ad", "in partnership with") or an offer cue ("use code", "20% off", "free trial"), or when an explicit sponsor phrase names it ("thanks to X for sponsoring"). A plain mention in a review or comparison is not a sponsorship. A cue-only header line ("TODAY'S SPONSOR:") passes its cue to the next line. Brands outside the catalog are kept under a slug id (`ext:<name>`), because counting a repeat doesn't need a catalog record. Platform and shortener hosts (YouTube, Patreon, amzn.to…) are never sponsors. A brand line that sits in at least half of a channel's uploads (and at least 4), and in at least 90% of the uploads across its span, is a standing link block, not a series of bookings. It is reported separately as a standing partnership.
+
+**Units (`signals.ts`).**
+
+| Unit | Definition | Default (editable) |
+| --- | --- | --- |
+| Placement | One video in which a brand is a disclosed sponsor | — |
+| Booking | A run of placements of one brand on one channel with no gap longer than `packageGapDays`, so a multi-video package counts once | 45 days |
+| Renewal | A booking followed by another booking of the same brand on the same channel within `renewalWindowDays` | 180 days |
+| Eligible | A booking that renewed, or whose renewal window has fully elapsed by `asOf`. Bookings still inside their window are **censored** and never counted as lapses | — |
+
+**Frequency metrics.** For each channel: sponsor density (the share of dated videos with a disclosed sponsor), distinct brands, repeat brands (booked more than once), the repeat-brand share, and for each brand its placements, bookings, renewals and median gap.
+
+**Retention index (brand-adjusted).** Some brands renew almost everywhere (always-on budgets), so a raw renewal rate rewards a channel for its brand mix. For each eligible booking, the expected renewal probability is that brand's renewal rate on the *other* channels in the set (leave-one-channel-out), shrunk towards the other channels' overall rate with prior strength 5 bookings. Then:
+
+```
+index = (renewals + a) / (expected renewals + a)        a = 2 (pulls small samples towards 1)
+```
+
+An index of 1 means the same brands renew here as often as they do elsewhere. With no other channel in the set, the index is `unavailable` (`no_cross_channel_baseline`) and only the raw rate is shown. A niche's index pools the renewals and expected renewals of its channels.
+
+**Audience assumptions.** Each assumption compares segments of eligible bookings. Each segment's rate is shrunk towards the group rate (prior strength 4) and gets an 80% Beta interval. P(segment's rate > the rest's) is computed from two Beta(1 + k, 1 + n − k) posteriors with a normal approximation. It reads `above` at ≥ 0.8, `below` at ≤ 0.2, and otherwise `similar`. It reads `insufficient` when the segment or the rest has fewer than 3 eligible bookings.
+
+| Assumption | Segments | Reading |
+| --- | --- | --- |
+| Product-category interests | The brand's catalog vertical (`uncatalogued` otherwise) | Categories whose sponsors return more often |
+| Price sensitivity | Offer mechanic of the booking (`discount_or_code`, `free_trial`, `no_offer`), plus the listed price below or above the median within each currency, where the catalog has a sourced price | `price_sensitive` if discount-led or cheaper offers renew more (or full-price ones less); `price_tolerant` for the reverse; `no_clear_signal` if the signals conflict or are flat; `insufficient_data` if no segment can be compared. It also reports the median discount depth of renewed and lapsed bookings |
+| Time of year | The quarter in which the booking's last placement aired; the months in which renewing brands came back | Air dates, **not** conversion dates |
+| Video type | The format and the topic of the booking's last placement (from the classifier) | Formats and topics after which sponsors returned |
+
+**CPM.** Not inferred. `cpm.status` is `unavailable` unless the user has recorded campaigns with a guaranteed fee and delivered views. Then it shows the median of fee ÷ views × 1,000 per currency, labelled with those campaigns. Mapping renewal rates to money would need a price anchor that renewals don't carry, which would break the no-fabricated-numbers rule.
+
+**Data source.** `GET /audience/:creatorId/sponsorships` runs the engine over the creator profiles the signed-in user manages (up to five), using their imported titles and descriptions. A brand-adjusted index therefore needs at least two of the user's own channels. A cross-creator niche corpus is **not** built. Scraping YouTube pages conflicts with YouTube's Terms of Service. The YouTube API data KYN holds may not be pooled across creators (see `apps/api/src/integrations/youtube.ts`). SponsorBlock's database is CC BY-NC-SA and has no brand names (`research/DATASET_DISCOVERY.md`). The engine accepts any set of channels, so a lawfully sourced niche corpus can be passed to it unchanged.
+
+**Limitations.** A renewal is not a measured conversion. Brands renew for reasons that have nothing to do with results: pre-booked packages longer than the gap threshold, always-on budgets (partly handled by the baseline), and affiliate-only deals that cost nothing to keep. Only disclosed sponsorships are visible, so verbal-only reads are missed. A YouTube sync imports the latest 50 videos, so many bookings are still censored. The thresholds are methodology parameters, not empirical findings. They are exposed in the response as `parameters`, and two of them are editable as query parameters.
+
+## 11. Importing a creator's own files (`ingest/`)
+
+Creators with an existing channel bring what they already have instead of filling in forms. The web app decodes files in the browser (`apps/web/src/lib/ingest/decode.ts`: CSV/TSV, Excel `.xlsx` with every visible sheet, Word `.docx` paragraphs and tables, YouTube Studio's export `.zip`, plain text, pasted cells or prose; PDFs and legacy `.xls/.doc` get a message asking for an export or a paste). The decoded tables and text go to `interpretData()`, which is pure and deterministic.
+
+- **What each table is** comes from its headers only (`mapColumns`, exact names first, then names with a unit suffix such as `fee_usd`): videos, viewers by country, age and gender, deals (one row per sponsorship), performance (dated counts per brand, no views: an affiliate network report) or transactions (an order id or a status column: one conversion per row; statuses map to approved, reversed or pending).
+- **Text** (recaps, contracts, notes) is split at each brand mention (catalog names, sponsor phrases, `Brand:` / `Sponsor:` labels). A number counts only when a metric word sits right next to it ("41,200 views", "link clicks: 415", "Fee $2,500", "CTR 2%"). Deals read from text are marked for review.
+- **Merging.** Text deals merge into a sheet row for the same brand within 10 days. Dated results attach to the latest deal for the same brand that began on or before them, within 90 days; sheet values win and results only fill blanks. Results with no deal become one record per brand and run of activity (a gap of over 45 days starts a new record). Sponsors disclosed in imported video descriptions (repeated link blocks excluded, as in §10) are listed without results, unselected. Views come from the matching video in the channel export when a deal names its video.
+- **Derived values** are recorded on the deal: clicks = CTR × views, conversions = conversion rate × clicks, sales = promo-code uses.
+- **Contradictions are dropped, not repaired:** views below clicks, approvals or refunds above sales. More conversions than clicks set the attribution to "other". Pending conversions, or a publish date under 30 days ago, make the result in progress (it never updates forecasts).
+- **Family** follows which counts exist: installs → installs, trials → subscriptions, leads without sales → leads, otherwise sales. **Attribution**: code uses only → promo code; codes and clicks → link and code; a network report or clicks → affiliate link; text → reported by the brand.
+- **Currency**: codes and symbols are read (US$, C$, A$, £, €, ₹, ¥…); a bare "$" is read as USD and the deal notes say so. Money stays in integer minor units per currency.
+
+The creator confirms the list (one checkbox per deal) and `POST /campaigns/history` stores each as a completed campaign with one observation and no original forecast (it happened before KYN). Brands are matched to visible sponsors by id or name; unknown brands become private sponsors with a program whose conversion event matches the family. `GET /campaigns/summary?creatorId=` returns `yourNumbers`: the creator's pooled click-through, conversion and approval rates **per conversion family** (never across families) from mature results, and their own fee per 1,000 views per currency (median and range of paid deals with recorded views). That is the CPM §10 refuses to invent: it is measured, from the creator's own deals.

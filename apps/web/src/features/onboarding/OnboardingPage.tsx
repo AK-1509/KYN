@@ -3,8 +3,8 @@ import { CONTENT_NICHES, mapHeaders, NICHE_KEYS, parseChannelInput, parseNumeric
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE_OUT } from "@/lib/motion";
 import Papa from "papaparse";
-import { ArrowLeft, ArrowRight, FileSpreadsheet, FlaskConical, Link2, PencilLine, Sprout, Upload, Youtube } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { ArrowLeft, ArrowRight, BarChart3, Check, FileSpreadsheet, FlaskConical, Link2, PencilLine, Sprout, Upload, Youtube } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { BetaBadge, Logo } from "@/components/kyn";
@@ -17,28 +17,58 @@ import { cn } from "@/lib/cn";
 import { num } from "@/lib/format";
 import { useSession } from "@/stores/session";
 import { CountryShares, countrySharesTotal, toGeography, type CountryShare } from "./CountryShares";
+import { DealReview, FoundSummary, ImportInputs } from "@/features/import/ImportParts";
+import { postHistory, useDataImport, videoPayload } from "@/features/import/useDataImport";
 
 /**
- * Onboarding starts from a channel link: KYN looks the channel up, the creator confirms what it
- * found, optionally adds audience countries, and lands in the app. Typing numbers in and uploading
- * a CSV remain for creators who aren't on YouTube or prefer not to link.
+ * Onboarding first asks where the creator is starting from.
+ *
+ * - "I have an existing account": the creator drops in what they already have (Studio exports,
+ *   deal trackers, affiliate reports, recap emails, pasted text). KYN reads it in the browser,
+ *   past sponsorships become completed campaigns, and only name and channel name are typed.
+ * - "I am new to sponsorship": a channel link. KYN looks the channel up, the creator confirms what
+ *   it found and optionally adds audience countries. Typing numbers in and uploading a CSV remain
+ *   for creators who aren't on YouTube or prefer not to link.
  */
-type Path = "youtube" | "manual" | "csv" | "new";
+type Path = "youtube" | "manual" | "csv" | "new" | "files";
 const STEPS: Record<Path, readonly string[]> = {
-  youtube: ["Channel", "Confirm", "Audience"],
-  manual: ["Channel", "Details", "Audience", "Videos"],
-  csv: ["Channel", "Upload", "Details", "Audience"],
-  new: ["Channel", "Details", "Audience", "Videos"],
+  youtube: ["Start", "Channel", "Confirm", "Audience"],
+  manual: ["Start", "Channel", "Details", "Audience", "Videos"],
+  csv: ["Start", "Channel", "Upload", "Details", "Audience"],
+  new: ["Start", "Channel", "Details", "Audience", "Videos"],
+  files: ["Start", "Your data", "Review"],
 };
 /** Fewer comparable videos than this and the engine can't estimate views from history. */
 const MIN_HISTORY = 5;
-type Screen = "link" | "confirm" | "details" | "audience" | "videos" | "upload";
+type Screen = "start" | "link" | "confirm" | "details" | "audience" | "videos" | "upload" | "import" | "essentials";
 const SCREENS: Record<Path, readonly Screen[]> = {
-  youtube: ["link", "confirm", "audience"],
-  manual: ["link", "details", "audience", "videos"],
-  csv: ["link", "upload", "details", "audience"],
-  new: ["link", "details", "audience", "videos"],
+  youtube: ["start", "link", "confirm", "audience"],
+  manual: ["start", "link", "details", "audience", "videos"],
+  csv: ["start", "link", "upload", "details", "audience"],
+  new: ["start", "link", "details", "audience", "videos"],
+  files: ["start", "import", "essentials"],
 };
+
+function OptionCard({ selected, onSelect, icon, title, body }: { selected: boolean; onSelect: () => void; icon: ReactNode; title: string; body: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={selected}
+      className={cn(
+        "press flex w-full items-start gap-4 rounded-card border bg-surface p-4 text-left transition-[border-color,box-shadow] duration-150",
+        selected ? "border-primary shadow-[var(--shadow-focus)]" : "border-line hover-fine:hover:border-[#c9cfdc]",
+      )}
+    >
+      <span className={cn("grid size-10 shrink-0 place-items-center rounded-input [&_svg]:size-5", selected ? "bg-primary text-white" : "bg-primary-soft text-primary")}>{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-lead font-semibold text-ink">{title}</span>
+        <span className="mt-0.5 block text-small text-ink-2">{body}</span>
+      </span>
+      <span className={cn("mt-1 grid size-5 shrink-0 place-items-center rounded-full border", selected ? "border-primary bg-primary text-white" : "border-line")}>{selected ? <Check className="size-3" /> : null}</span>
+    </button>
+  );
+}
 
 function parseDate(v: unknown): string | null {
   const s = sanitizeCell(String(v ?? "")).trim();
@@ -88,7 +118,11 @@ export default function OnboardingPage() {
   const qc = useQueryClient();
   const reduce = useReducedMotion();
   const fileRef = useRef<HTMLInputElement>(null);
+  // Set once a profile is created, so the "already onboarded" redirect doesn't race our own navigation.
+  const submitted = useRef(false);
+  const imp = useDataImport();
 
+  const [track, setTrack] = useState<"existing" | "new" | null>(null);
   const [path, setPath] = useState<Path>("youtube");
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
@@ -128,12 +162,28 @@ export default function OnboardingPage() {
     setError(null);
     setStep((s) => Math.min(STEPS[path].length - 1, Math.max(0, s + d)));
   };
+  /** From the link screen to one of the channel paths: the screen after "link". */
   const choose = (p: Path) => {
     setPath(p);
     setStage(p === "new" ? "new" : "established");
     setDir(1);
     setError(null);
-    setStep(1);
+    setStep(2);
+  };
+  const startTrack = () => {
+    setPath(track === "existing" ? "files" : "youtube");
+    go(1);
+  };
+  /** Leaving "Your data": fill in what the files told us, without overwriting typed values. */
+  const prefillFromImport = () => {
+    const r = imp.result;
+    if (!r) return;
+    setProfile((cur) => ({
+      ...cur,
+      medianViews: cur.medianViews || (r.profile.medianViews != null ? String(r.profile.medianViews) : ""),
+      uploadsPerMonth: cur.uploadsPerMonth || (r.profile.uploadsPerMonth != null ? String(r.profile.uploadsPerMonth) : ""),
+      primaryNiche: cur.primaryNiche || ((NICHE_KEYS as string[]).includes(r.profile.primaryNiche ?? "") ? (r.profile.primaryNiche as ContentNiche) : ""),
+    }));
   };
 
   const applyPreview = async (p: ChannelPreview) => {
@@ -195,8 +245,7 @@ export default function OnboardingPage() {
   if (me.isLoading || creators.isLoading) return <FullPageLoading />;
   if (!me.data?.user) return <Navigate to="/signup" replace />;
   if (mode === "demo") return <Navigate to="/app" replace />;
-  // Not while submitting: the refetch after creating the profile would race the jump to Discover.
-  if (creators.data?.creators.length && !params.get("new") && !busy) return <Navigate to="/app" replace />;
+  if (creators.data?.creators.length && !params.get("new") && !submitted.current) return <Navigate to="/app" replace />;
 
   const linkRef = link.trim() ? parseChannelInput(link) : null;
   const submitLink = (e: FormEvent) => {
@@ -258,6 +307,9 @@ export default function OnboardingPage() {
   const geoTotal = countrySharesTotal(geo);
   const hasViews = profile.medianViews !== "" && Number(profile.medianViews) >= (stage === "new" ? 1 : 0);
   const ok: Record<Screen, boolean> = {
+    start: track !== null,
+    import: !imp.reading,
+    essentials: !!profile.creatorName.trim() && !!profile.channelName.trim() && !!profile.primaryNiche && hasViews,
     link: true,
     confirm: !!profile.creatorName.trim() && !!profile.primaryNiche && hasViews,
     details: !!profile.creatorName.trim() && !!profile.channelName.trim() && !!profile.primaryNiche && hasViews,
@@ -289,6 +341,7 @@ export default function OnboardingPage() {
         videoSource: path === "youtube" ? (preview?.source === "youtube_oauth" ? "youtube" : "youtube_link") : path === "csv" ? "csv_import" : "manual",
         stage,
       });
+      submitted.current = true;
       setCreatorId(res.creator.id);
       await qc.invalidateQueries();
       toast.success("Your creator profile is ready");
@@ -297,6 +350,44 @@ export default function OnboardingPage() {
       navigate("/app/discover", { replace: true });
     } catch (e) {
       setError(errorMessage(e));
+      setBusy(false);
+    }
+  };
+
+  const submitFiles = async () => {
+    setBusy(true);
+    setError(null);
+    const r = imp.result;
+    try {
+      const res = await api.post<{ creator: { id: string } }>("/creators", {
+        creatorName: profile.creatorName.trim(),
+        channelName: profile.channelName.trim(),
+        platform: profile.platform,
+        channelUrl: profile.channelUrl.trim() || null,
+        medianViews: Math.round(Number(profile.medianViews)),
+        uploadsPerMonth: profile.uploadsPerMonth ? Math.min(200, Number(profile.uploadsPerMonth)) : null,
+        primaryNiche: profile.primaryNiche,
+        secondaryNiches: profile.secondaryNiches.filter((n) => n !== profile.primaryNiche),
+        geography: r?.geography ?? {},
+        ageDistribution: r?.age ?? {},
+        genderDistribution: r?.gender ?? {},
+        geographySource: "csv_import",
+        videos: (r?.videos ?? []).slice(0, 500).map(videoPayload),
+        videoSource: "csv_import",
+      });
+      const creatorId = res.creator.id;
+      submitted.current = true;
+      setCreatorId(creatorId);
+      const filenames = imp.files.map((f) => f.name);
+      if (r && r.videos.length > 500) await api.post("/audience/import", { kind: "videos", creatorId, filename: filenames.join(", ").slice(0, 200), replace: true, rows: r.videos.slice(0, 1000).map(videoPayload) });
+      const history = imp.included.length ? await postHistory(creatorId, imp.included, filenames) : null;
+      await qc.invalidateQueries();
+      toast.success(history?.created.length ? `Profile ready with ${num(history.created.length)} past sponsorship${history.created.length === 1 ? "" : "s"}` : "Your creator profile is ready");
+      if (history?.skipped.length) toast.warning(`${num(history.skipped.length)} row${history.skipped.length === 1 ? " was" : "s were"} skipped: ${history.skipped.slice(0, 3).map((x) => `${x.brand} (${x.reason})`).join("; ")}`);
+      navigate(history?.created.length ? "/app/campaigns" : "/app/discover", { replace: true });
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
       setBusy(false);
     }
   };
@@ -338,6 +429,73 @@ export default function OnboardingPage() {
             enters from the right, Back from the left); `custom` gives the exiting step the new direction. */}
         <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.div key={`${path}-${step}`} custom={dir} variants={stepVariants} initial={reduce ? false : "enter"} animate="center" exit={reduce ? "fade" : "exit"} transition={{ duration: 0.2, ease: EASE_OUT }}>
+            {screen === "start" ? (
+              <section>
+                <h1 className="text-display font-semibold">Where are you starting from?</h1>
+                <p className="mt-1.5 text-body text-ink-2">This decides how KYN learns about your channel. You can add more data later either way.</p>
+                <div className="mt-6 flex flex-col gap-3">
+                  <OptionCard
+                    selected={track === "existing"}
+                    onSelect={() => setTrack("existing")}
+                    icon={<BarChart3 />}
+                    title="I have an existing account"
+                    body="You have a channel with analytics and maybe past sponsorships. Drop in your Studio exports, deal spreadsheets, affiliate reports or recap emails and KYN reads the numbers for you. No long forms."
+                  />
+                  <OptionCard selected={track === "new"} onSelect={() => setTrack("new")} icon={<Sprout />} title="I am new to sponsorship" body="Link your channel and see which sponsors fit, with forecasts built from industry benchmarks until you have results of your own." />
+                </div>
+                <Notice tone="primary" icon={<FlaskConical />} className="mt-6">
+                  Just looking? <Link to="/demo" className="font-semibold underline">Explore the demo workspace</Link> with a fictional creator first.
+                </Notice>
+              </section>
+            ) : null}
+
+            {screen === "import" ? (
+              <section>
+                <h1 className="text-display font-semibold">Bring your data</h1>
+                <p className="mt-1.5 text-body text-ink-2">Add whatever you have, in any mix. KYN recognises each file by its columns, and past sponsorships become campaigns that teach your forecasts your real click-through and conversion rates.</p>
+                <Card className="mt-6 space-y-5 p-5">
+                  <ImportInputs imp={imp} />
+                  {imp.result ? <FoundSummary result={imp.result} /> : null}
+                  <DealReview imp={imp} />
+                </Card>
+                <p className="mt-3 text-small text-ink-2">Nothing to hand? Continue anyway and add files later from Campaigns → Import from files.</p>
+              </section>
+            ) : null}
+
+            {screen === "essentials" ? (
+              <section>
+                <h1 className="text-display font-semibold">Check the essentials</h1>
+                <p className="mt-1.5 text-body text-ink-2">Filled in from your files where possible.</p>
+                <Card className="mt-6 grid gap-4 p-5 sm:grid-cols-2">
+                  <Field label="Your name" htmlFor="cn">
+                    <Input id="cn" value={profile.creatorName} onChange={(e) => setProfile({ ...profile, creatorName: e.target.value })} autoComplete="name" />
+                  </Field>
+                  <Field label="Channel name" htmlFor="ch">
+                    <Input id="ch" value={profile.channelName} onChange={(e) => setProfile({ ...profile, channelName: e.target.value })} />
+                  </Field>
+                  <Field label="Typical views per video" htmlFor="mv" hint={imp.result?.profile.medianViews != null ? `Median of ${num(imp.result.profile.videosWithViews)} videos in your files` : "No views found in your files; enter the median of recent videos."}>
+                    <Input id="mv" inputMode="numeric" value={profile.medianViews} onChange={(e) => setProfile({ ...profile, medianViews: e.target.value.replace(/[^\d]/g, "") })} />
+                  </Field>
+                  <Field label="Primary niche" htmlFor="pn" hint={imp.result?.profile.primaryNiche ? "Suggested from your video titles" : undefined}>
+                    {nicheSelect}
+                  </Field>
+                </Card>
+                <Card className="mt-4 divide-y divide-line-soft">
+                  {[
+                    ["Videos", imp.result?.videos.length ? `${num(Math.min(1000, imp.result.videos.length))} from your files` : "None yet"],
+                    ["Uploads per month", profile.uploadsPerMonth || "Unknown"],
+                    ["Audience", imp.result?.geography ? `${num(Object.keys(imp.result.geography).length)} countries${imp.result.age ? ", age" : ""}${imp.result.gender ? ", gender" : ""}` : "Unknown"],
+                    ["Past sponsorships", imp.included.length ? `${num(imp.included.length)} selected` : "None"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex items-center justify-between gap-4 px-5 py-3 text-body">
+                      <span className="text-ink-2">{k}</span>
+                      <span className="text-right font-medium">{v}</span>
+                    </div>
+                  ))}
+                </Card>
+              </section>
+            ) : null}
+
             {screen === "link" ? (
               <section>
                 <h1 className="text-display font-semibold">Link your channel</h1>
@@ -391,9 +549,6 @@ export default function OnboardingPage() {
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-ink-3" aria-hidden />
                 </button>
-                <Notice tone="primary" icon={<FlaskConical />} className="mt-6">
-                  Just looking? <Link to="/demo" className="font-semibold underline">Explore the demo workspace</Link> with a fictional creator first.
-                </Notice>
               </section>
             ) : null}
 
@@ -640,28 +795,42 @@ export default function OnboardingPage() {
           </Notice>
         ) : null}
 
-        {screen !== "link" || creators.data?.creators.length ? (
-          <div className="mt-8 flex items-center justify-between">
-            {step > 0 ? (
-              <Button variant="ghost" onClick={() => go(-1)}>
-                <ArrowLeft /> Back
-              </Button>
-            ) : (
-              <ButtonLink to="/app" variant="ghost">
-                Cancel
-              </ButtonLink>
-            )}
-            {screen === "link" ? null : last ? (
-              <Button onClick={submit} loading={busy} disabled={!ok[screen]}>
-                Create my profile <ArrowRight />
-              </Button>
-            ) : (
-              <Button onClick={() => go(1)} disabled={!ok[screen]}>
-                Continue <ArrowRight />
-              </Button>
-            )}
-          </div>
-        ) : null}
+        <div className="mt-8 flex items-center justify-between">
+          {step > 0 ? (
+            <Button variant="ghost" onClick={() => go(-1)}>
+              <ArrowLeft /> Back
+            </Button>
+          ) : creators.data?.creators.length ? (
+            <ButtonLink to="/app" variant="ghost">
+              Cancel
+            </ButtonLink>
+          ) : (
+            <span />
+          )}
+          {screen === "link" ? null : screen === "start" ? (
+            <Button onClick={startTrack} disabled={!ok.start}>
+              Continue <ArrowRight />
+            </Button>
+          ) : last && path === "files" ? (
+            <Button onClick={submitFiles} loading={busy} disabled={!ok[screen]}>
+              {imp.included.length ? `Create profile and import ${num(imp.included.length)} sponsorship${imp.included.length === 1 ? "" : "s"}` : "Create my profile"}
+            </Button>
+          ) : last ? (
+            <Button onClick={submit} loading={busy} disabled={!ok[screen]}>
+              Create my profile <ArrowRight />
+            </Button>
+          ) : (
+            <Button
+              onClick={() => {
+                if (screen === "import") prefillFromImport();
+                go(1);
+              }}
+              disabled={!ok[screen]}
+            >
+              Continue <ArrowRight />
+            </Button>
+          )}
+        </div>
       </main>
     </div>
   );

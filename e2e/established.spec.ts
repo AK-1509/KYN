@@ -72,6 +72,9 @@ test("established creator: link → confirm → consent → discover → hitlist
   await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL(/\/onboarding/);
+  await a11y(page, "/onboarding (start)");
+  await page.getByRole("button", { name: /I am new to sponsorship/ }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await a11y(page, "/onboarding (link)");
 
   // Paste the channel link (YouTube itself is never contacted in E2E).
@@ -173,6 +176,8 @@ test("new creator (Beta): starts without history, and the Beta label follows the
   await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL(/\/onboarding/);
+  await page.getByRole("button", { name: /I am new to sponsorship/ }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
 
   await page.getByRole("button", { name: /Just starting out\?/ }).click();
   await expect(page.getByRole("heading", { name: /Your new channel/ })).toBeVisible();
@@ -208,6 +213,8 @@ test("a channel link with too little history suggests the new-creator path", asy
   await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL(/\/onboarding/);
+  await page.getByRole("button", { name: /I am new to sponsorship/ }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   const videos = establishedVideos(new Date(), 3);
   await page.route("**/api/integrations/youtube/lookup", (route) =>
     route.fulfill({ json: { preview: { source: "public_feed", channel: { id: "UCfewvideosxxxxxxxxxxxxx", title: "Few Videos", handle: "@fewvideos", url: "https://www.youtube.com/@fewvideos", avatarUrl: null, subscribers: null, country: null }, videos: videos.map((v) => ({ ...v, thumbnailUrl: null })), geography: null, notes: [] } } }),

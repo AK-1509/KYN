@@ -41,9 +41,13 @@ test("signed-out visitors to /app are sent to sign in", async ({ page }) => {
   await page.waitForURL(/\/login|\/demo/);
 });
 
-test("1. a creator signs up and onboards manually without OAuth", async ({ page }) => {
+test("1. a creator signs up and onboards manually without OAuth, then adds a channel from their own files", async ({ page }) => {
   const errors = watchErrors(page);
+  test.setTimeout(90_000);
   await signUpUi(page, "onboard");
+  await expect(page.getByRole("heading", { name: "Where are you starting from?" })).toBeVisible();
+  await page.getByRole("button", { name: /I am new to sponsorship/ }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await expect(page.getByRole("heading", { name: "Link your channel" })).toBeVisible();
   await page.getByRole("button", { name: /Enter your numbers instead/ }).click();
   const next = () => page.getByRole("button", { name: /^Continue/ }).click();
@@ -82,6 +86,30 @@ test("1. a creator signs up and onboards manually without OAuth", async ({ page 
   await expect(toggle).not.toBeChecked();
   await expect(page.getByText("Off. Nothing you add is pooled.")).toBeVisible();
   await expect(page.getByRole("dialog")).toBeHidden();
+
+  // The same account adds a second channel the other way: from its own files, without a form.
+  // (One account for both keeps the suite within the 10-sign-ups-per-hour limit.)
+  await page.goto("/onboarding?new=1");
+  await page.getByRole("button", { name: /I have an existing account/ }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
+  await expect(page.getByRole("heading", { name: "Bring your data" })).toBeVisible();
+  // Synthetic files: a Studio content export and a deal tracker.
+  await page.getByLabel("Choose files to import").setInputFiles([
+    { name: "Table data.csv", mimeType: "text/csv", buffer: Buffer.from("Content,Video title,Video publish time,Views\nTotal,,,99999\nv1,Leg day for beginners,\"Mar 1, 2024\",41000\nv2,Push day,\"Apr 1, 2024\",39000\nv3,Pull day,\"May 1, 2024\",30000\n") },
+    { name: "Deals.csv", mimeType: "text/csv", buffer: Buffer.from("Brand,Date,Video,Fee,Link clicks,Sales\nNordVPN,2024-03-01,Leg day for beginners,\"$2,500\",410,31\n") },
+  ]);
+  await page.getByLabel("Or paste anything").fill("Sponsor: Tiny Kettle Co. The April 1, 2024 spot got 39,000 views, 200 link clicks and 12 sales.");
+  await expect(page.getByText(/Found:.*3 videos.*2 sponsorships/)).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: /Include NordVPN/ })).toBeChecked();
+  await page.getByRole("button", { name: /^Continue/ }).click();
+  await expect(page.getByRole("heading", { name: "Check the essentials" })).toBeVisible();
+  await expect(page.getByLabel("Typical views per video")).toHaveValue("39000");
+  await page.getByLabel("Your name").fill("Existing Creator");
+  await page.getByLabel("Channel name").fill("Existing Channel");
+  await page.getByRole("button", { name: "Create profile and import 2 sponsorships" }).click();
+  await page.waitForURL(/\/app\/campaigns/, { timeout: 20_000 });
+  await expect(page.getByRole("heading", { name: "Your sponsorship numbers" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /NordVPN · Leg day for beginners/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -120,12 +148,14 @@ test("1b. a creator coming from the landing page signs up, pastes a channel link
   await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL(/\/onboarding/);
-  await expect(page.getByRole("heading", { name: "Link your channel" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Where are you starting from?" })).toBeVisible();
   // Signed in, sign-up and sign-in skip ahead instead of asking again.
   await page.goto("/signup");
   await page.waitForURL(/\/onboarding/);
   await page.goto("/login");
   await page.waitForURL(/\/onboarding/);
+  await page.getByRole("button", { name: /I am new to sponsorship/ }).click();
+  await page.getByRole("button", { name: /^Continue/ }).click();
   await expect(page.getByRole("heading", { name: "Link your channel" })).toBeVisible();
 
   let sent: unknown = null;

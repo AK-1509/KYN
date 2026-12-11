@@ -3,6 +3,8 @@
  *   0. Explicit creator override for this forecast (labeled "User assumption")
  *   1. Creator-specific performance with the same merchant   ┐ Beta-Binomial update
  *   2. Creator-specific performance with comparable products ┘ of the best external prior
+ *   2b. Creator-specific performance in other categories, same conversion type: post-click stages
+ *       only, and only when no merchant-observed evidence exists (it updates the benchmark prior)
  *   3. Merchant performance from comparable creator traffic
  *   4. Merchant-level affiliate performance
  *   5. Product vertical + acquisition-channel benchmarks
@@ -280,9 +282,24 @@ export function resolveRate(input: ResolveInput): RateResolution {
       ? mature.filter((o) => o.sponsorId !== sponsor.id)
       : mature.filter((o) => o.sponsorId !== sponsor.id && o.vertical === sponsor.vertical && (fam == null || o.family === fam));
 
-  for (const [group, tierLabel] of [
-    [sameMerchant, `your campaigns with ${sponsor.brandName}`],
-    [comparable, stage === "exposure_to_click" ? "your previous sponsored campaigns" : "your campaigns with comparable products"],
+  // Tier 2b: the creator's own results for other products that convert the same way. The product
+  // differs, so this never outranks the merchant's own observed rate, but it beats a generic
+  // benchmark: it is this audience, this placement and this kind of conversion. A fictional demo
+  // program's own assumptions play the merchant's part, so they are not overridden either.
+  const merchantSpecific = EVIDENCE_RANK[external.evidence] <= EVIDENCE_RANK.merchant_observed || ((sponsor.isFictional || sponsor.program?.isFictional) && external.source.kind === "assumption");
+  const otherCategories =
+    stage === "exposure_to_click" || merchantSpecific
+      ? []
+      : mature.filter((o) => o.sponsorId !== sponsor.id && o.vertical !== sponsor.vertical && (fam == null || o.family === fam));
+
+  for (const [group, tierLabel, caveat] of [
+    [sameMerchant, `your campaigns with ${sponsor.brandName}`, null],
+    [comparable, stage === "exposure_to_click" ? "your previous sponsored campaigns" : "your campaigns with comparable products", null],
+    [
+      otherCategories,
+      fam ? "your campaigns in other product categories with the same conversion type" : "your campaigns in other product categories",
+      "Your own results come from other product categories; this product may convert differently with your audience.",
+    ],
   ] as const) {
     let k = 0;
     let n = 0;
@@ -329,7 +346,7 @@ export function resolveRate(input: ResolveInput): RateResolution {
       assumptions: hasPrior
         ? [`Prior strength m = ${m} is an explicit modeling assumption, not the source dataset's sample size.`]
         : ["No external prior was available, so the observed rate is smoothed with a weak uniform prior."],
-      limitations: n < 500 ? [`Based on ${n.toLocaleString("en-US")} observed opportunities; estimates will move as more results arrive.`] : [],
+      limitations: [...(caveat ? [caveat] : []), ...(n < 500 ? [`Based on ${n.toLocaleString("en-US")} observed opportunities; estimates will move as more results arrive.`] : [])],
       benchmarkIds: external.benchmarkIds,
     };
   }

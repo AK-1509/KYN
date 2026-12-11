@@ -103,6 +103,16 @@ sponsorRoutes.get("/discovery/context", async (c) => {
   return c.json(payload);
 });
 
+/** Names, sites and verticals of every sponsor the user can see, for matching imported files in the browser. */
+sponsorRoutes.get("/sponsors/brands", async (c) => {
+  const rows = await c.var.db
+    .select({ id: schema.sponsors.id, name: schema.sponsors.brandName, website: schema.sponsors.website, verticals: schema.sponsors.productVerticals })
+    .from(schema.sponsors)
+    .where(visibleSponsorFilter(c.var.user!.id))
+    .all();
+  return c.json({ brands: rows.map((r) => ({ id: r.id, name: r.name, website: r.website, vertical: r.verticals[0] ?? null })) });
+});
+
 sponsorRoutes.get("/sponsors/recent", async (c) => {
   const db = c.var.db;
   const rows = await db.select().from(schema.sponsors).where(visibleSponsorFilter(c.var.user!.id)).orderBy(desc(schema.sponsors.verifiedAt)).limit(8).all();
