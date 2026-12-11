@@ -101,4 +101,19 @@ describe("free-plan D1 budget", () => {
     const draft = await measured(() => cl.post(`/outreach/${op.data.opportunity.id}/generate-draft`, { kind: "initial_inquiry" }));
     expect(draft.queries).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
   });
+
+  it("looks up a channel and creates a profile with its videos within the budget", async () => {
+    const feed = `<feed><title>Budget</title>${Array.from({ length: 15 }, (_, i) => `<entry><yt:videoId>vid${String(i).padStart(8, "0")}</yt:videoId><title>Workout ${i}</title><published>2026-01-0${(i % 9) + 1}T00:00:00Z</published><media:statistics views="${1000 + i}"/></entry>`).join("")}</feed>`;
+    const fetchImpl = (async () => new Response(feed)) as unknown as typeof fetch;
+    const { app } = await makeApp({ fetchImpl });
+    const yt = new Client(app);
+    await yt.signup("budget-yt@example.com", "correct horse battery staple", "Y");
+    const look = await measured(() => yt.post("/integrations/youtube/lookup", { url: "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv" }));
+    expect(look.result.status, JSON.stringify(look.result.data)).toBe(200);
+    expect(look.queries).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
+    const videos = Array.from({ length: 500 }, (_, i) => ({ title: `Home workout ${i}`, views: 1000 + i, publishedAt: "2026-01-01T00:00:00Z", externalId: `v${i}` }));
+    const create = await measured(() => yt.post("/creators", { creatorName: "Y", channelName: "Budget", platform: "youtube", medianViews: 1200, primaryNiche: "fitness", videos, videoSource: "youtube_link" }));
+    expect(create.result.status).toBe(201);
+    expect(create.queries).toBeLessThanOrEqual(FREE_PLAN_QUERY_LIMIT);
+  });
 });

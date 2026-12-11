@@ -8,8 +8,8 @@ This page records what actually exists and what was actually run. Anything not r
 
 | Suite | Command | Result (last run 2026-12-11) |
 | --- | --- | --- |
-| Unit and integration (Vitest): engine, import interpreter, browser file decoding, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **151 passed**, 0 failed (Vitest 4.1.12) |
-| End-to-end (Playwright, Chromium, local Worker on D1) | `pnpm test:e2e` | **14 passed**, 0 failed; the 10 visual tests skip unless `VISUAL=1` |
+| Unit and integration (Vitest): engine, import interpreter, browser file decoding, channel lookup, outreach, API, demo, free-plan limits, maintenance | `pnpm test` | **161 passed**, 0 failed (Vitest 4.1.12) |
+| End-to-end (Playwright, Chromium, local Worker on D1) | `pnpm test:e2e` | **15 passed**, 0 failed; the 10 visual tests skip unless `VISUAL=1` (visual suite not re-run for the new onboarding screens) |
 | Visual QA at 390, 768, 1280, 1440 and 1920 px | `VISUAL=1 pnpm test:e2e e2e/visual.spec.ts` | **10 passed**; no horizontal overflow at any width. Screenshots are in `docs/screenshots/` |
 | Research registry (pytest) | `pnpm test:py` | **12 passed** |
 | Typecheck, all packages | `pnpm typecheck` | Passes |
@@ -20,11 +20,20 @@ This page records what actually exists and what was actually run. Anything not r
 
 The e2e suite runs against `wrangler dev --local`. That is the real Worker code on a local D1 (SQLite) database, not a mock.
 
+## Onboarding from a channel link (2026-12-10)
+
+| Change | Evidence |
+| --- | --- |
+| Sign-up now lands on onboarding. Before, staging sent a new account from `/onboarding` straight back to `/signup`, because the landing page's cached signed-out `/me` was served to onboarding. Sign-up and sign-in now reset the query cache, and signed-in visitors to `/signup` or `/login` skip ahead | Reproduced on staging (2026-12-10): `POST /auth/signup` 201 with a session cookie, then `/onboarding` → `/signup`. The probe account was deleted. e2e "1b" starts on the landing page and checks the redirect. The bounce did not reproduce against the local Worker with the old code. **Confirmed fixed on staging** after Deploy run 48655071466 and **on production** after Deploy run 48680865128 (2026-12-11; tests, build, migrate, seed and smoke passed in both): sign-up → `/onboarding` and stays there, and a keyless lookup of `@YouTube` returns a preview. Both probe accounts were deleted |
+| Onboarding asks for one channel link: Channel → Confirm → Audience. Typical views, upload rate and niches come from the channel's own videos (`summarizeVideos`, the engine's 30–400-day comparable rule; the classifier runs in the browser). Manual entry and CSV are secondary links | e2e "1b"; unit "derives typical views from mature videos" |
+| `POST /integrations/youtube/lookup`: Data API with `YOUTUBE_API_KEY`, otherwise the public channel page and RSS feed; `{ mine: true }` reads the OAuth-connected channel and YouTube Analytics countries | `youtube-lookup.test.ts` (fake `fetch`, host allow-list asserted). The keyless fallback was run once against real YouTube through staging (2026-12-10): `@YouTube` resolved and its feed was read (2 long videos; 13 Shorts left out; no avatar, because the channel page didn't yield one). The Data API and OAuth paths have **not** been run against real YouTube: neither deployed Worker has `YOUTUBE_API_KEY` or OAuth secrets set |
+| Audience geography offers every country (ISO 3166-1, 250 codes) instead of six | e2e "1" adds Japan and the United States |
+
 ## Acceptance tests (spec §32)
 
 | # | Requirement | Status | Evidence |
 | --- | --- | --- | --- |
-| 1 | Creator can onboard without OAuth | Pass | e2e `public.spec.ts` "1. a creator signs up and onboards manually without OAuth" |
+| 1 | Creator can onboard without OAuth | Pass | e2e `public.spec.ts` "1. a creator signs up and onboards manually without OAuth" (manual path, any of 250 countries) and "1b. … pastes a channel link and lands in the app" (link path, lookup response stubbed in the browser) |
 | 2 | Creator can import analytics | Pass | e2e journey, step 2; API `POST /audience/import`, `POST /content`; limits test "imports 1,000 videos within the budget" |
 | 3 | Content classification returns explainable categories | Pass | engine "returns explainable categories" and "distinguishes fitness entertainment from supplement reviews"; e2e journey, step 3 |
 | 4 | Sponsor catalog contains source-linked records | Pass | e2e journey, step 4; `packages/sponsor-catalog/generated/CATALOG_REPORT.md` (144 sponsors, 0 rejected) |

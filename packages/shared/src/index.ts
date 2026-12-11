@@ -4,3 +4,5 @@ export * from "./money";
 export * from "./csv";
 export * from "./dates";
 export * from "./authKey";
+export * from "./countries";
+export * from "./channel";

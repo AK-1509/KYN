@@ -15,13 +15,14 @@ export interface Env {
   YOUTUBE_CLIENT_ID?: string;
   YOUTUBE_CLIENT_SECRET?: string;
   YOUTUBE_REDIRECT_URI?: string;
+  YOUTUBE_API_KEY?: string;
 }
 
 let cached: { key: string; app: ReturnType<typeof createApp> } | null = null;
 
 function appFor(env: Env) {
   const mode = (env.KYN_ENV ?? "production") as AppMode;
-  const key = `${mode}|${env.DEV_AUTH ?? ""}|${env.YOUTUBE_CLIENT_ID ?? ""}`;
+  const key = `${mode}|${env.DEV_AUTH ?? ""}|${env.YOUTUBE_CLIENT_ID ?? ""}|${env.YOUTUBE_API_KEY ?? ""}`;
   if (cached?.key === key) return cached.app;
   const youtube =
     env.YOUTUBE_CLIENT_ID && env.YOUTUBE_CLIENT_SECRET && env.YOUTUBE_REDIRECT_URI
@@ -32,6 +33,7 @@ function appFor(env: Env) {
     devAuth: env.DEV_AUTH === "1" && mode === "development",
     tokenEncryptionKey: env.TOKEN_ENCRYPTION_KEY,
     youtube,
+    youtubeApiKey: env.YOUTUBE_API_KEY || null,
   });
   cached = { key, app };
   return app;

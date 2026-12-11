@@ -45,6 +45,8 @@ Every URL field a user can fill in (sponsor website, program and contact links, 
 
 `POST /sponsors/extract` fetches **https** URLs only. It refuses private, loopback, link-local, carrier-grade NAT and multicast IPv4 ranges; integer and hex IP encodings; private and mapped IPv6 addresses; single-label hosts; and `localhost`, `.local`, `.internal` and `.home.arpa`. It follows redirects manually and re-validates every hop (at most 3), reads at most 512 KB, and uses a timeout. The result is shown to the user for review before anything is saved.
 
+`POST /integrations/youtube/lookup` only requests fixed hosts (`www.googleapis.com`, `youtubeanalytics.googleapis.com`, `www.youtube.com`). `parseChannelInput` accepts YouTube links only, and turns them into a channel ID, handle, username or video ID that must match a strict pattern before it is placed in a URL. Each request has an 8-second timeout. Avatar URLs read from a channel page are kept only when they point at YouTube's image hosts, which are the only image hosts the CSP allows. Nothing is stored until the creator confirms the preview.
+
 ## Secrets at rest
 
 YouTube OAuth tokens are encrypted with AES-GCM, using a key derived from `TOKEN_ENCRYPTION_KEY` (a Worker secret), and a random IV for each value. OAuth uses PKCE, a single-use `state`, and the minimum read-only YouTube scopes. Disconnecting, or deleting the account, revokes the token at Google first.

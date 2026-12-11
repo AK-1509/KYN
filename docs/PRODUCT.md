@@ -20,7 +20,7 @@ KYN estimates *consumer conversions*: clicks, purchases, sign-ups and installs f
 
 1. **Onboard without OAuth.** The first screen asks where the creator is starting from:
    - **I have an existing account.** Drop in whatever they have, in any mix: YouTube Studio exports (.zip or .csv), deal trackers (.xlsx, .csv), affiliate network reports, contracts or recap emails (.docx, .txt), or pasted text. KYN reads them in the browser, shows what it recognised, and lists past sponsorships with one checkbox each. Only name and channel name need typing; typical views, niche and audience are filled in from the files. Past sponsorships become completed campaigns whose results personalise forecasts from day one.
-   - **I am new to sponsorship.** The short guided flow: enter channel numbers and recent titles, or upload a YouTube Studio CSV.
+   - **I am new to sponsorship.** Paste a YouTube channel link: KYN looks the channel up, the creator confirms what it found and optionally adds audience countries. Entering numbers by hand or uploading a Studio CSV remain for creators who aren't on YouTube.
    Connecting YouTube is optional either way. Files can be added later from Campaigns → Import from files.
 2. **Audience Intelligence.** KYN classifies videos by niche, topic, format and buying intent, and shows why. The creator can correct any label.
 3. **Discover.** Search 144 source-linked sponsor programs, filter them, and see recommendations matched to the content mix.

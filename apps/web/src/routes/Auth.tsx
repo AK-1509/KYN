@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { MIN_PASSWORD_LENGTH, deriveAuthKey } from "@kyn/shared";
 import { BrandMark, Logo } from "@/components/kyn";
 import { Button } from "@/components/ui/button";
@@ -69,6 +69,8 @@ export function Login() {
   const [busy, setBusy] = useState(false);
   const next = params.get("next");
   const safeNext = next && next.startsWith("/app") ? next : "/app";
+  const mode = useSession((s) => s.mode);
+  const signedIn = !!me.data?.user && mode !== "demo";
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -78,7 +80,7 @@ export function Login() {
     try {
       // The password is stretched here; only the derived key is sent.
       await api.post("/auth/login", { email, authKey: await deriveAuthKey(email, password) });
-      await qc.invalidateQueries();
+      await qc.resetQueries();
       navigate(safeNext, { replace: true });
     } catch (err) {
       setError(errorMessage(err));
@@ -91,7 +93,7 @@ export function Login() {
     setBusy(true);
     try {
       await api.post("/auth/dev-login");
-      await qc.invalidateQueries();
+      await qc.resetQueries();
       navigate(safeNext, { replace: true });
     } catch (err) {
       setError(errorMessage(err));
@@ -99,6 +101,8 @@ export function Login() {
       setBusy(false);
     }
   };
+
+  if (signedIn && !busy) return <Navigate to={safeNext} replace />;
 
   return (
     <AuthLayout
@@ -143,6 +147,8 @@ export function Signup() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const enterLive = useEnterLive();
+  const me = useMe();
+  const mode = useSession((s) => s.mode);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -156,7 +162,9 @@ export function Signup() {
     setError(null);
     try {
       await api.post("/auth/signup", { name: form.name, email: form.email, authKey: await deriveAuthKey(form.email, form.password) });
-      await qc.invalidateQueries();
+      // Reset, not invalidate: an inactive signed-out `/me` (cached by the landing page) would
+      // otherwise be served to the next page, which then bounces the new account back here.
+      await qc.resetQueries();
       navigate("/onboarding", { replace: true });
     } catch (err) {
       setError(errorMessage(err));
@@ -164,6 +172,8 @@ export function Signup() {
       setBusy(false);
     }
   };
+
+  if (me.data?.user && mode !== "demo" && !busy) return <Navigate to="/onboarding" replace />;
 
   return (
     <AuthLayout

@@ -9,7 +9,7 @@ export const CSP = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://i.ytimg.com https://yt3.ggpht.com https://www.google.com",
+  "img-src 'self' data: https://i.ytimg.com https://yt3.ggpht.com https://yt3.googleusercontent.com https://www.google.com",
   "font-src 'self'",
   "connect-src 'self'",
   "worker-src 'self'",

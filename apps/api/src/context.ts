@@ -10,6 +10,8 @@ export interface AppConfig {
   /** 32+ byte secret used to encrypt OAuth tokens at rest (AES-GCM). */
   tokenEncryptionKey?: string;
   youtube?: { clientId: string; clientSecret: string; redirectUri: string } | null;
+  /** Free YouTube Data API key for channel lookups from a link. Without it lookups use the public feed. */
+  youtubeApiKey?: string | null;
   /** Fetch used for outbound requests (URL extraction, YouTube). Injected for tests. */
   fetchImpl?: typeof fetch;
   /** Fixed demo user id when mode === "demo". */

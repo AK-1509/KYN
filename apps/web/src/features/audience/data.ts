@@ -12,7 +12,7 @@ export type Distribution = Record<string, number>;
 
 export interface AudienceSnapshot {
   id: string;
-  source: "manual" | "csv_import" | "youtube" | string;
+  source: "manual" | "csv_import" | "youtube" | "youtube_link" | string;
   geography: Distribution;
   ageDistribution: Distribution;
   genderDistribution: Distribution;
@@ -54,7 +54,7 @@ export interface ContentItem {
   durationSeconds: number | null;
   thumbnailUrl: string | null;
   isSponsored: boolean;
-  source: "manual" | "csv_import" | "youtube" | string;
+  source: "manual" | "csv_import" | "youtube" | "youtube_link" | string;
   createdAt: string;
   classification: ContentClassification | null;
 }
@@ -123,6 +123,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   manual: "Entered manually",
   csv_import: "CSV import",
   youtube: "YouTube",
+  youtube_link: "YouTube channel link",
 };
 
 /** The words in the video that led to the classification (no confidence scores). */

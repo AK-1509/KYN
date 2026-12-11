@@ -7,7 +7,7 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 - **Auth.** A `kyn_session` cookie (HttpOnly, SameSite=Lax, Secure outside local http). Workspace routes return `401` without it.
 - **CSRF.** For `POST`, `PATCH` and `DELETE`, `Origin` must match the app origin. Signed-in requests must also send `X-CSRF-Token` (the value comes from `GET /me`). Failures return `403`.
 - **Ownership.** Every workspace route is scoped to the signed-in user. Another user's record returns `404`, never `403`, so IDs don't reveal that a record exists.
-- **Errors.** `{ "error": { "code": string, "message": string, "details"?: unknown } }`. Generic codes: `validation_error` (400, with `details[].path` and `details[].message`), `unauthenticated` (401), `csrf` and `forbidden` (403), `not_found` (404), `conflict` (409, unique constraint), `immutable` (409, when something tries to change a forecast snapshot), `rate_limited` (429) and `internal_error` (500). Route-specific codes include `invalid_credentials`, `email_taken`, `confirm_required`, `already_sent`, `not_draft`, `opted_out`, `invalid_observation`, `extraction_failed` (422), `demo` (an action unavailable in the demo), and the YouTube codes `not_connected`, `reconnect`, `youtube_error` and `integration_unavailable`.
+- **Errors.** `{ "error": { "code": string, "message": string, "details"?: unknown } }`. Generic codes: `validation_error` (400, with `details[].path` and `details[].message`), `unauthenticated` (401), `csrf` and `forbidden` (403), `not_found` (404), `conflict` (409, unique constraint), `immutable` (409, when something tries to change a forecast snapshot), `rate_limited` (429) and `internal_error` (500). Route-specific codes include `invalid_credentials`, `email_taken`, `confirm_required`, `already_sent`, `not_draft`, `opted_out`, `invalid_observation`, `extraction_failed` (422), `demo` (an action unavailable in the demo), and the YouTube codes `not_connected`, `reconnect`, `youtube_error`, `integration_unavailable`, `invalid_channel_link` (400), `channel_not_found` (404), `youtube_unavailable` (502) and `youtube_quota` (503).
 - **Money** is integer minor units plus `currency`. **Rates** are probabilities in [0, 1].
 - **Caching.** API responses send `Cache-Control: no-store`.
 
@@ -26,7 +26,7 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 
 | Method and path | Purpose |
 | --- | --- |
-| `GET /creators` · `POST /creators` · `PATCH /creators/:id` | Creator profiles. PATCH merges `campaignAssumptions` |
+| `GET /creators` · `POST /creators` · `PATCH /creators/:id` | Creator profiles. POST takes optional `videos` (up to 500), `videoSource` (`manual`, `csv_import`, `youtube_link` or `youtube`; `youtube` rows are deleted on disconnect) and `geographySource` (`manual` or `youtube`), and attaches an unassigned YouTube connection to the new profile. PATCH merges `campaignAssumptions` |
 | `POST /content` | Bulk-insert video records (CSV-parsed or manual) |
 | `GET /content/:creatorId` · `DELETE /content/:id` | List or remove records |
 | `POST /content/classify` | Classify arbitrary titles and descriptions; explainable output |
@@ -97,5 +97,6 @@ Base path: `/api`. Requests and responses are JSON unless stated otherwise. Requ
 | `GET /overview` | Dashboard summary and next actions |
 | `GET /account/export` | Full JSON export of everything the user owns |
 | `DELETE /account` | Body `{ confirm: "DELETE", authKey }`, where `authKey` is the derived key sent at sign-in. Wrong password: `403 invalid_credentials`. Rate-limited to 10 per 15 minutes. Revokes YouTube access, then deletes the user (cascading) |
-| `GET /integrations/youtube/connect` · `GET /integrations/youtube/callback` | OAuth (read-only YouTube scopes). Only when configured |
+| `POST /integrations/youtube/lookup` | Body `{ url }` (a channel, handle or video link) or `{ mine: true }` (the connected channel). Returns `{ preview: ChannelPreview }`: the channel (id, title, handle, url, avatar, subscribers or null, country setting), its recent uploads as video inputs, audience `geography` (only for `mine`, from YouTube Analytics over the last 90 days, else null) and `notes` on what the source couldn't provide. Stores nothing. Uses the Data API when `YOUTUBE_API_KEY` is set, otherwise the channel's public page and RSS feed (15 uploads, no subscribers, Shorts left out). Rate-limited to 30 an hour |
+| `GET /integrations/youtube/connect` · `GET /integrations/youtube/callback` | OAuth (read-only YouTube scopes). Only when configured. The callback returns to `/onboarding` while the account has no profile, otherwise to Settings |
 | `POST /integrations/youtube/sync` · `DELETE /integrations/youtube` | Import videos; disconnect (revoke, then delete the imported videos) |
